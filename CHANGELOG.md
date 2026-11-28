@@ -11,6 +11,8 @@ Dates use `YYYY-MM-DD`; public release dates are the GitHub publication dates.
 
 ## [Unreleased]
 
+- Route F1 from shared synchronization and recovery detail/result tables to their own help topics instead of always opening Results. Add EN/CS resource-suite checks and complete [English GUI acceptance with 18 additional contextual F1 cases](docs/directory-sync-plugin-html-help-gui.md) on the corrected build.
+
 - Add English and Czech offline HTML Help in the native Salamander help style, with 13 topics per language, compiled CHM contents/index/search, contextual F1, and plain HTML fallback. Include both languages in development packages and validate topic links and bundled-source hashes in CI. Published 0.4.0 assets remain unchanged. [Implementation and verification](docs/directory-sync-plugin-html-help.md).
 
 ## [0.4.0] — 2026-10-22

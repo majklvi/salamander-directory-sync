@@ -2,8 +2,23 @@
 #pragma once
 #include <string>
 #include "help_context.h"
+#include "resource.h"
 
 namespace dirsync {
+// The same table dialog also presents synchronization and recovery details.
+inline unsigned InformationHelpContext(int title) {
+    switch(title) {
+    case IDS_SYNC_CONFIRM:case IDS_SYNC_RESULT:
+    case IDS_UI_COPY_CONFIRM:case IDS_UI_COPY_RESULT:
+    case IDS_UI_OVERWRITE_CONFIRM:case IDS_UI_OVERWRITE_RESULT:
+    case IDS_UI_DELETE_CONFIRM:case IDS_UI_DELETE_RESULT:
+        return IDH_DIRSYNC_SYNCHRONIZATION;
+    case IDS_UI_SAVE_CONFIRM:case IDS_UI_SAVE_RESULT:
+    case IDS_STORED_RUN:case IDS_STORED_SAVED:
+        return IDH_DIRSYNC_RECOVERY;
+    default:return IDH_DIRSYNC_RESULTS;
+    }
+}
 // Only these authored, local topics can be passed to the help viewer.
 inline const wchar_t* HelpPage(unsigned context) {
     switch(context) {

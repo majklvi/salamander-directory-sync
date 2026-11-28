@@ -452,9 +452,9 @@ void InformationMenu(HWND window,const Information& info,LPARAM position)
 }
 INT_PTR CALLBACK InformationDialog(HWND window,UINT message,WPARAM w,LPARAM l)
 {
-    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_RESULTS);return TRUE;}
     auto* info=reinterpret_cast<Information*>(GetWindowLongPtrW(window,DWLP_USER));
     try {
+        if(message==WM_HELP){ShowHelp(window,dirsync::InformationHelpContext(info?info->title:0));return TRUE;}
         if(message==WM_INITDIALOG) {
             info=reinterpret_cast<Information*>(l);
             if(info->activeWindow)*info->activeWindow=window;

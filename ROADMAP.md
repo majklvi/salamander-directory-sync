@@ -8,6 +8,8 @@ The current scope remains local NTFS with the existing SDK. SMB testing and SDK 
 
 Requested and implemented on 28 November 2026: English/Czech user help in Salamander's original HTML help style, CHM contents/index/search, contextual F1 and offline HTML fallback. Sources, bundled archives and their hash manifest live in `help/`; development packaging and CI validate them. This is not a new release or a replacement of published assets. [Help maintenance](help/README.md) · [Verification](docs/directory-sync-plugin-html-help.md).
 
+English/dialog follow-up completed on 28 November 2026: [live verification](docs/directory-sync-plugin-html-help-gui.md). Shared information tables now route help according to their synchronization/recovery purpose; 18 additional F1 checks on the corrected build include nested recovery details, profiles, active progress, speed limit and a sharing-error question. The source fix and follow-up evidence are included in this change. Published assets remain unchanged; the documented Czech full-text indexing limitation remains.
+
 ## Completed: interactive error handling — released in 0.4.0
 
 Released 0.4.0 offers **Retry / Skip / Skip all / Cancel** for supported recoverable errors, such as a locked file or temporarily denied access. Stop at first error remains a remembered alternative policy.

@@ -103,3 +103,10 @@ bytes for the manifest, including legacy Czech metadata and unchanged upstream
 styles. Exporting the staged tree to a new isolated local directory and running
 `tools/test-help.ps1` there passes all 848 checks without the original worktree.
 The three pre-existing untracked analysis reports remain outside this change.
+
+The [English/dialog-context follow-up](directory-sync-plugin-html-help-gui.md)
+records later English acceptance, a shared information-dialog context correction,
+the initial desktop-access interruption and 18 additional successful F1 cases
+after resuming on the corrected build. See that report for the precise live
+matrix and the distinction between rejected owner-targeting attempts and accepted
+dialog checks.

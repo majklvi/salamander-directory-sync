@@ -329,6 +329,11 @@ int main()
         Check(std::wstring(dirsync::HelpPage(0))==L"index.htm","unknown help context opens local contents");
         Check(std::wstring(dirsync::HelpPage(IDH_DIRSYNC_PROGRESS))==L"hh/dirsync/progress.htm","speed/progress context maps to authored topic");
         Check(std::wstring(dirsync::HelpPage(IDH_DIRSYNC_RECOVERY))==L"hh/dirsync/recovery.htm","recovery context maps to authored topic");
+        Check(dirsync::InformationHelpContext(IDS_SYNC_CONFIRM)==IDH_DIRSYNC_SYNCHRONIZATION,"synchronization details open synchronization help");
+        Check(dirsync::InformationHelpContext(IDS_UI_COPY_RESULT)==IDH_DIRSYNC_SYNCHRONIZATION,"new-item result opens operation help");
+        Check(dirsync::InformationHelpContext(IDS_UI_SAVE_CONFIRM)==IDH_DIRSYNC_RECOVERY,"save-original confirmation opens recovery help");
+        Check(dirsync::InformationHelpContext(IDS_STORED_SAVED)==IDH_DIRSYNC_RECOVERY && dirsync::InformationHelpContext(IDS_STORED_RUN)==IDH_DIRSYNC_RECOVERY,"stored session and item details open recovery help");
+        Check(dirsync::InformationHelpContext(IDS_UI_PLAN)==IDH_DIRSYNC_RESULTS,"proposal summary retains results help");
         for(int id:{IDS_COLUMN_NAME,IDS_COLUMN_SIZE,IDS_COLUMN_MODIFIED}) Check(!text(id).empty(),"short column captions localized");
         const auto duration=dirsync::RelativeDuration(937840000000,
             {text(IDS_DURATION_DAY),text(IDS_DURATION_HOUR),text(IDS_DURATION_MINUTE),text(IDS_DURATION_SECOND)},text(IDS_DURATION_SUBSECOND));

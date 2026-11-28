@@ -4,6 +4,8 @@ Snapshot: **22 October 2026**, after publication of **0.4.0 ALPHA**. This is the
 
 **Development update, 28 November 2026:** English/Czech offline HTML Help and contextual F1 are implemented after the published release, with bundled CHM snapshots and package/CI validation. Start at [help/README.md](help/README.md); see the [implementation and verification](docs/directory-sync-plugin-html-help.md). Keep the installed `help/` directory beside the SPL. Changes remain unreleased; the published 0.4.0 package is unchanged. Host/SDK and file-operation semantics are unchanged.
 
+**Help GUI follow-up completed, 28 November 2026:** [English and dialog-context verification](docs/directory-sync-plugin-html-help-gui.md) records English viewing/search and 18 additional successful F1 cases on the corrected x64 build, including synchronization/recovery details, profiles, active progress, speed limit and an error question. A shared table-dialog context bug is corrected locally and verified live. Earlier disabled-owner attempts remain rejected evidence. The correction and report are included in this follow-up; published 0.4.0 is unchanged. Czech full-text indexing retains its documented limitation.
+
 ## Project identity and reading order
 
 | Item | Value |
