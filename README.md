@@ -6,6 +6,8 @@
 
 **Offline HTML Help (development checkout):** [English](help/english/index.htm) · [Czech](help/czech/index.htm). The next package includes both languages as CHM and HTML; F1 opens the relevant topic. The published 0.4.0 package predates this addition.
 
+**Development 0.4.1 ALPHA:** EN/CS resources are embedded for the modern host loader; external SLGs remain in the universal package for older hosts. Official Samandarin 0.16 and 0.15.1 passed isolated EN/CS loading and contextual F1 checks. This build is not yet published. [Verification and limits](docs/directory-sync-plugin-embedded-localization-041.md).
+
 **[Download the ready-to-use 0.4.0 ALPHA x64 plugin](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/dirsync-0.4.0-x64.zip)** · [SHA-256 checksums](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/package-sha256.txt)
 
 The ZIP contains the compiled plugin and both language modules. **No compilation, Visual Studio, or SDK is needed to install it.**
@@ -51,7 +53,7 @@ Preferences also control action labels, optional columns, side labels in column 
 
 ## Tested host versions
 
-The lowest tested Samandarin versions are **0.15.1** in user testing and **0.16** in AI-automated testing using a custom developer build. Version 0.16 had not yet been released at the time of testing.
+Earlier runtime testing used **0.15.1** in user testing and a then-unreleased custom **0.16** developer build in AI-automated testing. The 0.4.1 localization prototype additionally passed isolated EN/CS loading and F1 checks on the official releases of both hosts; this is focused localization acceptance, not a repeat of all file-operation tests.
 
 ## Install the alpha build
 

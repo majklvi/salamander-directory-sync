@@ -28,7 +28,7 @@
     },
     {
       "path": "help/czech/hh/dirsync/installation.htm",
-      "sha256": "134c580b713e41b014bf95b108230fcb381829cf5e0d2e6dcd6c938837cf8674"
+      "sha256": "6d2914f98f05407ec1fa9e0ad594a278c508cc5173d2cd4f65e85961a16d1c3c"
     },
     {
       "path": "help/czech/hh/dirsync/keyboard.htm",
@@ -36,7 +36,7 @@
     },
     {
       "path": "help/czech/hh/dirsync/limits.htm",
-      "sha256": "addae28dd767307da184861a1ef409ff32655b6f899a6deeac83a619fcbdd197"
+      "sha256": "df4ae338655d3e09277cf88c914372f521be98bd3a6bc70628668cd819848f03"
     },
     {
       "path": "help/czech/hh/dirsync/profiles.htm",
@@ -72,7 +72,7 @@
     },
     {
       "path": "help/czech/index.htm",
-      "sha256": "d2bfd22efa0d1d03b728fc082f22765173cabaac39710cfa0ffca947292a33f2"
+      "sha256": "43159c2c6b4b10e18b8a9bcc943f81c2ef849c592ee192a7c563ea1f792b076a"
     },
     {
       "path": "help/english/dirsync.hhc",
@@ -100,7 +100,7 @@
     },
     {
       "path": "help/english/hh/dirsync/installation.htm",
-      "sha256": "985fe9b352360fe3677913b601bca598a6a108cbfffa961ffce0223729181391"
+      "sha256": "88cf54e86a278b05e0e3e782ba69f59fe6417dfd0fc3c1040b12f8f7a05b5aaa"
     },
     {
       "path": "help/english/hh/dirsync/keyboard.htm",
@@ -108,7 +108,7 @@
     },
     {
       "path": "help/english/hh/dirsync/limits.htm",
-      "sha256": "775395b81edcaecea9cc2752b2bba2e15ba8dba50d96e9e6561cdd5ac27576f2"
+      "sha256": "5baa0fbceabe5f923f45ecdd04552ec502aa05212619d4c5602e0a717208f0a5"
     },
     {
       "path": "help/english/hh/dirsync/profiles.htm",
@@ -144,7 +144,7 @@
     },
     {
       "path": "help/english/index.htm",
-      "sha256": "12fd0002a4d42590b382e2b7b7a7e493405f07ed71d24e99b36a2176589312e9"
+      "sha256": "7068db188d2cf2d4e2cda6ed02c8716ef7323b8a41f4a14add2eb8c667c0bd3e"
     },
     {
       "path": "src/help_context.h",
@@ -153,11 +153,11 @@
   ],
   "archives": [
     {
-      "sha256": "568b8898fd3b44749e012dd5f939d3c2523178a1b304dc93b44f06be2b7eda8a",
+      "sha256": "e1be49a81f36226227a8b8b6cee8870f3b02cdd866c44ccea05773f514d0b252",
       "path": "help/compiled/english/dirsync.chm"
     },
     {
-      "sha256": "c66eac6f3e4cb832842db34c25168bcbcf9f94520e89ee80158398343487c99c",
+      "sha256": "883ddc75c997520abe5939c9cb73ab33e5b328af4af15d52bb676283fd95eb9a",
       "path": "help/compiled/czech/dirsync.chm"
     }
   ]

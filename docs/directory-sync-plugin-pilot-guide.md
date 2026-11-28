@@ -4,11 +4,13 @@
 > **ALFA VERZE — NEBEZPEČÍ ZTRÁTY DAT. NENÍ URČENO PRO PRODUKČNÍ POUŽITÍ.**
 > Použití výhradně na vlastní nebezpečí. Autoři a přispěvatelé neposkytují **ŽÁDNOU ZÁRUKU A NENESOU ODPOVĚDNOST ZA JAKOUKOLI ZTRÁTU NEBO POŠKOZENÍ DAT**. Testujte pouze na postradatelných kopiích a mějte nezávislou ověřenou zálohu. Uchování originálů nezajišťuje automatické vrácení změn ani neodstraňuje riziko ztráty dat.
 
+**Vývojová verze 0.4.1 ALFA:** Anglické a české prostředky jsou vložené do SPL pro nový způsob načítání jazyků. Úplný balíček zachovává externí SLG pro starší hostitele a obsahuje oba jazyky nápovědy CHM/HTML. Při aktualizaci zachovejte celý adresář pluginu. Tato verze dosud nebyla vydána; veřejné odkazy zůstávají na 0.4.0.
+
 **Místní nápověda:** stiskněte F1 v pluginu nebo otevřete [HTML nápovědu](../help/czech/index.htm). Při instalaci i aktualizaci zachovejte celý adresář `help/`. Nápovědu obsahují vývojové balíčky po 0.4.0; již publikovaný balíček se nemění.
 
 [English](directory-sync-plugin-pilot-guide.en.md)
 
-**0.4.0 ALFA**, vydaná 22. října 2026 pro **Samandarin x64**, čeština i angličtina. Balíček obsahuje zkompilované moduly; instalace nevyžaduje kompilaci. Balíček je nepodepsaný a obsahuje pouze plugin. Pilot je určen pro **kopie místních NTFS dat**; SMB, síťové disky a změny SDK jsou mimo tento pilot.
+Vývojová **0.4.1 ALFA** pro **Samandarin x64**, čeština i angličtina, zachovává souborové operace vydané v 0.4.0 dne 22. října 2026. Balíček obsahuje zkompilované moduly; instalace nevyžaduje kompilaci. Balíček je nepodepsaný a obsahuje pouze plugin. Pilot je určen pro **kopie místních NTFS dat**; SMB, síťové disky a změny SDK jsou mimo tento pilot. Prototyp lokalizace prošel načítáním EN/CS a F1 na oficiálních verzích 0.15.1 a 0.16; [podrobnosti](directory-sync-plugin-embedded-localization-041.md) nenahrazují úplné ověření vydání a aktualizace.
 
 **K aktualizaci:** při nahrazení celého adresáře pluginu zachovejte konfiguraci hostitele i data obnovy. Dosavadní profily a nastavení zůstanou zachované. Opravitelné chyby se nově řeší dotazem; okamžité zastavení obnovíte přes **Nastavení → Zastavit při první chybě**. V nové konfiguraci je Uchovat originály vypnuté, dokud obnovu nenastavíte; již uložená zapnutá volba se zachová.
 

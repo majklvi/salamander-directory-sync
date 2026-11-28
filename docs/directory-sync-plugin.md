@@ -4,11 +4,13 @@
 > **ALFA VERZE — NEBEZPEČÍ ZTRÁTY DAT. NENÍ URČENO PRO PRODUKČNÍ POUŽITÍ.**
 > Použití výhradně na vlastní nebezpečí. Autoři a přispěvatelé neposkytují **ŽÁDNOU ZÁRUKU A NENESOU ODPOVĚDNOST ZA JAKOUKOLI ZTRÁTU NEBO POŠKOZENÍ DAT**. Testujte pouze na postradatelných kopiích a mějte nezávislou ověřenou zálohu. Uchování originálů nezajišťuje automatické vrácení změn ani neodstraňuje riziko ztráty dat.
 
+**Vývojová verze 0.4.1 ALFA:** Anglické a české prostředky jsou vložené do SPL pro nový způsob načítání jazyků. Úplný balíček zachovává externí SLG pro starší hostitele a obsahuje oba jazyky nápovědy CHM/HTML. Při aktualizaci zachovejte celý adresář pluginu. Tato verze dosud nebyla vydána; veřejné odkazy zůstávají na 0.4.0.
+
 **Místní nápověda:** F1 otevře téma pro aktuální okno pluginu. [Českou HTML nápovědu](../help/czech/index.htm) lze číst také v prohlížeči. Instalujte celý adresář pluginu včetně `help/english` a `help/czech`; oba obsahují CHM i HTML. Jde o dosud nevydanou novinku po 0.4.0.
 
 [English](directory-sync-plugin.en.md)
 
-Tento návod popisuje **0.4.0 ALFA**, vydanou 22. října 2026 pro **Samandarin** bez rozšíření SDK. Ostatní dokumenty zachovávají návrh a datovanou evidenci jednotlivých etap; jejich tehdejší omezení a počty testů nepředstavují dnešní stav.
+Tento návod popisuje vývojovou **0.4.1 ALFA** a souborové operace vydané v **0.4.0** dne 22. října 2026 pro **Samandarin** bez rozšíření SDK. Starší dokumenty zachovávají datovanou evidenci jednotlivých etap. Prototyp lokalizace navíc prošel ověřením načítání EN/CS a F1 na oficiálních verzích 0.15.1 a 0.16; [výsledky a zbývající ověření](directory-sync-plugin-embedded-localization-041.md) nenahrazují úplné ověření vydání a aktualizace.
 
 **Aktualizace z 0.3.0:** při zavřeném hostiteli nahraďte celý adresář pluginu a zachovejte konfiguraci i data obnovy. Profily, barvy a volby obnovy zůstanou zachované. Opravitelné chyby se nově ve výchozím stavu řeší dotazem; předchozí okamžité zastavení obnovíte přes **Nastavení → Zastavit při první chybě**. Nová konfigurace začíná s **Uchovat originály vypnuto** a prázdným adresářem obnovy; již uložená zapnutá volba se zachová. Postup instalace a aktualizace je níže.
 

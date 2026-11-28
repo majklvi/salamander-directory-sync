@@ -8,6 +8,7 @@ $output=[IO.Path]::GetFullPath($OutputDirectory)
 if(Test-Path -LiteralPath $output){throw 'Output directory must be new.'}
 & (Join-Path $PSScriptRoot 'test-help.ps1')
 $binary=Join-Path $repo 'out\bin\Release_x64\dirsync'
+& (Join-Path $PSScriptRoot 'test-localization.ps1') -Directory $binary
 $inputs=@('dirsync.spl','lang\english.slg','lang\czech.slg')
 foreach($relative in $inputs){
  $path=Join-Path $binary $relative
@@ -18,7 +19,7 @@ foreach($relative in $inputs){
   if($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0x8664){throw "Expected x64: $relative"}
  }finally{$reader.Dispose()}
  $version=[Diagnostics.FileVersionInfo]::GetVersionInfo($path)
- if($version.FileMajorPart -ne 0 -or $version.FileMinorPart -ne 4 -or $version.FileBuildPart -ne 0){throw "Expected 0.4.0: $relative"}
+ if($version.FileMajorPart -ne 0 -or $version.FileMinorPart -ne 4 -or $version.FileBuildPart -ne 1){throw "Expected 0.4.1: $relative"}
  if($version.FileVersion -notmatch '\(x64\)'){throw "Expected x64 version label: $relative"}
  Write-Output "Package module: $relative; $((Get-Item -LiteralPath $path).Length) bytes"
 }
@@ -84,7 +85,7 @@ Copy-Item -LiteralPath (Join-Path $dark 'LICENSE.md') -Destination (Join-Path $p
 Copy-Item -LiteralPath (Join-Path $dark 'LICENSE-MIT.md') -Destination (Join-Path $payload 'licenses\darkmodelib-MIT.md')
 Get-ChildItem -LiteralPath (Join-Path $dark 'docs') -Filter 'LICENSE-*.md' -File | ForEach-Object{Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $payload ('licenses\'+$_.Name))}
 $notice=@"
-Directory Synchronization 0.4.0 ALPHA, x64; for Samandarin.
+Directory Synchronization 0.4.1 ALPHA, x64; for Samandarin.
 ALPHA SOFTWARE -- RISK OF DATA LOSS. NOT FOR PRODUCTION USE.
 NO WARRANTY. Authors and contributors accept NO RESPONSIBILITY OR LIABILITY
 FOR ANY LOSS OR CORRUPTION OF DATA. Use only on disposable test copies with
@@ -96,7 +97,8 @@ Source state: $sourceState
 Source: https://github.com/majklvi/salamander-directory-sync/tree/$revision
 Includes darkmodelib by ozone10; licenses are in licenses/.
 Extract dirsync/ into the host plugins/ directory, then register dirsync.spl
-using Plugins Manager > Add. English and Czech modules are in lang/.
+using Plugins Manager > Add. English/Czech resources are embedded for modern hosts;
+legacy compatibility modules remain in lang/. Keep the complete plugin directory.
 No compilation is needed to install this package.
 English: read PILOT.md before testing and README.md for the full guide.
 Cesky: PILOT.cs.md a README.cs.md. Development records remain on GitHub.
@@ -109,7 +111,7 @@ $manifest=@(Get-ChildItem -LiteralPath $payload -File -Recurse | Sort-Object Ful
  [ordered]@{path=$_.FullName.Substring($payload.Length+1).Replace('\','/');sha256=(Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()}
 })
 [IO.File]::WriteAllText((Join-Path $payload 'files.json'),($manifest|ConvertTo-Json),[Text.UTF8Encoding]::new($false))
-$archive=Join-Path $output 'dirsync-0.4.0-x64.zip'
+$archive=Join-Path $output 'dirsync-0.4.1-x64.zip'
 Compress-Archive -LiteralPath $payload -DestinationPath $archive
 $extracted=Join-Path $output 'verified-extraction'
 Expand-Archive -LiteralPath $archive -DestinationPath $extracted
@@ -139,5 +141,5 @@ foreach($guide in $guides){
  }
 }
 $zipHash=(Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant()
-[IO.File]::WriteAllText((Join-Path $output 'package-sha256.txt'),"$zipHash  dirsync-0.4.0-x64.zip`n",[Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $output 'package-sha256.txt'),"$zipHash  dirsync-0.4.1-x64.zip`n",[Text.UTF8Encoding]::new($false))
 Write-Output "Verified $($manifest.Count) packaged files; $archive; SHA256 $zipHash"

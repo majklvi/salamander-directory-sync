@@ -4,6 +4,97 @@ Updated 2026-10-22, after publication of **0.4.0 ALPHA**. This separates shipped
 
 The current scope remains local NTFS with the existing SDK. SMB testing and SDK changes are excluded. Keep the reliability and compact native UI at the level of the host's ordinary file operations.
 
+## Planned next release: 0.4.1 ALPHA — localization and offline help
+
+Selected by the user on **28 November 2026**. Ship the existing EN/CS offline
+help and contextual F1 corrections, and adapt the host localization approach
+where suitable. The embedded EN/CS runtime prototype is implemented as 0.4.1;
+translation-authoring migration below remains proposed. No 0.4.1 release has
+been published. See the [prototype acceptance report](docs/directory-sync-plugin-embedded-localization-041.md).
+
+### Upstream findings
+
+Research examined upstream commit
+[`0e9401c`](https://github.com/KRtkovo-eu-AI/salamander/tree/0e9401c18bc17b7d24db069e93160b82d1fa36d2)
+on `release/5.0-samandarin-0.17`, and independently checked loaders in the
+published 0.16 and 0.15.1 tags. [Samandarin 0.16](https://github.com/KRtkovo-eu-AI/salamander/releases/tag/5.0-samandarin-0.16)
+was released on **16 November 2026**. Earlier evidence using a then-unreleased
+custom 0.16 build is historical, not acceptance of that published host.
+
+- **Translation maintenance:** UTF-8 `.slt` archives, current English resource
+  skeleton, resource-ID-based rebase, Translator editing, layout validation and
+  import/export round trips. Native dialogs remain Windows resources, not a
+  runtime JSON replacement. See the [upstream workflow](https://github.com/KRtkovo-eu-AI/salamander/blob/0e9401c18bc17b7d24db069e93160b82d1fa36d2/doc/LOCALIZATION.md).
+- **Distribution:** English UI is compiled into each SPL, identified by
+  `OPEN_SAMANDARIN_EMBEDDED_ENGLISH`. Translated SLG PE payloads are embedded as
+  `RT_RCDATA` named `LP_<LANGUAGE>_<MODULE>`, for example `LP_CZECH_DIRSYNC`.
+  Each plugin carries its translations; the host's `langpack.dll` serves the
+  main application and must not be modified by this independent plugin. See the
+  [resource format](https://github.com/KRtkovo-eu-AI/salamander/blob/0e9401c18bc17b7d24db069e93160b82d1fa36d2/tools/localization/langpack_format.py)
+  and [packer](https://github.com/KRtkovo-eu-AI/salamander/blob/0e9401c18bc17b7d24db069e93160b82d1fa36d2/tools/localization/build_official_langpack.ps1).
+- **Compatibility:** [0.16's loader](https://github.com/KRtkovo-eu-AI/salamander/blob/5.0-samandarin-0.16/src/langpack.cpp)
+  uses embedded English, plugin-local translated payloads, then legacy SLGs as
+  appropriate. The public `LoadLanguageModule` call is unchanged; no new SDK or
+  private host-loader implementation is needed. The [0.15.1 loader](https://github.com/KRtkovo-eu-AI/salamander/blob/5.0-samandarin-0.15.1/src/plugins1.cpp)
+  needs external `lang/*.slg`, so embedded-only packaging loses that existing path.
+- **Languages:** the inspected tree has 32 non-English translation directories.
+  Their presence is not proof of complete/reviewed translations, and host
+  translations do not translate this plugin's distinct messages automatically.
+
+### Recommended scope and sequence
+
+| Distribution option | Consequence | Assessment |
+| --- | --- | --- |
+| Embedded EN/CS plus external SLGs in one ZIP | Modern host uses embedded resources; older host retains its working installation path. Some duplication. | Recommended transition for 0.4.1, subject to measured acceptance. |
+| Embedded resources only | Fewer runtime files, but requires the new loader. | Do not silently drop 0.15.1 compatibility. |
+| External SLGs with improved translation tooling | Smallest SPL; explicitly supported for third-party plugins by the new host. | Valid fallback if embedding cost/testing outweighs its benefit. |
+
+Before the prototype, Release x64 sizes were 794,624 bytes for the SPL, 49,152
+for English SLG and 50,176 for Czech SLG. The measured 0.4.1 SPL is 891,904 bytes:
+**+97,280 bytes (95 KiB, 12.24%)**, still below 1 MiB. External SLG sizes are
+unchanged. The report records package sizes separately; do not attribute help
+and documentation changes to embedding overhead. Do not embed dozens of
+unreviewed translations merely to match the host's language count.
+
+1. Prototype embedded EN/CS through the standalone build and pinned SDK, retaining
+   the existing `LoadLanguageModule` call and IDs. Avoid duplicate VERSIONINFO
+   when English UI is compiled into the SPL; let the host own returned handles.
+   Keep language choice under host control, without a separate plugin switch.
+2. Verify both paths: published 0.16 with external SLGs absent in an isolated
+   installation, and the older host with external SLGs present. Cover restart,
+   unload/reload, missing/invalid translation fallback and EN/CS F1. Do not infer
+   published-0.16 acceptance from older custom-build tests.
+3. Establish one English layout source and editable translation archives instead
+   of manually duplicated dialog geometry. First prove a Translator round trip
+   for this plugin, including repeated static-control IDs. Check LANGID, resource
+   identities, empty strings, placeholders, accelerators, Unicode and compact DPI
+   layouts. Preserve reviewed Czech terminology: **adresář**, **Zrušit**, **relace**.
+4. Keep normal builds/CI independent of the host checkout. Upstream tools assume
+   a populated host tree and `translator.exe`; do not copy that dependency
+   wholesale. Resolve a standalone maintenance-tool/reproducible-build approach
+   after the round-trip prototype. Optional AI translation is not a build/network
+   dependency. Preserve licenses and attribution for adapted tooling.
+5. Start with verified EN/CS; agree additional release languages separately.
+   Slovak is a useful first candidate, not yet an implemented/approved translation.
+   Missing translated help should use English; Czech keeps Czech help. Do not
+   duplicate the English help tree for every new UI language.
+6. Set version metadata, plugin-manager version, package checks/names and CI
+   artifact naming to **0.4.1 ALPHA** together during implementation. Package the
+   already implemented CHM/HTML help, refresh guides/changelog, and verify clean
+   installation plus update from 0.4.0 with settings/profiles retained. Keep
+   existing public download links until publication is explicitly requested and
+   retain the ALPHA/data-loss/no-warranty warnings.
+
+**Prototype status:** steps 1 and the version/package portion of step 6 are
+implemented. Step 2 passed four official-host/language cases and eight F1 checks;
+restart/unload and missing/invalid-translation fallback remain focused follow-up
+acceptance, not completed tests. All five x64 suites pass in Debug and Release;
+the build matrix also verifies embedded/legacy resource identity. Steps 3–5
+(translation-authoring tooling and possible extra languages) are not implemented.
+Clean installation/update from 0.4.0 with settings/profiles retained remains
+release acceptance. No release, SMB tests or SDK changes were made. Large-list
+optimization follows this newly requested release scope.
+
 ## Implemented after 0.4.0: offline HTML Help
 
 Requested and implemented on 28 November 2026: English/Czech user help in Salamander's original HTML help style, CHM contents/index/search, contextual F1 and offline HTML fallback. Sources, bundled archives and their hash manifest live in `help/`; development packaging and CI validate them. This is not a new release or a replacement of published assets. [Help maintenance](help/README.md) · [Verification](docs/directory-sync-plugin-html-help.md).
@@ -46,7 +137,7 @@ Reference GUI research on 2026-10-21 found independent direction choices based o
 
 Released 0.4.0 has a compact native confirmation with left-to-right/right-to-left choices, explicit deletion and recovery status, and **Details…** opening the existing tabular summary read-only. Direction choices restrict existing proposals; they do not reverse them. Confirmation, execution, progress and exports must use the same selected plan. Approved by the user and implemented on 2026-10-21. See the [implementation and verification](docs/directory-sync-plugin-sync-confirmation-040.md). No SMB tests or SDK changes are included.
 
-## Recommended next task: improve large-list responsiveness
+## Planned after localization: improve large-list responsiveness
 
 Recommended after 0.4.0: first refresh the baseline on the released revision, then optimize report-result indexing before wider list/UI changes. The existing local analysis was measured on **0.3.0**, not 0.4.0; it identified native-list rebuilding and report-finalization matching as bottlenecks. No optimization is implemented yet and no current speedup is claimed. The portable [handoff](HANDOFF.md) records baseline limits and locations of machine-local evidence.
 

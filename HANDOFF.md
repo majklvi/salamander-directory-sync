@@ -8,6 +8,17 @@ Snapshot: **22 October 2026**, after publication of **0.4.0 ALPHA**. This is the
 
 ## Project identity and reading order
 
+**Localization prototype completed, 28 November 2026:** development version
+**0.4.1 ALPHA** embeds English UI and the Czech language payload in the SPL,
+using the existing host loader and unchanged pinned SDK. Universal packages
+retain external EN/CS SLGs for 0.15.1 and include offline CHM/HTML help.
+Official 0.16 without plugin SLGs and official 0.15.1 with SLGs passed live
+EN/CS loading and eight contextual F1 checks. Release x64 SPL is 891,904 bytes,
+up 95 KiB. See the [implementation and acceptance report](docs/directory-sync-plugin-embedded-localization-041.md)
+and [remaining release work](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
+Translation-authoring migration, additional languages and full 0.4.1 release
+acceptance remain separate work. Published 0.4.0 assets are unchanged.
+
 | Item | Value |
 | --- | --- |
 | Product | Directory Synchronization for Samandarin |
@@ -79,6 +90,7 @@ Run from the repository root:
 
 ```powershell
 pwsh -NoProfile -File tools/build.ps1 -Configuration Release -Platform x64
+pwsh -NoProfile -File tools/test-localization.ps1 -Configuration Release -Platform x64
 pwsh -NoProfile -File tools/build.ps1 -Configuration Debug -Mode Tests
 pwsh -NoProfile -File tools/test.ps1 -Configuration Debug
 pwsh -NoProfile -File tools/build.ps1 -Configuration Release -Mode Tests
@@ -121,7 +133,7 @@ Selected completed campaigns; do not repeat them wholesale for unrelated work:
 | [Combined-error GUI](docs/directory-sync-plugin-combined-errors-gui-040.md) | Retry/Skip/Skip all, independent stages, parent protection, Stop/Close and recovery ON/OFF |
 | [Native error GUI](docs/directory-sync-plugin-native-errors-gui-040.md) | EN/CS light/dark, pending-question host shutdown and actual forced unload/reload |
 
-Known limits include untested SMB, hourly/DST tolerance not inherited, no live cross-monitor DPI acceptance, and large-list responsiveness. User testing covers host 0.15.1; AI-automated GUI tests use an unreleased 0.16 custom developer build. Do not claim a public 0.16 release or support guarantees beyond this evidence. The upstream announcement [issue #778](https://github.com/KRtkovo-eu-AI/salamander/issues/778) was updated to 0.4.0 with package links and the alpha warning; edit it only when requested.
+Known limits include untested SMB, hourly/DST tolerance not inherited, no live cross-monitor DPI acceptance, and large-list responsiveness. Earlier runtime evidence used host 0.15.1 and a then-unreleased custom 0.16 developer build. The 28 November localization prototype additionally passed focused EN/CS loading/F1 acceptance on official 0.15.1 and 0.16; do not extrapolate this to a repeat of all file-operation campaigns. The upstream announcement [issue #778](https://github.com/KRtkovo-eu-AI/salamander/issues/778) was updated to 0.4.0 with package links and the alpha warning; edit it only when requested.
 
 ## Local resources and project transition
 
@@ -137,6 +149,12 @@ The new checkout `C:\DirSyncSalam` was prepared on 22 October 2026 by cloning `m
 Git preserves file history, the existing chat preserves discussion history, and this document plus AGENTS/current docs preserve context for future chats. Moving a chat is not a promise that every earlier message is simultaneously in the model's active context. Do not edit Codex internal databases or session files to relocate it. The [migration record and commit map](docs/migration/repository-migration.md) already connect the plugin's exported history to the original fork; no new export/rewrite is needed.
 
 ## Recommended next task; not implemented by this handoff
+
+The 0.4.1 localization/help scope above takes priority over the earlier
+performance recommendation below. The runtime prototype is verified; next
+complete focused loader fallback/restart/unload acceptance, then separately
+prove the translation-authoring workflow before broadening its scope. Full
+installation/update acceptance remains necessary before publishing 0.4.1.
 
 First refresh the large-list baseline on released **0.4.0**, then optimize report-result indexing in `src/report.cpp` before larger native-list changes. Compare repeated timings at 1k/10k/50k/100k rows and preserve exact outcomes for completed/skipped/failed/cancelled batches. Next consider reusing sorted model order and avoiding complete native item/group reconstruction for order-only changes; preserve grouping, filters, selection, focus, scroll position and manual proposals. Never remove path checks, staging or verification for speed. No current 0.4.0 speedup has been measured or implemented.
 

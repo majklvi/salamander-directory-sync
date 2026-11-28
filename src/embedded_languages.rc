@@ -1,0 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Open Salamander Authors
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Samandarin 0.16 language resource convention (LP_<LANGUAGE>_<MODULE>).
+// The standalone Czech project builds this payload before ResourceCompile.
+#include <winres.h>
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+LP_CZECH_DIRSYNC RCDATA "czech.slg"

@@ -4,11 +4,13 @@
 > **ALPHA SOFTWARE — RISK OF DATA LOSS. NOT FOR PRODUCTION USE.**
 > Use entirely at your own risk. The authors and contributors provide **NO WARRANTY** and accept **NO RESPONSIBILITY OR LIABILITY FOR ANY LOSS OR CORRUPTION OF DATA**. Test only on disposable copies with a separate, verified backup. Recovery copies do not provide automatic rollback or eliminate the risk of data loss.
 
+**Development 0.4.1 ALPHA:** English and Czech resources are embedded in the SPL for the new host language loader. The full package retains external SLGs for older hosts and includes both CHM/HTML help languages. Keep the complete plugin directory when updating. This build is not yet published; public downloads remain on 0.4.0.
+
 **Offline help:** F1 opens a topic for the current plugin window. [English HTML help](../help/english/index.htm) is also readable in a browser. Install the complete plugin directory, including `help/english` and `help/czech`; both contain CHM and HTML. This is an unreleased addition after 0.4.0.
 
 [Česky](directory-sync-plugin.md) · [Pilot instructions and bug reporting](directory-sync-plugin-pilot-guide.en.md)
 
-This guide covers **0.4.0 ALPHA**, released on 22 October 2026 for Samandarin without SDK extensions. Other documents retain dated design and test evidence; their old limitations and test counts do not describe the current state. The lowest tested host versions are 0.15.1 in user testing and unreleased 0.16 in AI-automated testing of a custom developer build.
+This guide covers development **0.4.1 ALPHA** and the file-operation behavior released in **0.4.0** on 22 October 2026, without SDK extensions. Older design/test documents retain dated evidence. Earlier runtime tests used 0.15.1 and a then-unreleased custom 0.16 build; the localization prototype additionally passed EN/CS loading and F1 checks on official 0.15.1 and 0.16. See the [focused verification and remaining release work](directory-sync-plugin-embedded-localization-041.md).
 
 **Updating from 0.3.0:** replace the complete plugin directory while the host is closed, retaining its configuration and recovery data. Existing profiles, colors and recovery choices remain. Supported operation errors now ask by default; enable **Settings → Stop at first error** if you prefer the previous immediate-stop policy. New configurations start with **Keep originals OFF** and an empty recovery directory; an existing saved ON choice is preserved. See the installation/update steps below.
 

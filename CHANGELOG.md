@@ -11,6 +11,12 @@ Dates use `YYYY-MM-DD`; public release dates are the GitHub publication dates.
 
 ## [Unreleased]
 
+Development target: **0.4.1 ALPHA**, including offline help and embedded EN/CS
+runtime resources. Translation-authoring migration and additional languages
+remain planned; see [the release plan](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
+
+- Embed English UI and the Czech SLG payload using the existing host language loader, retaining external SLGs for older hosts. Verify English/Czech UI and contextual F1 on official 0.16 and 0.15.1, add resource-identity validation to CI/package creation, and measure the Release x64 SPL increase of 95 KiB (891,904 bytes total). [Prototype and verification](docs/directory-sync-plugin-embedded-localization-041.md). Published 0.4.0 assets remain unchanged.
+
 - Route F1 from shared synchronization and recovery detail/result tables to their own help topics instead of always opening Results. Add EN/CS resource-suite checks and complete [English GUI acceptance with 18 additional contextual F1 cases](docs/directory-sync-plugin-html-help-gui.md) on the corrected build.
 
 - Add English and Czech offline HTML Help in the native Salamander help style, with 13 topics per language, compiled CHM contents/index/search, contextual F1, and plain HTML fallback. Include both languages in development packages and validate topic links and bundled-source hashes in CI. Published 0.4.0 assets remain unchanged. [Implementation and verification](docs/directory-sync-plugin-html-help.md).
