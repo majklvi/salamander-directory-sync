@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Chyby operací a opakování — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Pluginy: Synchronizace adresářů: Chyby operací a opakování</div>
+<div class="page">
+<p><a href="../../index.htm">Obsah</a> | <a href="progress.htm">Předchozí</a> | <a href="exports.htm">Další</a></p>
+<h1>Chyby operací a opakování</h1>
+<p>Podporovaná opravitelná chyba pozastaví příkaz a uvede operaci, fázi, cesty a chybu Windows. Příkladem je zámek sdílení nebo nedostatek místa před změnou cíle. Dlouhé cesty se pro zobrazení zkrátí; úplná hodnota zůstane označitelná a kopírovatelná a je dostupná v tooltipu.</p>
+<table><tr><th>Volba</th><th>Výsledek</th></tr><tr><td>Opakovat</td><td>Znovu ověří čekající potvrzený plán a spustí jen tuto dosud nepublikovanou položku s novým stagingem. Předchozí úspěchy neopakuje.</td></tr><tr><td>Přeskočit</td><td>Vynechá položku a pokračuje nezávislou potvrzenou prací.</td></tr><tr><td>Přeskočit vše</td><td>Použije stejné rozhodnutí pro shodnou operaci/fázi/místo/kód Windows pouze v tomto příkazu. Další příkaz volbu zapomene.</td></tr><tr><td>Zrušit</td><td>Ukončí zbytek příkazu; hotové změny zachová.</td></tr></table>
+<p>Přeskočené uchování blokuje závislý přepis nebo smazání. Ponechaní potomci chrání všechny zařazené rodiče. Nezávislé další etapy souhrnné synchronizace mohou po Přeskočit pokračovat. Přeskočení uchování nepotlačí jinou chybu přepisu ani tiše nevypne obnovu.</p>
+<h2>Chyby, které vždy zastaví</h2>
+<p>Neshoda při ověřování, zneplatněný plán, chyba po publikaci, nejisté odstranění, selhání zápisu společného manifestu/protokolu a zbytek stagingu jsou závažné chyby. Ověřování nelze ignorovat; není automatické zvýšení oprávnění, vrácení změn ani opakování publikované operace. Změna zdroje či cíle po Porovnat vyžaduje nové porovnání.</p>
+<p><b>Nastavení → Zastavit při první chybě</b> ukončí práci okamžitě místo dotazu při podporované opravitelné chybě. Pamatuje se společně a výchozí stav je vypnuto.</p>
+<h2>Čtení výsledku</h2>
+<p>Rozlišujte dokončenou, za běhu přeskočenou, závislostí blokovanou, chybnou/zrušenou a nezahájenou práci. Publikovaný cíl následovaný chybou zůstává neúplným výsledkem. Prohlédněte skutečnou chybu a cesty obnovy; dosažení konce seznamu neznamená úplný úspěch. Výsledky exportujte před dalším Porovnat nebo zavřením.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

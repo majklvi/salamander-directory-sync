@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Installation and opening the plugin — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Installation and opening the plugin</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="../../index.htm">Previous</a> | <a href="comparison.htm">Next</a></p>
+<h1>Installing and Opening the Plugin</h1>
+<p>Use the compiled x64 package with an x64 host. Close all host instances using an older plugin before replacing it. Copy the complete <code>dirsync</code> directory to the host's <code>plugins</code> directory beside <code>salamand.exe</code>. Keep the <code>lang</code> and <code>help</code> subdirectories.</p>
+<p>In <b>Plugins → Plugins Manager → Add…</b>, register <code>dirsync.spl</code> if it is not already registered. Open <b>Plugins → Directory Synchronization → Directory synchronization…</b>. Reopening the command activates the existing modeless window.</p>
+<p>The host's language mechanism selects English or Czech when loading the plugin. Keep both language modules. The help follows the plugin language; it has no independent language preference. Restart the host to complete a language change.</p>
+<h2>Updating</h2>
+<p>Back up the host configuration and optionally export profiles. Replace the existing plugin files in place, preserving the configuration and recovery directories. Do not remove and re-add the existing registration. Updating from 0.3.0 preserves settings, profiles and the last profile selection.</p>
+<p>Supported operation errors ask by default in 0.4.0. Select <b>Settings → Stop at first error</b> for the previous immediate-stop policy. A new configuration has <b>Keep originals OFF</b> until recovery is configured; existing saved choices remain.</p>
+<h2>Before the first operation</h2>
+<p>Start with copies of local NTFS data. Read <a href="recovery.htm">Recovery and stored originals</a> and <a href="limits.htm">Known limitations</a>. Neither successful installation nor a completed comparison guarantees a safe backup of your data.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

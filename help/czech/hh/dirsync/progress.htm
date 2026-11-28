@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Průběh, pozastavení a rychlostní limit — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Pluginy: Synchronizace adresářů: Průběh, pozastavení a rychlostní limit</div>
+<div class="page">
+<p><a href="../../index.htm">Obsah</a> | <a href="settings.htm">Předchozí</a> | <a href="errors.htm">Další</a></p>
+<h1>Průběh, pozastavení a rychlostní limit</h1>
+<p>Potvrzené souborové operace zobrazí samostatné okno <b>Průběh synchronizace</b> se zdrojovou/cílovou cestou, průběhem souboru i celku, přenesenými daty, rychlostí a odhadem času. Panely Samandarinu lze dál používat; hlavní náhled synchronizace je po dobu práce zamčený.</p>
+<p><b>Minimalizovat</b> minimalizuje průběh s vlastní položkou na hlavním panelu. <b>Pozastavit / Pokračovat</b> kooperativně zastaví práci v bezpečném kontrolním bodě. Šipka otevře také <b>Nastavit omezení rychlosti…</b>. Plugin se nezapojuje do společné přenosové fronty hostitele.</p>
+<h2>Rychlostní limit</h2>
+<p>Vyberte Bez omezení nebo kladné celé číslo v B/s, KB/s, MB/s či GB/s, nejvýše 1 TB/s. Jednotky používají násobky 1024. Limit platí pro kopie hlavních dat, ADS i originálů, nikoli čtení při ověřování. Nízký limit zmenšuje skutečné bloky I/O. Volba i poslední kladná hodnota se pamatují mezi příkazy a restarty nezávisle na profilech. Zrušit v dialogu rychlosti zachová původní volbu.</p>
+<p>Celkový průběh váží odhadovanou práci kopírování a ověřování včetně originálů; nejde jen o počet souborů. ADS se předem neprocházejí, proto může celek zůstat na 99 % do dokončení kontrol. Odhad času je při zbývajícím omezeném kopírování skrytý, protože neomezené ověřování nelze předpovědět z limitu kopie.</p>
+<h2>Stop a zavření</h2>
+<p>Malý × vedle Porovnat zastaví sken a porovnávání. × vedle Synchronizovat přeruší souborovou práci přímo. <b>Zrušit, Escape a křížek okna průběhu</b> se před zrušením zeptají. Zavření hlavního náhledu během souborových operací vyvolá stejný dotaz. Ne obnoví předchozí běh/pozastavení; Ano požádá o přerušení a počká na pracovníka.</p>
+<p><strong>Stop nevrací změny.</strong> Dokončené kopie, nahrazení a mazání zůstanou. Prohlédněte souhrn i oznámený zbytek stagingu a znovu porovnejte. Viz <a href="errors.htm">Chyby operací</a>.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

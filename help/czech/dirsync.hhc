@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1250" /></head><body><ul>
+<li><object type="text/sitemap"><param name="Name" value="Úvod" /><param name="Local" value="index.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Instalace a spuštění pluginu" /><param name="Local" value="hh/dirsync/installation.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Porovnávání adresářů" /><param name="Local" value="hh/dirsync/comparison.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Výsledky, filtry a návrhy" /><param name="Local" value="hh/dirsync/results.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Synchronizace viditelného plánu" /><param name="Local" value="hh/dirsync/synchronization.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Obnova a uložené originály" /><param name="Local" value="hh/dirsync/recovery.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Synchronizační profily" /><param name="Local" value="hh/dirsync/profiles.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Nastavení a vzhled" /><param name="Local" value="hh/dirsync/settings.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Průběh, pozastavení a rychlostní limit" /><param name="Local" value="hh/dirsync/progress.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Chyby operací a opakování" /><param name="Local" value="hh/dirsync/errors.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Export porovnání a výsledků" /><param name="Local" value="hh/dirsync/exports.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Klávesové zkratky" /><param name="Local" value="hh/dirsync/keyboard.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Známá omezení a hlášení problémů" /><param name="Local" value="hh/dirsync/limits.htm" /></object></li>
+</ul></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Export porovnání a výsledků — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Pluginy: Synchronizace adresářů: Export porovnání a výsledků</div>
+<div class="page">
+<p><a href="../../index.htm">Obsah</a> | <a href="errors.htm">Předchozí</a> | <a href="keyboard.htm">Další</a></p>
+<h1>Export porovnání a výsledků</h1>
+<p>Šipkou <b>Synchronizovat → Exportovat porovnání a výsledky…</b> nebo podnabídkou <b>Viditelný plán</b> uložte CSV či čitelný text. Export zahrnuje <strong>všechny načtené řádky</strong>, také skryté a ručně přeskočené, aktivní filtry, kořeny/volby i zaznamenané výsledky posledního potvrzeného příkazu.</p>
+<p>Vyloučení při potvrzení se rozlišuje od skrytých a ručně přeskočených řádků, přeskočení za běhu, blokování závislostí a nezahájené práce. Export obsahuje zaznamenané výsledky a odkazy na obnovu; nejde o nové ověření souborů ani chronologický protokol odolný proti pádu. Exportujte před novým Porovnat nebo zavřením, které tento paměťový přehled nahradí či zruší.</p>
+<p>Vyberte existující výstupní adresář mimo oba porovnávané stromy a nastavené/aktuální adresáře obnovy. Export připraví a publikuje celý výstup; běžný výběrový dialog potvrdí nahrazení staršího reportu. Nevytváří adresáře a nemění porovnávané soubory.</p>
+<h2>Formáty</h2>
+<p>Oba formáty používají UTF-8 s BOM, CRLF, stálé anglické názvy/kódy polí a přesné číselné bajty/UTC FILETIME. CSV odděluje čárkami a všechna pole uzavírá do uvozovek. Text podobný vzorci dostane apostrof kvůli bezpečnosti tabulkových procesorů; velká celá čísla importujte jako text, pokud záleží na přesných číslicích. Textový formát používá oddíly a escapuje řídicí znaky.</p>
+<p>Velké exporty nyní běží synchronně s čekacím kurzorem bez samostatného průběhu/Stop. Reporty obsahují skutečné cesty a údaje souborů. Před sdílením v hlášení chyby odstraňte soukromé údaje z kopie reportu.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

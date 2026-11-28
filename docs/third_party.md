@@ -1,5 +1,7 @@
 # Použité komponenty a zdroje
 
+HTML nápověda: dvojice `salamander_help.css` / `salamander_help_shared.css` v `help/english/hh/` a `help/czech/hh/` je převzata beze změn z nápovědy File Comparatoru Open Salamanderu (`src/plugins/filecomp/help/hh/`). Autorství Open Salamander Authors, GPL-2.0-or-later, viz [LICENSE](../LICENSE). Texty témat jsou napsané pro tento plugin. Podrobnosti zdrojů, sestavení a kódování jsou v [help/README.md](../help/README.md). CHM vytváří externí nástroj Free Pascal `chmcmd` (ověřena verze 3.2.2 dodaná s Lazarusem); compiler se nepřibaluje ani nestahuje při běžném sestavení.
+
 SDK a společná podpora: Open Salamander / Samandarin contributors. Původní copyrightové a licenční hlavičky jsou zachované v `vendor/`; přesné vstupní a exportované hashe uvádí `EXPORT-SUPPORT.json`.
 
 Knihovna vzhledu: darkmodelib od ozone10 a přispěvatelů. Licence MPL-2.0, MIT a licence dílčích komponent jsou přibalené v adresáři knihovny a v balíčku pod `licenses/`.

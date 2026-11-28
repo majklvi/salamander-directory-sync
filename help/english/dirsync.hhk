@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /></head><body><ul>
+<li><object type="text/sitemap"><param name="Name" value="Asymmetric deletion" /><param name="Local" value="hh/dirsync/synchronization.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Comparing directories" /><param name="Local" value="hh/dirsync/comparison.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="CSV and text" /><param name="Local" value="hh/dirsync/exports.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Exporting comparison and results" /><param name="Local" value="hh/dirsync/exports.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Hidden and system files" /><param name="Local" value="hh/dirsync/comparison.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Import and export profiles" /><param name="Local" value="hh/dirsync/profiles.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Installation and opening the plugin" /><param name="Local" value="hh/dirsync/installation.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Introduction" /><param name="Local" value="index.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Keep originals" /><param name="Local" value="hh/dirsync/recovery.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Keyboard shortcuts" /><param name="Local" value="hh/dirsync/keyboard.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Known limitations and reporting problems" /><param name="Local" value="hh/dirsync/limits.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Manual restoration" /><param name="Local" value="hh/dirsync/recovery.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Masks" /><param name="Local" value="hh/dirsync/comparison.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Operation errors and retry" /><param name="Local" value="hh/dirsync/errors.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Overwriting" /><param name="Local" value="hh/dirsync/synchronization.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Preferences and appearance" /><param name="Local" value="hh/dirsync/settings.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Progress, pause and speed limit" /><param name="Local" value="hh/dirsync/progress.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Recovery and stored originals" /><param name="Local" value="hh/dirsync/recovery.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Relative sizes and timestamps" /><param name="Local" value="hh/dirsync/settings.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Results, filters and proposals" /><param name="Local" value="hh/dirsync/results.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Retry / Skip / Skip all" /><param name="Local" value="hh/dirsync/errors.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Skip proposals" /><param name="Local" value="hh/dirsync/results.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Stop and Close" /><param name="Local" value="hh/dirsync/progress.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Synchronization profiles" /><param name="Local" value="hh/dirsync/profiles.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Synchronizing the visible plan" /><param name="Local" value="hh/dirsync/synchronization.htm" /></object></li>
+<li><object type="text/sitemap"><param name="Name" value="Time tolerance" /><param name="Local" value="hh/dirsync/comparison.htm" /></object></li>
+</ul></body></html>

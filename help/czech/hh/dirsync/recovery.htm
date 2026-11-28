@@ -1,0 +1,25 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Obnova a uložené originály — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Pluginy: Synchronizace adresářů: Obnova a uložené originály</div>
+<div class="page">
+<p><a href="../../index.htm">Obsah</a> | <a href="synchronization.htm">Předchozí</a> | <a href="profiles.htm">Další</a></p>
+<h1>Obnova a uložené originály</h1>
+<p><b>Uchovat originály</b> je společná zapamatovaná volba v Nastavení. V nové konfiguraci je <b>vypnutá</b>. Zapnutí vyžaduje platný absolutní adresář obnovy mimo oba porovnávané stromy, který není ani předkem některého z nich. Již uložená volba se zachová. Výběrový dialog umí vytvořit nový adresář.</p>
+<p>Při zapnutém uchování se před synchronizačním přepisem nebo mazáním nezávisle zkopírují a ověří původní cíle. Selhání uchování blokuje závislou destruktivní operaci; nezávislá práce může pokračovat podle rozhodnutí u chyby. Kopie zdědí oprávnění adresáře obnovy. Ponechte dost místa pro originály i staging.</p>
+<p>Při vypnutém uchování synchronizační přepisy a mazání nevytvářejí nové kopie pro obnovu ani trvalý protokol provedení a nepoužívají Koš. Vypnutí neodstraní starší kopie. Dokončené změny po Stop zůstávají.</p>
+<h2>Uložené originály</h2>
+<p>Otevřete <b>Nastavení → Uložené originály…</b>, také při vypnutém uchování. Nahoře vyberte relaci a dole položku; dvojklik otevře podrobnosti. Relace zaznamenává pokus o uchování originálů, nikoli dobu otevření pluginu. Souhrnná synchronizace může vytvořit samostatné relace pro přepisy a mazání.</p>
+<p>Kontextové nabídky výslovně rozlišují <b>Kopírovat … cestu do schránky</b> a <b>Otevřít … adresář v Průzkumníku</b>. V dolním seznamu Ctrl+C kopíruje původní cestu a Ctrl+Shift+C uloženou cestu. <b>Aktualizovat</b> nebo <b>F5</b> znovu načte záznamy a dostupnost. Zaznamenaný úspěch je historická evidence, nikoli nové ověření obsahu.</p>
+<h2>Ruční obnova</h2>
+<ol><li>Najděte relaci a <code>manifest.jsonl</code> uvedené v souhrnu operace.</li><li>U úspěšně uložené položky spárujte cesty <code>original</code> a <code>saved</code>. Prohlédněte zaznamenaný výsledek a dostupnost kopie.</li><li>Uložený soubor zkopírujte do odděleného kontrolního adresáře a před vrácením na požadované místo běžnými příkazy správce souborů prohlédněte jeho data.</li><li>Podle adresářových záznamů případně obnovte strukturu. Nekopírujte celý pomocný strom relace přes původní kořen.</li></ol>
+<p>Původní ACL, přesná metadata adresářů a všechny NTFS vlastnosti se automaticky neobnovují. Přehled nenabízí automatickou obnovu ani úklid. <strong>Uchování originálů není nezávislá záloha ani automatické vrácení změn.</strong></p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

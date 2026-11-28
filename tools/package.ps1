@@ -6,6 +6,7 @@ $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $output=[IO.Path]::GetFullPath($OutputDirectory)
 if(Test-Path -LiteralPath $output){throw 'Output directory must be new.'}
+& (Join-Path $PSScriptRoot 'test-help.ps1')
 $binary=Join-Path $repo 'out\bin\Release_x64\dirsync'
 $inputs=@('dirsync.spl','lang\english.slg','lang\czech.slg')
 foreach($relative in $inputs){
@@ -25,6 +26,16 @@ $payload=Join-Path $output 'payload\dirsync'
 [void][IO.Directory]::CreateDirectory((Join-Path $payload 'lang'))
 [void][IO.Directory]::CreateDirectory((Join-Path $payload 'licenses'))
 foreach($relative in $inputs){Copy-Item -LiteralPath (Join-Path $binary $relative) -Destination (Join-Path $payload $relative)}
+foreach($locale in @('english','czech')){
+ $helpSource=Join-Path $repo "help\$locale"
+ $helpTarget=Join-Path $payload "help\$locale"
+ foreach($file in Get-ChildItem -LiteralPath $helpSource -File -Recurse | Where-Object{$_.Extension -in @('.htm','.css')}){
+  $destination=Join-Path $helpTarget ([IO.Path]::GetRelativePath($helpSource,$file.FullName))
+  [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
+  Copy-Item -LiteralPath $file.FullName -Destination $destination
+ }
+ Copy-Item -LiteralPath (Join-Path $repo "help\compiled\$locale\dirsync.chm") -Destination (Join-Path $helpTarget 'dirsync.chm')
+}
 $revision=& git -C $repo rev-parse HEAD
 if($LASTEXITCODE -ne 0){throw 'Source revision unavailable.'}
 $sourceChanges=& git -C $repo status --porcelain
@@ -53,6 +64,9 @@ function Read-PackageGuide([string]$source){
   $resolved=[IO.Path]::GetFullPath((Join-Path ([IO.Path]::GetDirectoryName($sourcePath)) $file))
   if(!(Test-Path -LiteralPath $resolved -PathType Leaf)){throw "Missing documentation link: $source -> $link"}
   if($guideTargets.ContainsKey($resolved)){$target=$guideTargets[$resolved]}
+  elseif($resolved.StartsWith((Join-Path $repo 'help')+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){
+   $target=[IO.Path]::GetRelativePath($repo,$resolved).Replace('\','/')
+  }
   else{
    $relative=[IO.Path]::GetRelativePath($repo,$resolved).Replace('\','/')
    if($relative -eq '..' -or $relative.StartsWith('../')){throw "Documentation link outside repository: $link"}
@@ -86,6 +100,8 @@ using Plugins Manager > Add. English and Czech modules are in lang/.
 No compilation is needed to install this package.
 English: read PILOT.md before testing and README.md for the full guide.
 Cesky: PILOT.cs.md a README.cs.md. Development records remain on GitHub.
+F1 opens the local help in help/english or help/czech. CHM and HTML included.
+Help styles: Open Salamander Authors, GPL-2.0-or-later; see LICENSE.
 Unsigned local build; no catalog release or installer registration changes.
 "@
 [IO.File]::WriteAllText((Join-Path $payload 'NOTICE.txt'),$notice,[Text.UTF8Encoding]::new($false))
@@ -106,6 +122,12 @@ foreach($entry in $manifest){
 if(Test-Path -LiteralPath (Join-Path $unpacked 'docs')){throw 'Development docs must not be packaged.'}
 $unpackedFiles=@(Get-ChildItem -LiteralPath $unpacked -File -Recurse)
 if($unpackedFiles.Count -ne $manifest.Count+1){throw 'Extracted file inventory mismatch.'}
+foreach($locale in @('english','czech')){
+ foreach($relative in @('index.htm','dirsync.chm','hh\salamander_help.css','hh\salamander_help_shared.css')){
+  if(!(Test-Path -LiteralPath (Join-Path $unpacked "help\$locale\$relative") -PathType Leaf)){throw "Missing installed help: $locale/$relative"}
+ }
+ if(@(Get-ChildItem -LiteralPath (Join-Path $unpacked "help\$locale") -Filter '*.htm' -File -Recurse).Count -ne 13){throw "Incomplete installed help: $locale"}
+}
 foreach($guide in $guides){
  $path=Join-Path $unpacked $guide.target
  $text=[IO.File]::ReadAllText($path)

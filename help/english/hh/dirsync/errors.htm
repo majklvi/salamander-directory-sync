@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Operation errors and retry — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Operation errors and retry</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="progress.htm">Previous</a> | <a href="exports.htm">Next</a></p>
+<h1>Operation Errors and Retry</h1>
+<p>Supported recoverable errors pause the current command and identify the operation, phase, paths and Windows error. Examples include a sharing violation or insufficient space before changing the target. Long paths are shortened for display; their full value remains selectable/copyable and available in tooltips.</p>
+<table><tr><th>Choice</th><th>Result</th></tr><tr><td>Retry</td><td>Revalidate the remaining confirmed plan and restart only this unpublished item with fresh staging. Earlier successes are not repeated.</td></tr><tr><td>Skip</td><td>Exclude this item and continue independent confirmed work.</td></tr><tr><td>Skip all</td><td>Apply the same decision to matching operation/phase/site/Windows-error cases in this command only. Reset at the next command.</td></tr><tr><td>Cancel</td><td>End the remaining command; retain completed changes.</td></tr></table>
+<p>A skipped original save blocks its dependent overwrite/deletion. Retained children protect every planned ancestor. Independent later stages of combined synchronization can continue after Skip. Skipping a save does not suppress a different overwrite error or silently turn recovery OFF.</p>
+<h2>Errors that always stop</h2>
+<p>Verification mismatch, invalidated plans, errors after publication, uncertain removal, shared manifest/journal write failure and staging residue are fatal. There is no Ignore verification, automatic elevation, automatic rollback or retry of an already published operation. A source/target changed after Compare requires a fresh comparison.</p>
+<p><b>Settings → Stop at first error</b> ends remaining work immediately instead of asking for supported recoverable errors. It is remembered globally and OFF by default.</p>
+<h2>Reading the outcome</h2>
+<p>Distinguish completed, execution-skipped, dependency-blocked, failed/cancelled and unstarted work. A published target followed by a failure remains an incomplete result. Inspect the actual error and recovery paths; do not assume reaching the end of the list means everything succeeded. Export results before another Compare or closing.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Synchronizing the visible plan — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Synchronizing the visible plan</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="results.htm">Previous</a> | <a href="recovery.htm">Next</a></p>
+<h1>Synchronizing the Visible Plan</h1>
+<p>Press the main <b>Synchronize…</b> button for compact combined confirmation. It shows both roots, available counts and recovery status. Choose <b>Left to right</b> and <b>Right to left</b> independently. These choices restrict existing proposals; they do not reverse arrows or change filters.</p>
+<p><b>Allow overwriting</b> includes existing-file replacements in the selected directions. Clearing it keeps new copies eligible but excludes overwrites and their original saves. The separate <b>Delete on the right</b> choice applies only to eligible asymmetric deletion proposals. Zero-count choices are disabled.</p>
+<p><b>Details…</b> opens the exact selected subset without starting it. <b>Settings…</b> lets you change the shared recovery preference and directory immediately before execution; the confirmation updates after acceptance. Recovery OFF hides the path. No selection disables OK. Cancel leaves the comparison intact.</p>
+<table><tr><th>Stage</th><th>Action</th></tr><tr><td>1. New items</td><td>Copy new files and physically empty directories; file copies create necessary parents.</td></tr><tr><td>2. Overwrites</td><td>Save promised originals, then replace eligible existing files while preserving target permissions.</td></tr><tr><td>3. Deletions</td><td>Save promised originals, remove eligible files, then remove explicitly planned empty directories deepest first.</td></tr></table>
+<p>Skipped or excluded children protect their parents. Nonempty directories are never recursively removed as a fallback. Pending items must still match the confirmed plan before later stages or Retry.</p>
+<h2>Separate commands</h2>
+<p>The Synchronize arrow and the row menu's <b>Visible plan</b> submenu retain separate new-copy, original-save, overwrite, delete, summary and export commands. Each file operation has its own confirmation and uses visible eligible proposals, not the highlighted selection. A separate original-save command creates recovery copies without executing replacements.</p>
+<p>After a batch, inspect the summary and compare again before another execution. Read <a href="errors.htm">Operation errors</a> and <a href="progress.htm">Progress and cancellation</a>. <strong>Completed operations are not rolled back.</strong></p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

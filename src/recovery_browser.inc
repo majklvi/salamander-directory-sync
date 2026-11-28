@@ -120,6 +120,7 @@ void StoredMenu(StoredBrowser& b,HWND list,LPARAM position) {
     if(command)StoredCommand(b,command);
 }
 INT_PTR CALLBACK StoredDialog(HWND window,UINT message,WPARAM w,LPARAM l) {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_RECOVERY);return TRUE;}
     auto* b=reinterpret_cast<StoredBrowser*>(GetWindowLongPtrW(window,DWLP_USER));
     try{
         if(message==WM_INITDIALOG){b=reinterpret_cast<StoredBrowser*>(l);b->window=window;

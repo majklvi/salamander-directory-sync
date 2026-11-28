@@ -4,6 +4,8 @@
 > **ALPHA SOFTWARE — RISK OF DATA LOSS. NOT FOR PRODUCTION USE.**
 > Use entirely at your own risk. The authors and contributors provide **NO WARRANTY** and accept **NO RESPONSIBILITY OR LIABILITY FOR ANY LOSS OR CORRUPTION OF DATA**. Test only on disposable copies with a separate, verified backup. Recovery copies do not provide automatic rollback or eliminate the risk of data loss.
 
+**Offline help:** F1 opens a topic for the current plugin window. [English HTML help](../help/english/index.htm) is also readable in a browser. Install the complete plugin directory, including `help/english` and `help/czech`; both contain CHM and HTML. This is an unreleased addition after 0.4.0.
+
 [Česky](directory-sync-plugin.md) · [Pilot instructions and bug reporting](directory-sync-plugin-pilot-guide.en.md)
 
 This guide covers **0.4.0 ALPHA**, released on 22 October 2026 for Samandarin without SDK extensions. Other documents retain dated design and test evidence; their old limitations and test counts do not describe the current state. The lowest tested host versions are 0.15.1 in user testing and unreleased 0.16 in AI-automated testing of a custom developer build.

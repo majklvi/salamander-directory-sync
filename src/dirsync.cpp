@@ -17,6 +17,7 @@
 #include "versinfo.rh2"
 #include "previewlayout.h"
 #include "displayformat.h"
+#include "help.h"
 #include "spl_gui.h"
 #include "Darkmodelib.h"
 #include <thread>
@@ -219,6 +220,7 @@ std::wstring Text(int id)
 }
 void Message(HWND parent, int id)
 { DarkModeMessageBoxW(parent, Text(id).c_str(), Text(IDS_NAME).c_str(), MB_OK | MB_ICONINFORMATION); }
+#include "help_ui.inc"
 bool PersistSettings(HWND parent)
 {
     bool saved=false;
@@ -450,6 +452,7 @@ void InformationMenu(HWND window,const Information& info,LPARAM position)
 }
 INT_PTR CALLBACK InformationDialog(HWND window,UINT message,WPARAM w,LPARAM l)
 {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_RESULTS);return TRUE;}
     auto* info=reinterpret_cast<Information*>(GetWindowLongPtrW(window,DWLP_USER));
     try {
         if(message==WM_INITDIALOG) {
@@ -962,7 +965,7 @@ INT_PTR AppearanceBody(HWND window,UINT message,WPARAM w,LPARAM l)
     if(message==WM_HELP) {
         auto* help=reinterpret_cast<HELPINFO*>(l);
         int id=help?GetDlgCtrlID(reinterpret_cast<HWND>(help->hItemHandle)):0;
-        if(id==IDC_KEEP_ORIGINALS || id==IDC_RECOVERY_ROOT) Message(window,id==IDC_KEEP_ORIGINALS?IDS_TIP_KEEP:IDS_SAVE_ROOT);
+        ShowHelp(window,id==IDC_KEEP_ORIGINALS || id==IDC_RECOVERY_ROOT?IDH_DIRSYNC_RECOVERY:IDH_DIRSYNC_SETTINGS);
         return TRUE;
     }
     if(message==WM_DRAWITEM && w>=IDC_COLOR_SAMPLE_FIRST && w<IDC_COLOR_SAMPLE_FIRST+7) {
@@ -1396,6 +1399,7 @@ bool EditedProposals(const Preview& p)
 }
 INT_PTR CALLBACK DiscardProposalsDialog(HWND window,UINT message,WPARAM w,LPARAM l)
 {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_RESULTS);return TRUE;}
     PreviewCallback callback;
     if(message==WM_INITDIALOG){auto* p=reinterpret_cast<Preview*>(l);p->discardQuestionWindow=window;
         if(general){ConfigureDark(window);general->MultiMonCenterWindow(window,GetParent(window),FALSE);}
@@ -1459,6 +1463,7 @@ template<class Persist> ProfileSaveResult SaveClosingProfile(Preview& p,Persist 
 }
 INT_PTR CALLBACK ProfileCloseProc(HWND window,UINT message,WPARAM w,LPARAM l)
 {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_PROFILES);return TRUE;}
     if(message==WM_INITDIALOG) {
         if(general) {ConfigureDark(window);general->MultiMonCenterWindow(window,GetParent(window),FALSE);}return TRUE;
     }
@@ -1509,6 +1514,7 @@ void ApplyProfile(Preview& p,const dirsync::Profile& profile)
 struct ProfileNameDialog {std::wstring name;bool rename=false;};
 INT_PTR CALLBACK ProfileNameProc(HWND window,UINT message,WPARAM w,LPARAM l)
 {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_PROFILES);return TRUE;}
     auto* data=reinterpret_cast<ProfileNameDialog*>(GetWindowLongPtrW(window,DWLP_USER));
     if(message==WM_INITDIALOG) {
         data=reinterpret_cast<ProfileNameDialog*>(l);SetWindowLongPtrW(window,DWLP_USER,l);
@@ -1636,6 +1642,7 @@ void ManagerControls(HWND window,ProfileManager& manager)
 }
 INT_PTR CALLBACK ProfileManagerProc(HWND window,UINT message,WPARAM w,LPARAM l)
 {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_PROFILES);return TRUE;}
     auto* data=reinterpret_cast<ProfileManager*>(GetWindowLongPtrW(window,DWLP_USER));
     if(message==WM_INITDIALOG) {
         data=reinterpret_cast<ProfileManager*>(l);SetWindowLongPtrW(window,DWLP_USER,l);
@@ -2621,8 +2628,9 @@ INT_PTR CALLBACK DialogBody(HWND window, UINT message, WPARAM w, LPARAM l)
     case WM_HELP: {
         auto* help=reinterpret_cast<HELPINFO*>(l);
         int id=help?GetDlgCtrlID(reinterpret_cast<HWND>(help->hItemHandle)):0;
-        Message(window,id==IDC_MASK?IDS_TIP_MASK:id==IDC_KEEP_ORIGINALS?IDS_TIP_KEEP:
-            id==IDC_STOP?IDS_TIP_STOP_COMPARE:id==IDC_STOP_SYNC?IDS_TIP_STOP_SYNC:id==IDC_SYNCHRONIZE?IDS_TIP_SCOPE:IDS_HELP);
+        ShowHelp(window,id==IDC_SYNCHRONIZE || id==IDC_STOP_SYNC?IDH_DIRSYNC_SYNCHRONIZATION:
+            id==IDC_LIST || (id>=IDC_EQUAL && id<=IDC_TORIGHT)?IDH_DIRSYNC_RESULTS:
+            id==IDC_SETTINGS?IDH_DIRSYNC_SETTINGS:id==IDC_PROFILE_MENU?IDH_DIRSYNC_PROFILES:IDH_DIRSYNC_COMPARISON);
         return TRUE;
     }
     case WM_GETMINMAXINFO:
@@ -3024,7 +3032,7 @@ public:
         }
         return FALSE; // Preserve panel selections; completed copies refresh via notifications.
     }
-    BOOL WINAPI HelpForMenuItem(HWND parent, int) override { Message(parent, IDS_HELP); return TRUE; }
+    BOOL WINAPI HelpForMenuItem(HWND parent, int) override { ShowHelp(parent); return TRUE; }
     void WINAPI BuildMenu(HWND, CSalamanderBuildMenuAbstract*) override {}
 } menu;
 class Plugin final : public CPluginInterfaceAbstract

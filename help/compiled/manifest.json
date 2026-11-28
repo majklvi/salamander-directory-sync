@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "compiler": "Free Pascal chmcmd",
+  "sources": [
+    {
+      "path": "help/czech/dirsync.hhc",
+      "sha256": "ee2632e68161a2081bb317b135afbf99aec563d853f89582ac0c7e33f984b077"
+    },
+    {
+      "path": "help/czech/dirsync.hhk",
+      "sha256": "46f0824bb7350a2ea02c12f9a2e622847506ca20a2214441ef98c588e497b06b"
+    },
+    {
+      "path": "help/czech/dirsync.hhp",
+      "sha256": "de1b07509c04c7f57587d1d87a6ab7454c3f801d3db315213a8c7ad85a96eb08"
+    },
+    {
+      "path": "help/czech/hh/dirsync/comparison.htm",
+      "sha256": "7fa954e4e9d1911d3a5afc0d874f91b288131f35ed3fddcbe4bc2d976922403b"
+    },
+    {
+      "path": "help/czech/hh/dirsync/errors.htm",
+      "sha256": "80142f9f1f75d28d28e9b93f916ed8704c0fa20820e98e0bd53882e26d03269c"
+    },
+    {
+      "path": "help/czech/hh/dirsync/exports.htm",
+      "sha256": "aa34b8be40442c10e182b82a73359206e0a4114cc007af799d4a4266ee0eb533"
+    },
+    {
+      "path": "help/czech/hh/dirsync/installation.htm",
+      "sha256": "134c580b713e41b014bf95b108230fcb381829cf5e0d2e6dcd6c938837cf8674"
+    },
+    {
+      "path": "help/czech/hh/dirsync/keyboard.htm",
+      "sha256": "6b51d117e8e3d49078de2df7ba9b843832bcb3eb2813b03e2220860b25d8cdd3"
+    },
+    {
+      "path": "help/czech/hh/dirsync/limits.htm",
+      "sha256": "addae28dd767307da184861a1ef409ff32655b6f899a6deeac83a619fcbdd197"
+    },
+    {
+      "path": "help/czech/hh/dirsync/profiles.htm",
+      "sha256": "55f04169c23871ed2c536b51a71f51cd5e1093a4e78068bdefe4934b6d6a517b"
+    },
+    {
+      "path": "help/czech/hh/dirsync/progress.htm",
+      "sha256": "578b72994c18c555e197538979132914a4a874fa3d2858fbe424581f21682181"
+    },
+    {
+      "path": "help/czech/hh/dirsync/recovery.htm",
+      "sha256": "14f469d85568c9673a7983e153f5b492be44bc40344103927e6b2ed7bf3d0071"
+    },
+    {
+      "path": "help/czech/hh/dirsync/results.htm",
+      "sha256": "151ca47e89554804f5c02b0603e1d944a4f162fab0cfec7332e50ece3ed0c390"
+    },
+    {
+      "path": "help/czech/hh/dirsync/settings.htm",
+      "sha256": "aefcb374e8af1249525005ad7811735a00b047acd648704f0ad35af601c077d0"
+    },
+    {
+      "path": "help/czech/hh/dirsync/synchronization.htm",
+      "sha256": "899e9b232233f073a5c92145526583979dd3cf697af408dfb1d6f2a7c712c729"
+    },
+    {
+      "path": "help/czech/hh/salamander_help_shared.css",
+      "sha256": "9ddcc175ea08c048166836d03a4fd492f2d16b031cb35aaf4cf081a6ddafe5fb"
+    },
+    {
+      "path": "help/czech/hh/salamander_help.css",
+      "sha256": "887cd15da97f79b12d93f9f4149b5192a0e09a5bf173ef75ab9bbcd0f61563a0"
+    },
+    {
+      "path": "help/czech/index.htm",
+      "sha256": "d2bfd22efa0d1d03b728fc082f22765173cabaac39710cfa0ffca947292a33f2"
+    },
+    {
+      "path": "help/english/dirsync.hhc",
+      "sha256": "b0091a52ed082884646171cd2edf8f959225d1870367c9781ac9973fb8573a4d"
+    },
+    {
+      "path": "help/english/dirsync.hhk",
+      "sha256": "cf51f223fcaf80ecf16f3105e63025c8bb905b654d9df681c21e9b91e3a26070"
+    },
+    {
+      "path": "help/english/dirsync.hhp",
+      "sha256": "f5c170fa6bdd7d113ba2c360bb9d489b3008e543f013df0b4e3cfb4812ac6572"
+    },
+    {
+      "path": "help/english/hh/dirsync/comparison.htm",
+      "sha256": "127b39de0d89528dff03d6731ae4ed42883352102965df80da74ebe4dd7de6ff"
+    },
+    {
+      "path": "help/english/hh/dirsync/errors.htm",
+      "sha256": "3a3f4776f4cbb50766cb28ef2fa8b337bf92d1b3d7af406259b7caef7cac85a9"
+    },
+    {
+      "path": "help/english/hh/dirsync/exports.htm",
+      "sha256": "ae48b980a9a9ff039b9678a80a6756e3b98b804ad7098d233050c9e7f26545eb"
+    },
+    {
+      "path": "help/english/hh/dirsync/installation.htm",
+      "sha256": "985fe9b352360fe3677913b601bca598a6a108cbfffa961ffce0223729181391"
+    },
+    {
+      "path": "help/english/hh/dirsync/keyboard.htm",
+      "sha256": "f3aeaecfc3a119587d4ca263ce2ac9e8e384e1cbbc33703a8e1930917557870a"
+    },
+    {
+      "path": "help/english/hh/dirsync/limits.htm",
+      "sha256": "775395b81edcaecea9cc2752b2bba2e15ba8dba50d96e9e6561cdd5ac27576f2"
+    },
+    {
+      "path": "help/english/hh/dirsync/profiles.htm",
+      "sha256": "ef1606b1068610414835e5a70f9410ec0e0d5651216528d31e32f349f09f7fc7"
+    },
+    {
+      "path": "help/english/hh/dirsync/progress.htm",
+      "sha256": "821fb04565c9a1991d1604934f00c141831fa6d1481df1b7a52b31643ff60bb0"
+    },
+    {
+      "path": "help/english/hh/dirsync/recovery.htm",
+      "sha256": "6321a83475e9533b33a69f1db39400d2b5ecf289ff9897c9a7e0989742d28ba2"
+    },
+    {
+      "path": "help/english/hh/dirsync/results.htm",
+      "sha256": "0ee2de73af4999a0216b5575d76f599ca7917395a05ce12a1c2dd8fc80227dbe"
+    },
+    {
+      "path": "help/english/hh/dirsync/settings.htm",
+      "sha256": "5775c217c9e8954ea62b6983070f6a9beab808ce79e307831d821f14a46e5f9d"
+    },
+    {
+      "path": "help/english/hh/dirsync/synchronization.htm",
+      "sha256": "6a4b3bd397ba57380bde5b4472e1fdfffbcc002c223b66218abbda7594242fdb"
+    },
+    {
+      "path": "help/english/hh/salamander_help_shared.css",
+      "sha256": "9ddcc175ea08c048166836d03a4fd492f2d16b031cb35aaf4cf081a6ddafe5fb"
+    },
+    {
+      "path": "help/english/hh/salamander_help.css",
+      "sha256": "887cd15da97f79b12d93f9f4149b5192a0e09a5bf173ef75ab9bbcd0f61563a0"
+    },
+    {
+      "path": "help/english/index.htm",
+      "sha256": "12fd0002a4d42590b382e2b7b7a7e493405f07ed71d24e99b36a2176589312e9"
+    },
+    {
+      "path": "src/help_context.h",
+      "sha256": "fcdd4f3df9dc7c99214ff7d6ba15d364be8449ec77a9988b6c2865fddf9886d3"
+    }
+  ],
+  "archives": [
+    {
+      "sha256": "568b8898fd3b44749e012dd5f939d3c2523178a1b304dc93b44f06be2b7eda8a",
+      "path": "help/compiled/english/dirsync.chm"
+    },
+    {
+      "sha256": "c66eac6f3e4cb832842db34c25168bcbcf9f94520e89ee80158398343487c99c",
+      "path": "help/compiled/czech/dirsync.chm"
+    }
+  ]
+}

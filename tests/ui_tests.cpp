@@ -14,6 +14,7 @@
 #include "../src/resource.h"
 #include "../src/previewlayout.h"
 #include "../src/displayformat.h"
+#include "../src/help.h"
 namespace
 {
 int checks = 0;
@@ -321,6 +322,13 @@ int main()
             const wchar_t* value=nullptr;int n=LoadStringW(GetModuleHandleW(nullptr),id,reinterpret_cast<LPWSTR>(&value),0);
             Check(n>0,"localized relative metadata string present");return std::wstring(value,size_t(n));
         };
+        Check(text(IDS_HELP_LANGUAGE)==L"english" || text(IDS_HELP_LANGUAGE)==L"czech","local help language resource is a supported folder");
+        Check(!text(IDS_HELP_UNAVAILABLE).empty(),"missing-help explanation localized");
+        Check(std::wstring(dirsync::HelpLanguage(L"czech"))==L"czech","Czech help follows plugin language");
+        Check(std::wstring(dirsync::HelpLanguage(L"../outside"))==L"english","unrecognized language cannot escape help directory");
+        Check(std::wstring(dirsync::HelpPage(0))==L"index.htm","unknown help context opens local contents");
+        Check(std::wstring(dirsync::HelpPage(IDH_DIRSYNC_PROGRESS))==L"hh/dirsync/progress.htm","speed/progress context maps to authored topic");
+        Check(std::wstring(dirsync::HelpPage(IDH_DIRSYNC_RECOVERY))==L"hh/dirsync/recovery.htm","recovery context maps to authored topic");
         for(int id:{IDS_COLUMN_NAME,IDS_COLUMN_SIZE,IDS_COLUMN_MODIFIED}) Check(!text(id).empty(),"short column captions localized");
         const auto duration=dirsync::RelativeDuration(937840000000,
             {text(IDS_DURATION_DAY),text(IDS_DURATION_HOUR),text(IDS_DURATION_MINUTE),text(IDS_DURATION_SECOND)},text(IDS_DURATION_SUBSECOND));

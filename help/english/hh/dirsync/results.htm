@@ -1,0 +1,26 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Results, filters and proposals — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Results, filters and proposals</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="comparison.htm">Previous</a> | <a href="synchronization.htm">Next</a></p>
+<h1>Results, Filters and Proposals</h1>
+<p>Results are grouped by relative directory. The root group is <code>\</code>. Names appear on the side where the item exists; paired entries show names on both sides. Group headings are not action rows and do not select a whole directory.</p>
+<p>The symmetric columns are <b>Name | Size | Modified | Action | Modified | Size | Name</b>. The first three belong to the left root. Click a heading to sort within each directory, then click again to reverse it. Directory-group order remains fixed. Optional columns are controlled from a heading's menu or Settings.</p>
+<table><tr><th>Mark</th><th>Meaning</th></tr><tr><td>=</td><td>Equal according to the selected comparison criteria.</td></tr><tr><td>≠</td><td>Different; inspect State and Reason.</td></tr><tr><td>→ / ←</td><td>A proposed copy direction, not a completed operation.</td></tr><tr><td>Delete / Skip / Blocked</td><td>A deletion proposal, manual exclusion, or an item that cannot be executed.</td></tr></table>
+<p>Icon filters have tooltips and can be combined. They change which proposals are visible. Blocked/conflicting rows remain visible for inspection. Skip is faded. Colors are configurable; do not rely on color alone.</p>
+<h2>Highlighted rows versus the visible plan</h2>
+<p><strong>Synchronize and its separate plan commands execute all visible eligible proposals, not only highlighted rows.</strong> Filtered-out, Skip, blocked and unresolved rows are excluded.</p>
+<p>Right-click or press <b>Shift+F10</b> to mark highlighted rows for copying left/right, reverse eligible proposals, mark Skip or restore defaults. Marking does not perform file operations. Redundant commands are disabled for a single item; a mixed selection can still apply to its eligible members.</p>
+<p>Compare and root/mask changes ask before discarding manual proposals, including hidden ones. Manual proposals belong to this comparison only; profiles do not save them.</p>
+<h2>Immediate removal</h2>
+<p><b>Remove selected… → Left… / Right… / Both sides…</b> is a separate immediate command for highlighted visible items. Normally it uses the Windows Recycle Bin. Hold <b>Shift while activating the side command</b> for permanent deletion; Shift at the later confirmation does not change the mode. This command does not use Keep originals. Directories must be empty; selecting a parent does not select descendants. Check the confirmation carefully.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

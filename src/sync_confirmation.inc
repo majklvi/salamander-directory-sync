@@ -104,6 +104,7 @@ void UpdateSyncConfirmation(HWND window,SyncConfirmation& choice) {
     RedrawWindow(window,nullptr,nullptr,RDW_INVALIDATE|RDW_ERASE|RDW_ALLCHILDREN);
 }
 INT_PTR CALLBACK SyncConfirmationDialog(HWND window,UINT message,WPARAM w,LPARAM l) {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_SYNCHRONIZATION);return TRUE;}
     PreviewCallback callback;
     auto* choice=reinterpret_cast<SyncConfirmation*>(GetWindowLongPtrW(window,DWLP_USER));
     try {

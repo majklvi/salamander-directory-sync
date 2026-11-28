@@ -41,6 +41,7 @@ LRESULT CALLBACK ErrorPath(HWND path,UINT message,WPARAM w,LPARAM l,UINT_PTR id,
     return DefSubclassProc(path,message,w,l);
 }
 INT_PTR CALLBACK OperationErrorDialog(HWND window,UINT message,WPARAM w,LPARAM l) {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_ERRORS);return TRUE;}
     PreviewCallback callback;
     auto* p=reinterpret_cast<Preview*>(GetWindowLongPtrW(window,DWLP_USER));
     try {

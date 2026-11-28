@@ -207,6 +207,7 @@ LRESULT CALLBACK TransferButton(HWND button,UINT message,WPARAM w,LPARAM l,UINT_
     return DefSubclassProc(button,message,w,l);
 }
 INT_PTR CALLBACK TransferDialog(HWND window,UINT message,WPARAM w,LPARAM l) {
+    if(message==WM_HELP){ShowHelp(window,IDH_DIRSYNC_PROGRESS);return TRUE;}
     auto* p=reinterpret_cast<Preview*>(GetWindowLongPtrW(window,DWLP_USER));
     try{
         if(message==WM_INITDIALOG){p=reinterpret_cast<Preview*>(l);p->transferWindow=window;

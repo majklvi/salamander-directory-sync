@@ -2,6 +2,8 @@
 
 Snapshot: **22 October 2026**, after publication of **0.4.0 ALPHA**. This is the entry point for continuing development in the dedicated Codex project. Update the current-state sections as work advances; preserve dated test reports as evidence for their own revisions.
 
+**Development update, 28 November 2026:** English/Czech offline HTML Help and contextual F1 are implemented after the published release, with bundled CHM snapshots and package/CI validation. Start at [help/README.md](help/README.md); see the [implementation and verification](docs/directory-sync-plugin-html-help.md). Keep the installed `help/` directory beside the SPL. Changes remain unreleased; the published 0.4.0 package is unchanged. Host/SDK and file-operation semantics are unchanged.
+
 ## Project identity and reading order
 
 | Item | Value |

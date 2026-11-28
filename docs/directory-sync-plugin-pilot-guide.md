@@ -4,6 +4,8 @@
 > **ALFA VERZE — NEBEZPEČÍ ZTRÁTY DAT. NENÍ URČENO PRO PRODUKČNÍ POUŽITÍ.**
 > Použití výhradně na vlastní nebezpečí. Autoři a přispěvatelé neposkytují **ŽÁDNOU ZÁRUKU A NENESOU ODPOVĚDNOST ZA JAKOUKOLI ZTRÁTU NEBO POŠKOZENÍ DAT**. Testujte pouze na postradatelných kopiích a mějte nezávislou ověřenou zálohu. Uchování originálů nezajišťuje automatické vrácení změn ani neodstraňuje riziko ztráty dat.
 
+**Místní nápověda:** stiskněte F1 v pluginu nebo otevřete [HTML nápovědu](../help/czech/index.htm). Při instalaci i aktualizaci zachovejte celý adresář `help/`. Nápovědu obsahují vývojové balíčky po 0.4.0; již publikovaný balíček se nemění.
+
 [English](directory-sync-plugin-pilot-guide.en.md)
 
 **0.4.0 ALFA**, vydaná 22. října 2026 pro **Samandarin x64**, čeština i angličtina. Balíček obsahuje zkompilované moduly; instalace nevyžaduje kompilaci. Balíček je nepodepsaný a obsahuje pouze plugin. Pilot je určen pro **kopie místních NTFS dat**; SMB, síťové disky a změny SDK jsou mimo tento pilot.

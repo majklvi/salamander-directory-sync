@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Progress, pause and speed limit — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Progress, pause and speed limit</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="settings.htm">Previous</a> | <a href="errors.htm">Next</a></p>
+<h1>Progress, Pause and Speed Limit</h1>
+<p>Confirmed file operations show a separate <b>Synchronization progress</b> window with source/target paths, current-file and total progress, transferred data, speed and estimated time. Samandarin's panels remain usable; the main synchronization preview is locked while its worker is active.</p>
+<p><b>Minimize</b> minimizes the progress window, which has its own taskbar entry. <b>Pause / Resume</b> cooperatively pauses at a safe checkpoint. Its arrow menu also opens <b>Set speed limit…</b>. The plugin does not join the host's shared transfer queue.</p>
+<h2>Speed limit</h2>
+<p>Select Unlimited or a positive whole number in B/s, KB/s, MB/s or GB/s, up to 1 TB/s. Units use multiples of 1024. The limit applies to main/ADS copies and recovery saves, not verification reads. Low limits reduce actual I/O blocks. The choice and last positive value are remembered across commands and restarts, independently of profiles. Cancel in the speed dialog preserves the prior choice.</p>
+<p>Total progress weights estimated copying and verification work, including original saves; it is not simply a count of files. ADS are not enumerated in advance, so the total can remain at 99% until final checks finish. Estimated time is hidden while limited copying remains because unrestricted verification cannot be predicted from the copy limit.</p>
+<h2>Stop and Close</h2>
+<p>The small × beside Compare stops scanning/comparison. The × beside Synchronize stops file work directly. <b>Cancel, Escape and the progress-window close button</b> ask before cancelling. Closing the main preview during file operations asks the same question. No restores the previous running/paused state; Yes requests cancellation and waits for the worker.</p>
+<p><strong>Stop is not undo.</strong> Completed copies/replacements/deletions remain. Inspect the summary and reported staging residue, then compare again. See <a href="errors.htm">Operation errors</a>.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

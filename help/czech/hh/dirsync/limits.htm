@@ -1,0 +1,22 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Známá omezení a hlášení problémů — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Pluginy: Synchronizace adresářů: Známá omezení a hlášení problémů</div>
+<div class="page">
+<p><a href="../../index.htm">Obsah</a> | <a href="keyboard.htm">Předchozí</a></p>
+<h1>Známá omezení a hlášení problémů</h1>
+<p><strong>0.4.0 je ALFA verze s rizikem ztráty dat a bez záruky.</strong> Testujte postradatelné kopie a mějte nezávislou zálohu. Kopie originálů neznamenají automatické vrácení změn.</p>
+<ul><li>Běhové ověření pokrývá místní NTFS x64; SMB nebylo testováno. Win32/ARM64 jsou kontroly sestavení, nikoli běhové ověření.</li><li>Není databáze historie synchronizace, automatická obnova, zotavení po pádu, úklid záloh, plánování ani automatický start.</li><li>Není společná přenosová fronta hostitele. Hodinová tolerance kvůli letnímu času se nepřebírá. Přechody mezi monitory s různým DPI zůstávají neověřené.</li><li>Reparse body, EFS a nepodporované cloudové/offline položky jsou blokované. Nejde o úplný NTFS klon. Podle obsahu neporovnává ADS. Cíle jen pro čtení se násilně nepřepisují ani nemažou.</li><li>Samostatně lze kopírovat jen fyzicky prázdné adresáře. Mazání adresáře je výslovné a vyžaduje skutečnou prázdnost; nemá rekurzivní náhradní postup.</li><li>Během provádění neměňte stromy jiným programem. Změna potvrzeného plánu se odmítne. Po chybě mohou zůstat vytvoření prázdní rodiče, neúplné záznamy nebo oznámený zbytek stagingu.</li><li>Velké seznamy a exporty mohou pozastavit odezvu UI. Výchozí měření z 0.3.0 nedokládá implementované zrychlení 0.4.0.</li></ul>
+<h2>Hlášení problému</h2>
+<p>Použijte <a href="https://github.com/majklvi/salamander-directory-sync/issues">GitHub Issues projektu</a>. Uveďte verzi pluginu a hash balíčku, hostitele/Windows, jazyk/schéma/DPI, kořeny nebo anonymizované rozložení, masky/volby/filtry, režim obnovy, přesný postup a očekávaný/skutečný výsledek. Nejlepší je malá syntetická reprodukce.</p>
+<p>Před zavřením exportujte porovnání/výsledky nebo zkopírujte souhrn Ctrl+Shift+C. Ze sdílených kopií odstraňte soukromé cesty a data. Po neočekávané změně dat zastavte další zápisy a zachovejte souhrn i záznamy obnovy. Místní nápověda nepotřebuje Internet; otevření odkazu pro hlášení je volitelné.</p>
+<h2>Hledání v nápovědě</h2><p>Použitý CHM kompilátor může při plnotextovém hledání vynechat některá česká slova s diakritikou. Pokud dotaz nic nenajde, použijte Obsah nebo Rejstřík; popisky s diakritikou i texty stránek se zobrazují správně.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

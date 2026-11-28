@@ -50,7 +50,7 @@ INT_PTR CALLBACK TransferSpeedDialog(HWND window,UINT message,WPARAM w,LPARAM l)
         switch(message){
         case WM_COMMAND:
             if((LOWORD(w)==IDC_TRANSFER_SPEED_ENABLE || LOWORD(w)==IDC_TRANSFER_SPEED_UNLIMITED) && HIWORD(w)==BN_CLICKED){EnableTransferSpeed(window);return TRUE;}
-            if(LOWORD(w)==IDHELP){Message(window,IDS_TRANSFER_SPEED_HELP);return TRUE;}
+            if(LOWORD(w)==IDHELP){ShowHelp(window,IDH_DIRSYNC_PROGRESS);return TRUE;}
             if(LOWORD(w)==IDCANCEL){EndDialog(window,IDCANCEL);return TRUE;}
             if(LOWORD(w)==IDOK){
                 uint64_t value=0;
@@ -67,7 +67,7 @@ INT_PTR CALLBACK TransferSpeedDialog(HWND window,UINT message,WPARAM w,LPARAM l)
             }
             break;
         case WM_CLOSE:EndDialog(window,IDCANCEL);return TRUE;
-        case WM_HELP:Message(window,IDS_TRANSFER_SPEED_HELP);return TRUE;
+        case WM_HELP:ShowHelp(window,IDH_DIRSYNC_PROGRESS);return TRUE;
         case WM_DESTROY:if(choice->activeWindow && *choice->activeWindow==window)*choice->activeWindow=nullptr;return TRUE;
         case WM_SETTINGCHANGE:case WM_THEMECHANGED:if(general)ConfigureDark(window);return TRUE;
         }

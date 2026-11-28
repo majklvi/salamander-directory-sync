@@ -1,0 +1,22 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Exporting comparison and results — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Exporting comparison and results</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="errors.htm">Previous</a> | <a href="keyboard.htm">Next</a></p>
+<h1>Exporting Comparison and Results</h1>
+<p>Use <b>Synchronize arrow → Export comparison and results…</b> or the <b>Visible plan</b> submenu to save CSV or readable text. Export includes <strong>all loaded comparison rows</strong>, also hidden and manually skipped rows, with active filters, roots/options and the last confirmed command's recorded outcomes.</p>
+<p>Confirmation exclusions are distinct from hidden/manual-Skip rows, execution skips, dependency blocks and unstarted work. The export includes actual recorded results and recovery references; it is not a fresh filesystem verification or crash-safe chronological journal. Export before a new Compare or closing, which replaces or loses this in-memory report.</p>
+<p>Choose an existing output directory outside both compared trees and configured/current recovery roots. Export stages and publishes the complete output; the native picker confirms replacing an existing report. It creates no directories and changes no compared files.</p>
+<h2>Formats</h2>
+<p>Both formats use UTF-8 with BOM, CRLF, stable English field names/codes and exact numerical bytes/UTC FILETIME ticks. CSV is comma-separated and quotes every field. Formula-like text is prefixed with an apostrophe for spreadsheet safety; import large integer columns as text when exact digits matter. Text uses sections and escaped control characters.</p>
+<p>Large exports currently run synchronously with a wait cursor, without a separate progress/Stop control. Reports contain real paths and file details. Remove private information from a copy before sharing it in a bug report.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

@@ -1,0 +1,61 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=dirsync.chm
+Contents file=dirsync.hhc
+Index file=dirsync.hhk
+Default Window=main
+Default topic=index.htm
+Display compile progress=No
+Full-text search=Yes
+Language=0x405 Czech
+Title=Synchronizace adresáøù – nápovìda
+
+[WINDOWS]
+main=,"dirsync.hhc","dirsync.hhk","index.htm","index.htm",,,,"",0x3520,,0x180e,,,,,,,,0
+
+[FILES]
+index.htm
+hh\salamander_help.css
+hh\salamander_help_shared.css
+hh\dirsync\installation.htm
+hh\dirsync\comparison.htm
+hh\dirsync\results.htm
+hh\dirsync\synchronization.htm
+hh\dirsync\recovery.htm
+hh\dirsync\profiles.htm
+hh\dirsync\settings.htm
+hh\dirsync\progress.htm
+hh\dirsync\errors.htm
+hh\dirsync\exports.htm
+hh\dirsync\keyboard.htm
+hh\dirsync\limits.htm
+
+[ALIAS]
+IDH_DIRSYNC_INDEX=index.htm
+IDH_DIRSYNC_INSTALLATION=hh/dirsync/installation.htm
+IDH_DIRSYNC_COMPARISON=hh/dirsync/comparison.htm
+IDH_DIRSYNC_RESULTS=hh/dirsync/results.htm
+IDH_DIRSYNC_SYNCHRONIZATION=hh/dirsync/synchronization.htm
+IDH_DIRSYNC_RECOVERY=hh/dirsync/recovery.htm
+IDH_DIRSYNC_PROFILES=hh/dirsync/profiles.htm
+IDH_DIRSYNC_SETTINGS=hh/dirsync/settings.htm
+IDH_DIRSYNC_PROGRESS=hh/dirsync/progress.htm
+IDH_DIRSYNC_ERRORS=hh/dirsync/errors.htm
+IDH_DIRSYNC_EXPORTS=hh/dirsync/exports.htm
+IDH_DIRSYNC_KEYBOARD=hh/dirsync/keyboard.htm
+IDH_DIRSYNC_LIMITS=hh/dirsync/limits.htm
+
+[MAP]
+#define IDH_DIRSYNC_INDEX 1000
+#define IDH_DIRSYNC_INSTALLATION 1001
+#define IDH_DIRSYNC_COMPARISON 1002
+#define IDH_DIRSYNC_RESULTS 1003
+#define IDH_DIRSYNC_SYNCHRONIZATION 1004
+#define IDH_DIRSYNC_RECOVERY 1005
+#define IDH_DIRSYNC_PROFILES 1006
+#define IDH_DIRSYNC_SETTINGS 1007
+#define IDH_DIRSYNC_PROGRESS 1008
+#define IDH_DIRSYNC_ERRORS 1009
+#define IDH_DIRSYNC_EXPORTS 1010
+#define IDH_DIRSYNC_KEYBOARD 1011
+#define IDH_DIRSYNC_LIMITS 1012

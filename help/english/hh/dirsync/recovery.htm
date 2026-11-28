@@ -1,0 +1,25 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Recovery and stored originals — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Recovery and stored originals</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="synchronization.htm">Previous</a> | <a href="profiles.htm">Next</a></p>
+<h1>Recovery and Stored Originals</h1>
+<p><b>Keep originals</b> is a shared, remembered preference in Settings. It is <b>OFF in a new configuration</b>. Enabling it requires a valid absolute recovery directory outside both compared trees and not an ancestor of either. Existing saved choices are preserved. The browse dialog can create a new directory.</p>
+<p>With recovery ON, original targets are independently copied and verified before synchronization overwrites or deletions. A failed original save blocks its dependent destructive operation; unrelated work may continue according to the error decision. Recovery copies inherit permissions from the recovery directory. Keep enough free space for both originals and staging.</p>
+<p>With recovery OFF, synchronization overwrites/deletions create no new recovery copy or persistent execution journal and do not use the Recycle Bin. Switching OFF does not remove earlier copies. Completed changes remain after Stop.</p>
+<h2>Stored originals</h2>
+<p>Open <b>Settings → Stored originals…</b>, also when Keep originals is OFF. Select a session above and an item below; double-click an item for details. A session records an attempt to preserve originals, not the lifetime of the plugin window. Combined synchronization can create separate overwrite and deletion sessions.</p>
+<p>Context menus explicitly offer <b>Copy … path to clipboard</b> and <b>Open … directory in Explorer</b>. In the lower list, Ctrl+C copies the original path and Ctrl+Shift+C the saved path. <b>Refresh</b> or <b>F5</b> rereads records and availability. Recorded success is historical evidence, not a fresh content verification.</p>
+<h2>Manual restoration</h2>
+<ol><li>Find the session and <code>manifest.jsonl</code> named in the operation summary.</li><li>Match a successfully saved item's <code>original</code> and <code>saved</code> paths. Inspect the recorded operation result and copy availability.</li><li>Copy the saved file into a separate checking directory and inspect its data before restoring to the desired location with ordinary file-manager commands.</li><li>Recreate directory structure from directory records as needed. Do not copy the entire auxiliary session tree over the original root.</li></ol>
+<p>Original ACLs, exact directory metadata and every NTFS property are not automatically restored. The browser offers no automatic restoration or cleanup. <strong>Keep originals is not an independent backup or automatic rollback.</strong></p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

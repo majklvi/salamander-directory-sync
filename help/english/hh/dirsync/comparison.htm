@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Comparing directories — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Comparing directories</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="installation.htm">Previous</a> | <a href="results.htm">Next</a></p>
+<h1>Comparing Directories</h1>
+<p id="paths">Choose <b>Left directory</b> and <b>Right directory</b>, or use their <b>…</b> browse buttons. The editable drop-downs share a persistent history of 20 distinct directories, updated after a usable completed comparison. Selecting a history entry never starts an operation. Both roots must be physical absolute Windows paths.</p>
+<p id="masks"><b>Masks</b> limits the scan. Use Windows-style wildcards, for example <code>*.txt</code>. Multiple masks are separated with semicolons; <code>|</code> separates exclusions. The default <code>*.*</code> includes all names, also without an extension. Changing roots or the mask invalidates the existing plan.</p>
+<table><tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>Subfolders</td><td>Include the selected directory trees below the roots.</td></tr>
+<tr><td>By content</td><td>Read file data when comparing supported file pairs. Only the main data stream is compared; ADS are not content-compared.</td></tr>
+<tr><td>Ignore date</td><td>Do not use timestamp differences as a comparison criterion. Check the resulting State and Reason before choosing a direction.</td></tr>
+<tr><td>Asymmetric</td><td>Use the left tree as source. Eligible right-only entries become deletion proposals.</td></tr>
+<tr><td>Selected only</td><td>Restrict the scan using the selection captured from the host panels. Review the roots and scope before Compare.</td></tr>
+<tr><td>Empty folders</td><td>Include empty-directory rows. Only physically empty new directories can be copied as standalone items.</td></tr></table>
+<p>Press <b>Compare</b>. Scanning and comparison read data without synchronizing it. The adjoining <b>×</b> stops this work. The six scan options apply to the next Compare: changing them retains the current results and manual proposals, and the status bar notes that results use earlier options.</p>
+<h2>Dates and unsupported entries</h2>
+<p>Every Compare reads the host's ordinary time-tolerance setting (normally two seconds); disabling it requests exact timestamps. If unavailable, the fallback is three seconds. Hourly/DST tolerance is not inherited. Hidden/System items matching masks and scope are included even when host panels hide them; their attributes appear in tooltips.</p>
+<p>Read failures and unsupported or ambiguous items are blocked, not treated as missing or equal. Do not derive deletion from an unreadable source. See <a href="results.htm">Reviewing results</a>.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

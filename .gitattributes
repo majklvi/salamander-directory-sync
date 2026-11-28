@@ -1,0 +1,9 @@
+# The bundled CHM manifest hashes exact source bytes, including legacy-encoded
+# Czech help metadata and the original help styles. Preserve them on checkout.
+/help/english/** -text whitespace=cr-at-eol
+/help/czech/** -text whitespace=cr-at-eol
+/src/help_context.h -text whitespace=cr-at-eol
+# Preserve upstream styles verbatim, including their original whitespace.
+/help/english/hh/*.css -whitespace
+/help/czech/hh/*.css -whitespace
+/help/compiled/**/*.chm binary

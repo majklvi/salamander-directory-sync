@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Synchronizace viditelného plánu — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Pluginy: Synchronizace adresářů: Synchronizace viditelného plánu</div>
+<div class="page">
+<p><a href="../../index.htm">Obsah</a> | <a href="results.htm">Předchozí</a> | <a href="recovery.htm">Další</a></p>
+<h1>Synchronizace viditelného plánu</h1>
+<p>Hlavní tlačítko <b>Synchronizovat…</b> otevře kompaktní souhrnné potvrzení. Ukazuje oba kořeny, dostupné počty a stav uchování originálů. Nezávisle vyberte <b>Zleva doprava</b> a <b>Zprava doleva</b>. Tyto volby pouze omezují existující návrhy; neobracejí šipky a nemění filtry.</p>
+<p><b>Povolit přepisování</b> zahrne nahrazení existujících souborů ve zvolených směrech. Vypnutí zachová nové kopie, ale vynechá přepisy i jejich uchování originálů. Samostatné <b>Smazat vpravo</b> platí pouze pro způsobilé asymetrické návrhy mazání. Nulové volby jsou neaktivní.</p>
+<p><b>Podrobnosti…</b> otevřou přesně vybranou podmnožinu bez spuštění. <b>Nastavení…</b> umožní ještě před provedením změnit společnou volbu uchování a adresář obnovy; po přijetí se potvrzení aktualizuje. Při vypnutém uchování je cesta skrytá. Bez vybrané operace je OK neaktivní. Zrušit zachová porovnání.</p>
+<table><tr><th>Etapa</th><th>Činnost</th></tr><tr><td>1. Nové položky</td><td>Kopie nových souborů a fyzicky prázdných adresářů; kopie souborů vytvářejí potřebné rodiče.</td></tr><tr><td>2. Přepisy</td><td>Uchování slíbených originálů a potom nahrazení způsobilých souborů se zachováním cílových oprávnění.</td></tr><tr><td>3. Mazání</td><td>Uchování slíbených originálů, odstranění způsobilých souborů a potom výslovně zařazených prázdných adresářů od nejhlubších.</td></tr></table>
+<p>Přeskočení nebo vyloučení potomci chrání rodiče. Neprázdné adresáře se nikdy jako náhradní postup nemažou rekurzivně. Před další etapou či Opakovat musí čekající položky stále odpovídat potvrzenému plánu.</p>
+<h2>Samostatné příkazy</h2>
+<p>Šipka Synchronizovat a podnabídka <b>Viditelný plán</b> u řádků zachovávají samostatné nové kopie, uchování originálů, přepisy, mazání, souhrn a export. Každá souborová operace má vlastní potvrzení a používá viditelné způsobilé návrhy, nikoli zvýrazněný výběr. Samostatné uchování originálů vytvoří kopie pro obnovu bez provedení nahrazení.</p>
+<p>Po dávce prohlédněte souhrn a před dalším provedením znovu porovnejte. Čtěte <a href="errors.htm">Chyby operací</a> a <a href="progress.htm">Průběh a přerušení</a>. <strong>Dokončené operace se automaticky nevracejí.</strong></p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

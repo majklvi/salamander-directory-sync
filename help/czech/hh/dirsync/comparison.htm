@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="cs" lang="cs">
+<head>
+<title>Porovnávání adresářů — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Pluginy: Synchronizace adresářů: Porovnávání adresářů</div>
+<div class="page">
+<p><a href="../../index.htm">Obsah</a> | <a href="installation.htm">Předchozí</a> | <a href="results.htm">Další</a></p>
+<h1>Porovnávání adresářů</h1>
+<p id="paths">Vyberte <b>Levý adresář</b> a <b>Pravý adresář</b> nebo použijte jejich tlačítka <b>…</b>. Editovatelné seznamy sdílejí zapamatovanou historii 20 různých adresářů, aktualizovanou po použitelném dokončeném porovnání. Výběr z historie nikdy nespustí operaci. Oba kořeny musí být fyzické absolutní cesty Windows.</p>
+<p id="masks"><b>Masky</b> omezují sken. Použijte zástupné znaky Windows, například <code>*.txt</code>. Více masek oddělte středníky; <code>|</code> odděluje vyloučení. Výchozí <code>*.*</code> zahrnuje všechna jména, i bez přípony. Změna kořenů nebo masky zneplatní dosavadní plán.</p>
+<table><tr><th>Volba</th><th>Význam</th></tr>
+<tr><td>Podadresáře</td><td>Zahrne adresářové stromy pod kořeny.</td></tr>
+<tr><td>Podle obsahu</td><td>Při porovnání podporovaných dvojic čte data souborů. Porovnává pouze hlavní datový proud, nikoli ADS.</td></tr>
+<tr><td>Ignorovat datum</td><td>Nepoužije rozdíly časů jako kritérium porovnání. Před volbou směru zkontrolujte výsledný stav a důvod.</td></tr>
+<tr><td>Asymetricky</td><td>Levý strom je zdroj. Způsobilé položky pouze vpravo dostanou návrh smazání.</td></tr>
+<tr><td>Jen vybrané</td><td>Omezí sken podle výběru zachyceného z panelů hostitele. Před Porovnat zkontrolujte kořeny a rozsah.</td></tr>
+<tr><td>Prázdné adresáře</td><td>Zahrne řádky prázdných adresářů. Samostatně lze kopírovat pouze fyzicky prázdné nové adresáře.</td></tr></table>
+<p>Stiskněte <b>Porovnat</b>. Sken a porovnání data čtou, ale nesynchronizují je. Přilehlý <b>×</b> práci zastaví. Šest voleb skenu platí pro příští Porovnat: jejich změna zachová výsledky i ruční návrhy a stavový řádek upozorní, že výsledky používají předchozí volby.</p>
+<h2>Časy a nepodporované položky</h2>
+<p>Každé Porovnat převezme běžnou časovou toleranci hostitele (obvykle dvě sekundy); při jejím vypnutí požaduje přesné časy. Není-li dostupná, použije tři sekundy. Hodinovou toleranci kvůli letnímu času nepřebírá. Skryté a systémové položky odpovídající masce a rozsahu zahrnuje i při jejich skrytí v panelech; atributy ukazují tooltipy.</p>
+<p>Chyby čtení, nepodporované a nejednoznačné položky jsou blokované, nikoli chybějící nebo shodné. Z nečitelného zdroje neodvozujte mazání. Viz <a href="results.htm">Prohlížení výsledků</a>.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>

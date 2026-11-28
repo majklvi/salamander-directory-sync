@@ -4,6 +4,8 @@
 > **ALFA VERZE — NEBEZPEČÍ ZTRÁTY DAT. NENÍ URČENO PRO PRODUKČNÍ POUŽITÍ.**
 > Použití výhradně na vlastní nebezpečí. Autoři a přispěvatelé neposkytují **ŽÁDNOU ZÁRUKU A NENESOU ODPOVĚDNOST ZA JAKOUKOLI ZTRÁTU NEBO POŠKOZENÍ DAT**. Testujte pouze na postradatelných kopiích a mějte nezávislou ověřenou zálohu. Uchování originálů nezajišťuje automatické vrácení změn ani neodstraňuje riziko ztráty dat.
 
+**Místní nápověda:** F1 otevře téma pro aktuální okno pluginu. [Českou HTML nápovědu](../help/czech/index.htm) lze číst také v prohlížeči. Instalujte celý adresář pluginu včetně `help/english` a `help/czech`; oba obsahují CHM i HTML. Jde o dosud nevydanou novinku po 0.4.0.
+
 [English](directory-sync-plugin.en.md)
 
 Tento návod popisuje **0.4.0 ALFA**, vydanou 22. října 2026 pro **Samandarin** bez rozšíření SDK. Ostatní dokumenty zachovávají návrh a datovanou evidenci jednotlivých etap; jejich tehdejší omezení a počty testů nepředstavují dnešní stav.

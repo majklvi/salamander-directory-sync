@@ -1,0 +1,22 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>Known limitations and reporting problems — Directory Synchronization</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../salamander_help.css" />
+<link rel="stylesheet" type="text/css" href="../salamander_help_shared.css" />
+</head>
+<body><div id="help_page">
+<div class="header">Open Salamander: Plugins: Directory Synchronization: Known limitations and reporting problems</div>
+<div class="page">
+<p><a href="../../index.htm">Contents</a> | <a href="keyboard.htm">Previous</a></p>
+<h1>Known Limitations and Reporting Problems</h1>
+<p><strong>0.4.0 is ALPHA software with a risk of data loss and no warranty.</strong> Test disposable copies and keep an independent backup. Recovery copies are not automatic rollback.</p>
+<ul><li>Runtime validation covers local NTFS x64; SMB is untested. Win32/ARM64 builds are compile checks, not runtime validation.</li><li>No synchronization-history database, automatic restore, crash replay, backup cleanup, scheduling or automatic start.</li><li>No host shared transfer queue. Hourly/DST timestamp tolerance is not inherited. Live cross-monitor DPI transitions remain unverified.</li><li>Reparse points, EFS and unsupported cloud/offline entries are blocked. This is not a complete NTFS clone. By content does not compare ADS. Read-only targets are not forcibly overwritten/deleted.</li><li>Only physically empty directories are standalone copy targets. Directory deletion is explicit and requires actual emptiness; there is no recursive-delete fallback.</li><li>Do not modify either tree through another program during execution. A changed confirmed plan is rejected. Created empty parents, incomplete records or reported staging residue can remain after failure.</li><li>Large native lists and exports can pause the UI. The 0.3.0 baseline analysis is not evidence of an implemented 0.4.0 speedup.</li></ul>
+<h2>Reporting a problem</h2>
+<p>Use the project's <a href="https://github.com/majklvi/salamander-directory-sync/issues">GitHub Issues</a>. Include plugin version and package hash, host/Windows versions, language/theme/DPI, roots or anonymized layout, masks/options/filters, recovery mode, exact steps and expected/actual results. A small synthetic reproducer is best.</p>
+<p>Export comparison/results before closing, or copy a summary with Ctrl+Shift+C. Remove private paths and data from shared copies. After unexpected data changes, stop further writes and preserve the summary and recovery records. No Internet access is needed to read the local help; opening the issue link is optional.</p>
+<h2>Searching this help</h2><p>The tested CHM compiler can miss some Czech words with accented characters in full-text Search. If a query finds nothing, use Contents or the keyword Index; accented labels and page text display normally.</p>
+</div>
+<div class="footer">&#169; 2026 Michal Várady; Open Salamander Authors</div>
+</div></body></html>
