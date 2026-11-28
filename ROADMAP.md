@@ -86,9 +86,12 @@ unreviewed translations merely to match the host's language count.
    retain the ALPHA/data-loss/no-warranty warnings.
 
 **Prototype status:** steps 1 and the version/package portion of step 6 are
-implemented. Step 2 passed four official-host/language cases and eight F1 checks;
-restart/unload and missing/invalid-translation fallback remain focused follow-up
-acceptance, not completed tests. All five x64 suites pass in Debug and Release;
+implemented. Step 2 passed four official-host/language cases and eight F1 checks.
+The [lifecycle/fallback follow-up](docs/directory-sync-plugin-localization-lifecycle-041.md)
+also passed normal restart, actual unloading/reloading, missing/invalid Czech
+resources, remembered English fallback, safe legacy load failure and six more
+F1 checks on official 0.16/0.15.1. Active-transfer forced unloading was not
+repeated in this focused loader campaign. All five x64 suites pass in Debug and Release;
 the build matrix also verifies embedded/legacy resource identity. Steps 3–5
 (translation-authoring tooling and possible extra languages) are not implemented.
 Clean installation/update from 0.4.0 with settings/profiles retained remains

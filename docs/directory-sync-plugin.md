@@ -6,6 +6,8 @@
 
 **Vývojová verze 0.4.1 ALFA:** Anglické a české prostředky jsou vložené do SPL pro nový způsob načítání jazyků. Úplný balíček zachovává externí SLG pro starší hostitele a obsahuje oba jazyky nápovědy CHM/HTML. Při aktualizaci zachovejte celý adresář pluginu. Tato verze dosud nebyla vydána; veřejné odkazy zůstávají na 0.4.0.
 
+**Náhradní jazyk:** jazyk pluginu vybírá hostitel. Pokud překlad chybí nebo není platný, může zobrazit upozornění a použít jiný dostupný nebo zapamatovaný jazyk; F1 se řídí jazykem skutečně načteným v pluginu. Chybějící jazykové soubory opravíte obnovením úplného balíčku. Starší hostitelé vyžadují externí moduly v `lang/` a bez použitelného modulu plugin nenačtou. [Ověřené chování](directory-sync-plugin-localization-lifecycle-041.md).
+
 **Místní nápověda:** F1 otevře téma pro aktuální okno pluginu. [Českou HTML nápovědu](../help/czech/index.htm) lze číst také v prohlížeči. Instalujte celý adresář pluginu včetně `help/english` a `help/czech`; oba obsahují CHM i HTML. Jde o dosud nevydanou novinku po 0.4.0.
 
 [English](directory-sync-plugin.en.md)

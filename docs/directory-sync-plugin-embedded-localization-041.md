@@ -82,6 +82,8 @@ The verified development package at `out/package-embedded-l10n-041-20261128-r2/d
 
 ## Remaining work and boundaries
 
+**Subsequent follow-up:** [normal restart/unload and representative language fallbacks](directory-sync-plugin-localization-lifecycle-041.md) are now verified. The list below retains the scope boundary at the time of this original prototype report.
+
 - No migration to editable `.slt` archives or single-source translated layouts yet. Prove the Translator round trip and a standalone maintenance workflow separately; ordinary builds must remain independent of a host checkout.
 - Additional languages remain a decision, not automatically inherited host translations.
 - Restart/unload and missing/invalid-translation fallback are focused follow-up checks. This campaign covers normal load, preview/settings F1 and normal close, not those cases.

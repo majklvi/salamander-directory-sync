@@ -19,6 +19,14 @@ and [remaining release work](ROADMAP.md#planned-next-release-041-alpha--localiza
 Translation-authoring migration, additional languages and full 0.4.1 release
 acceptance remain separate work. Published 0.4.0 assets are unchanged.
 
+**Localization lifecycle follow-up completed:** [restart/unload/fallback acceptance](docs/directory-sync-plugin-localization-lifecycle-041.md)
+verifies normal restart and actual module unloading/reloading on official 0.16
+and 0.15.1, six additional contextual F1 checks, missing/invalid Czech resources,
+remembered English fallback, safe legacy load failure without any SLGs, and
+return to Czech after repair. Embedded English unload also succeeds. No code
+fix was needed; the test copies/configurations were restored. This is focused
+idle-loader acceptance, not another forced-unload-during-transfer campaign.
+
 | Item | Value |
 | --- | --- |
 | Product | Directory Synchronization for Samandarin |
@@ -151,9 +159,9 @@ Git preserves file history, the existing chat preserves discussion history, and 
 ## Recommended next task; not implemented by this handoff
 
 The 0.4.1 localization/help scope above takes priority over the earlier
-performance recommendation below. The runtime prototype is verified; next
-complete focused loader fallback/restart/unload acceptance, then separately
-prove the translation-authoring workflow before broadening its scope. Full
+performance recommendation below. The runtime prototype and focused normal
+restart/unload/fallback acceptance are verified; next separately prove the
+translation-authoring workflow before broadening its scope. Full
 installation/update acceptance remains necessary before publishing 0.4.1.
 
 First refresh the large-list baseline on released **0.4.0**, then optimize report-result indexing in `src/report.cpp` before larger native-list changes. Compare repeated timings at 1k/10k/50k/100k rows and preserve exact outcomes for completed/skipped/failed/cancelled batches. Next consider reusing sorted model order and avoiding complete native item/group reconstruction for order-only changes; preserve grouping, filters, selection, focus, scroll position and manual proposals. Never remove path checks, staging or verification for speed. No current 0.4.0 speedup has been measured or implemented.

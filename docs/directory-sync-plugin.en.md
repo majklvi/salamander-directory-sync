@@ -6,6 +6,8 @@
 
 **Development 0.4.1 ALPHA:** English and Czech resources are embedded in the SPL for the new host language loader. The full package retains external SLGs for older hosts and includes both CHM/HTML help languages. Keep the complete plugin directory when updating. This build is not yet published; public downloads remain on 0.4.0.
 
+**Language fallback:** the host selects the plugin language. If its translation is missing or invalid, the host may warn and use another available language or a remembered alternate; F1 follows the language actually loaded by the plugin. Restore the complete package to repair missing language files. Older hosts require the external `lang/` modules and cannot load the plugin if none is usable. [Verified fallback behavior](directory-sync-plugin-localization-lifecycle-041.md).
+
 **Offline help:** F1 opens a topic for the current plugin window. [English HTML help](../help/english/index.htm) is also readable in a browser. Install the complete plugin directory, including `help/english` and `help/czech`; both contain CHM and HTML. This is an unreleased addition after 0.4.0.
 
 [Česky](directory-sync-plugin.md) · [Pilot instructions and bug reporting](directory-sync-plugin-pilot-guide.en.md)
