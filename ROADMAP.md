@@ -1,17 +1,19 @@
 # Development roadmap
 
-Updated 2026-10-22, after publication of **0.4.0 ALPHA**. This separates shipped work from proposed directions; it is not a release commitment or authorization to start implementation. See [HANDOFF.md](HANDOFF.md) for project continuity, approved decisions and release evidence.
+Updated 2026-11-29 for **0.4.1 ALPHA** publication. This separates shipped work from proposed directions; it is not a release commitment or authorization to start implementation. See [HANDOFF.md](HANDOFF.md) for project continuity, approved decisions and release evidence.
 
 The current scope remains local NTFS with the existing SDK. SMB testing and SDK changes are excluded. Keep the reliability and compact native UI at the level of the host's ordinary file operations.
 
-## Planned next release: 0.4.1 ALPHA — localization and offline help
+<a id="planned-next-release-041-alpha--localization-and-offline-help"></a>
+
+## Released: 0.4.1 ALPHA — localization and offline help
 
 Selected by the user on **28 November 2026**. Ship the existing EN/CS offline
 help and contextual F1 corrections, and adapt the host localization approach
 where suitable. The embedded EN/CS runtime prototype is implemented as 0.4.1;
 the SLT/Translator prototype and standalone production compiler are verified.
-English templates plus Czech SLT now drive normal builds. No 0.4.1 release has
-been published. See the [prototype acceptance report](docs/directory-sync-plugin-embedded-localization-041.md).
+English templates plus translation SLTs drive normal builds. The 33-language
+package and EN/CS offline help ship in [0.4.1 ALPHA](docs/releases/0.4.1.md). See the [prototype acceptance report](docs/directory-sync-plugin-embedded-localization-041.md).
 
 ### Upstream findings
 
@@ -157,7 +159,8 @@ Official 0.17 release acceptance must wait for an actual release. Do not
 reuse the earlier smaller EN/CS package's distribution acceptance as proof of
 the expanded payload. Native-speaker review remains open; draft metadata must
 not be changed to reviewed merely because automated checks pass. A separate
-release/publication request is still required. No SMB tests or SDK changes.
+publication is authorized for 0.4.1 ALPHA and recorded in its release notes.
+Future releases require a new request. No SMB tests or SDK changes.
 
 ## Implemented after 0.4.0: offline HTML Help
 

@@ -11,12 +11,17 @@ Dates use `YYYY-MM-DD`; public release dates are the GitHub publication dates.
 
 ## [Unreleased]
 
-Development target: **0.4.1 ALPHA**, including offline help and embedded EN/CS
-runtime resources and standalone SLT authoring. The scope now includes every
-language in the pinned Samandarin 0.17 catalog. Earlier EN/CS distribution
-acceptance is complete; representative multilingual GUI and full-payload
-installation/update checks now pass. Publication remains separate;
-see [the release plan](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
+No changes recorded after 0.4.1.
+
+## [0.4.1] — 2026-11-29
+
+### Localization and offline help — ALPHA
+
+[Release notes and ready-to-install x64 package](docs/releases/0.4.1.md).
+
+Includes 33 interface languages, embedded translations with legacy SLGs, and
+English/Czech offline help with contextual F1. English/Czech text is reviewed;
+the other 31 translations are machine drafts awaiting native-speaker review.
 
 - Verify the 33-language package through six isolated clean/update cases on
   official 0.16/0.15.1 and a 0.17 development build. Preserve settings/profiles
@@ -283,7 +288,8 @@ The versions below were development milestones, not separate published GitHub re
 
 - Document the comparison/synchronization design, SDK constraints, recovery approach and verification plan before implementation in the original fork. Plugin development later moved to this standalone repository; the [migration records and commit map](docs/migration/repository-migration.md) preserve that provenance.
 
-[Unreleased]: https://github.com/majklvi/salamander-directory-sync/compare/v0.4.0...main
+[Unreleased]: https://github.com/majklvi/salamander-directory-sync/compare/v0.4.1...main
+[0.4.1]: https://github.com/majklvi/salamander-directory-sync/releases/tag/v0.4.1
 [0.4.0]: https://github.com/majklvi/salamander-directory-sync/releases/tag/v0.4.0
 [0.3.0]: https://github.com/majklvi/salamander-directory-sync/releases/tag/v0.3.0
 [0.2.1]: https://github.com/majklvi/salamander-directory-sync/releases/tag/v0.2.1

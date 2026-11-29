@@ -4,23 +4,23 @@
 > **ALFA VERZE — NEBEZPEČÍ ZTRÁTY DAT. NENÍ URČENO PRO PRODUKČNÍ POUŽITÍ.**
 > Použití výhradně na vlastní nebezpečí. Autoři a přispěvatelé neposkytují **ŽÁDNOU ZÁRUKU A NENESOU ODPOVĚDNOST ZA JAKOUKOLI ZTRÁTU NEBO POŠKOZENÍ DAT**. Testujte pouze na postradatelných kopiích a mějte nezávislou ověřenou zálohu. Uchování originálů nezajišťuje automatické vrácení změn ani neodstraňuje riziko ztráty dat.
 
-**Místní HTML nápověda (vývojová verze):** [Česky](help/czech/index.htm) · [English](help/english/index.htm). Příští balíček obsahuje oba jazyky jako CHM i HTML; F1 otevře příslušné téma. Již vydaný balíček 0.4.0 tuto novinku ještě neobsahuje.
+**Místní HTML nápověda od 0.4.1:** [Česky](help/czech/index.htm) · [English](help/english/index.htm). Balíček obsahuje oba jazyky jako CHM i HTML; F1 otevře příslušné téma.
 
-**Vývojová verze 0.4.1 ALFA:** podporuje všech **33 jazyků rozhraní** z jazykového katalogu Samandarinu 0.17. Angličtina a čeština zachovávají dosavadní ověřené texty; dalších 31 jazyků jsou **pracovní strojové překlady bez revize rodilým mluvčím**. Novější hostitelé načítají vložené prostředky, starší mají externí SLG. České rozhraní otevírá českou nápovědu, ostatní jazyky anglickou. Tato verze dosud nebyla vydána. [Jazyky, údržba a omezení](localization/README.md).
+**0.4.1 ALFA:** podporuje všech **33 jazyků rozhraní** z jazykového katalogu Samandarinu 0.17. Angličtina a čeština zachovávají dosavadní ověřené texty; dalších 31 jazyků jsou **pracovní strojové překlady bez revize rodilým mluvčím**. Novější hostitelé načítají vložené prostředky, starší mají externí SLG. České rozhraní otevírá českou nápovědu, ostatní jazyky anglickou. [Jazyky, údržba a omezení](localization/README.md).
 
-**[Stáhnout hotový plugin 0.4.0 ALFA pro x64](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/dirsync-0.4.0-x64.zip)** · [Kontrolní součty SHA-256](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/package-sha256.txt)
+**[Stáhnout hotový plugin 0.4.1 ALFA pro x64](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.1/dirsync-0.4.1-x64.zip)** · [Kontrolní součty SHA-256](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.1/package-sha256.txt)
 
-ZIP obsahuje zkompilovaný plugin a oba jazykové moduly. **Pro instalaci není potřeba nic kompilovat, instalovat Visual Studio ani SDK.**
+ZIP obsahuje zkompilovaný plugin, všech 33 jazykových modulů a EN/CS nápovědu. **Pro instalaci není potřeba nic kompilovat, instalovat Visual Studio ani SDK.**
 
 [English](README.md)
 
-**Verze 0.4.0 ALFA · místní NTFS pilot · x64.**
+**Verze 0.4.1 ALFA · místní NTFS pilot · x64.**
 
 **Od verze 0.2.0 plugin podporuje pojmenované profily.** Uložte dvojici adresářů, masky, volby porovnání a filtry výsledků a přepínejte úlohy tlačítkem s hvězdou vedle adresářů. Při příštím otevření se načte naposledy vybraný profil; načtení nikdy samo nespustí porovnání ani synchronizaci. Obnova a vzhled zůstávají společné pro všechny profily. [Používání profilů](docs/directory-sync-plugin.md#profily-020).
 
-**Novinky v 0.4.0 ALFA:** interaktivní řešení chyb, kompaktní potvrzení synchronizace s volbou směrů/přepisů/mazání a Podrobnostmi, společná historie adresářů, zapamatovaný rychlostní limit a potvrzení zrušení souborových operací. [Poznámky k vydání](docs/releases/0.4.0.md).
+**Novinky v 0.4.1 ALFA:** 33 jazyků rozhraní, vložené překlady se zachováním kompatibility se staršími hostiteli a česká/anglická místní nápověda s kontextovou F1. Dalších 31 jazyků jsou pracovní strojové překlady čekající na revizi rodilým mluvčím. [Poznámky k vydání](docs/releases/0.4.1.md).
 
-Samostatný nativní plugin pro Samandarin. Porovnání adresářů, úprava návrhů, kopírování, přepisy a asymetrické odstranění s volitelným uchováním originálů. Český a anglický modul, vzhled podle hostitele. SDK se nerozšiřuje.
+Samostatný nativní plugin pro Samandarin. Porovnání adresářů, úprava návrhů, kopírování, přepisy a asymetrické odstranění s volitelným uchováním originálů. 33 jazyků rozhraní, vzhled podle hostitele. SDK se nerozšiřuje.
 
 <img width="917" height="796" alt="image" src="https://github.com/user-attachments/assets/14b296c8-2def-40cb-8b13-33a4a101a29f" />
 
@@ -50,13 +50,13 @@ pwsh -NoProfile -File tools/package.ps1 -OutputDirectory out/package-01
 
 ## Testované verze hostitele
 
-Dřívější testování používalo **0.15.1** při uživatelském testování a tehdy nevydané vlastní vývojářské sestavení **0.16** při automatizovaném testování pomocí AI. Prototyp lokalizace 0.4.1 navíc prošel izolovaným ověřením načítání EN/CS a F1 na oficiálních vydáních obou hostitelů; jde o cílené ověření lokalizace, nikoli opakování všech testů souborových operací.
+Úplný balíček 0.4.1 prošel čistou instalací a aktualizací z 0.4.0 na **oficiálních verzích 0.15.1 a 0.16 x64** a identifikovaném **vývojovém sestavení 0.17**, včetně EN/CS F1 a zachování nastavení i profilů. Hostitel 0.17 dosud nebyl veřejně vydán. Jde o ověření instalace a lokalizace; testy souborových operací zachovávají svůj datovaný rozsah. Historické minimum bylo 0.15.1 uživatelsky a tehdy nevydaná vlastní 0.16 při automatizovaném testování pomocí AI. [Rozsah a identita hostitelů](docs/directory-sync-plugin-distribution-multilingual-041.md).
 
 ## Instalace a použití
 
-**Aktualizace z 0.3.0:** zálohujte konfiguraci hostitele a případně exportujte profily, zavřete všechny instance používající plugin a nahraďte celý obsah `plugins/dirsync`. Zachovejte konfiguraci a data obnovy; registraci neodebírejte ani znovu nepřidávejte. Nastavení, profily a jejich výběr zůstanou zachované. Podporované chyby se nově řeší dotazem; předchozí okamžité zastavení obnovíte přes **Nastavení → Zastavit při první chybě**. [Ověření instalace a aktualizace](docs/directory-sync-plugin-distribution-040.md).
+**Aktualizace z 0.4.0:** zálohujte konfiguraci hostitele a případně exportujte profily, zavřete všechny instance používající plugin a nahraďte celý obsah `plugins/dirsync` včetně `lang/` a `help/`. Zachovejte konfiguraci a data obnovy; registraci neodebírejte ani znovu nepřidávejte. Nastavení, profily i jejich výběr zůstanou zachované bez převodu či importu. [Ověření instalace a aktualizace](docs/directory-sync-plugin-distribution-multilingual-041.md).
 
-Rozbalit `dirsync/` do adresáře `plugins/` hostitele a registrovat `dirsync.spl` přes Plugins Manager > Add. Zvolit český či anglický modul. Nejprve testovat na kopii místních dat. [Aktuální návod](docs/directory-sync-plugin.md), [pilotní pokyny](docs/directory-sync-plugin-pilot-guide.md) a [ruční obnova](docs/directory-sync-plugin-recovery.md) popisují postup, známá omezení a hlášení chyb. SMB nebylo ověřeno; neslibuje se crash replay ani automatický rollback. Hotové operace po Stop zůstávají provedené.
+Rozbalit `dirsync/` do adresáře `plugins/` hostitele a registrovat `dirsync.spl` přes Plugins Manager > Add. Zachovat celý obsah balíčku včetně `lang/` a `help/`; jazyk vybírá hostitel. Hotový [x64 ZIP 0.4.1](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.1/dirsync-0.4.1-x64.zip) nevyžaduje kompilaci. Nejprve testovat na kopii místních dat. [Aktuální návod](docs/directory-sync-plugin.md), [pilotní pokyny](docs/directory-sync-plugin-pilot-guide.md) a [ruční obnova](docs/directory-sync-plugin-recovery.md) popisují postup, známá omezení a hlášení chyb. SMB nebylo ověřeno; neslibuje se crash replay ani automatický rollback. Hotové operace po Stop zůstávají provedené.
 
 ## CI
 
@@ -91,7 +91,7 @@ Otevřete **Settings… / Nastavení…** v náhledu nebo **Plugins Manager → 
 
 ## Stažení a instalace alfa verze
 
-Stáhněte [hotový x64 ZIP z release 0.4.0](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/dirsync-0.4.0-x64.zip). Obsahuje zkompilovaný `dirsync.spl` i český a anglický jazykový modul; žádná kompilace není potřeba. Balíček je nepodepsaný. Celý adresář `dirsync` rozbalte do `plugins` vedle `salamand.exe`, zachovejte podadresář `lang` a přes Správce pluginů přidejte `dirsync.spl`, pokud již není registrovaný. Podrobnosti uvádí úplný návod.
+Stáhněte [hotový x64 ZIP z release 0.4.1](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.1/dirsync-0.4.1-x64.zip). Obsahuje zkompilovaný `dirsync.spl` i český a anglický jazykový modul; žádná kompilace není potřeba. Balíček je nepodepsaný. Celý adresář `dirsync` rozbalte do `plugins` vedle `salamand.exe`, zachovejte podadresář `lang` a přes Správce pluginů přidejte `dirsync.spl`, pokud již není registrovaný. Podrobnosti uvádí úplný návod.
 
 ## Běžný postup a rozsah operací
 

@@ -4,21 +4,21 @@
 > **ALPHA SOFTWARE — RISK OF DATA LOSS. NOT FOR PRODUCTION USE.**
 > Use entirely at your own risk. The authors and contributors provide **NO WARRANTY** and accept **NO RESPONSIBILITY OR LIABILITY FOR ANY LOSS OR CORRUPTION OF DATA**. Test only on disposable copies and keep a separate, verified backup. Keep originals does not provide automatic rollback or eliminate the risk of data loss.
 
-**Offline HTML Help (development checkout):** [English](help/english/index.htm) · [Czech](help/czech/index.htm). The next package includes both languages as CHM and HTML; F1 opens the relevant topic. The published 0.4.0 package predates this addition.
+**Offline HTML Help, included since 0.4.1:** [English](help/english/index.htm) · [Czech](help/czech/index.htm). The package includes both languages as CHM and HTML; F1 opens the relevant topic.
 
-**Development 0.4.1 ALPHA:** supports all **33 interface languages** in the Samandarin 0.17 language catalog. English and Czech retain their reviewed text; the other 31 are **working machine translations, not reviewed by native speakers**. Modern hosts use embedded resources; older hosts retain external SLGs. Help is Czech for the Czech interface and English for other languages. This build is not yet published. [Languages, maintenance and limitations](localization/README.md).
+**0.4.1 ALPHA:** supports all **33 interface languages** in the Samandarin 0.17 language catalog. English and Czech retain their reviewed text; the other 31 are **working machine translations, not reviewed by native speakers**. Modern hosts use embedded resources; older hosts retain external SLGs. Help is Czech for the Czech interface and English for other languages. [Languages, maintenance and limitations](localization/README.md).
 
-**[Download the ready-to-use 0.4.0 ALPHA x64 plugin](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/dirsync-0.4.0-x64.zip)** · [SHA-256 checksums](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/package-sha256.txt)
+**[Download the ready-to-use 0.4.1 ALPHA x64 plugin](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.1/dirsync-0.4.1-x64.zip)** · [SHA-256 checksums](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.1/package-sha256.txt)
 
-The ZIP contains the compiled plugin and both language modules. **No compilation, Visual Studio, or SDK is needed to install it.**
+The ZIP contains the compiled plugin, all 33 language modules and EN/CS offline help. **No compilation, Visual Studio, or SDK is needed to install it.**
 
-A native directory comparison and synchronization plugin for **Samandarin**, with English and Czech interfaces. Compare two directory trees side by side, review the proposed actions, then copy, overwrite, or remove right-only items in asymmetric mode. Optional recovery copies preserve originals before synchronization overwrites and deletions.
+A native directory comparison and synchronization plugin for **Samandarin**, with 33 interface languages. Compare two directory trees side by side, review the proposed actions, then copy, overwrite, or remove right-only items in asymmetric mode. Optional recovery copies preserve originals before synchronization overwrites and deletions.
 
-**Version 0.4.0 ALPHA · local NTFS pilot · x64** · [Česky](README.cs.md)
+**Version 0.4.1 ALPHA · local NTFS pilot · x64** · [Česky](README.cs.md)
 
 **Since version 0.2.0, the plugin supports named profiles.** Save directory pairs, masks, comparison options and result filters, then switch tasks from the star button beside the directory inputs. The last selected profile opens next time; loading a profile never starts comparison or synchronization. Recovery and appearance remain shared across profiles. [Using profiles](docs/directory-sync-plugin.en.md#profiles-020).
 
-**New in 0.4.0 ALPHA:** interactive error handling, compact synchronization confirmation with direction/overwrite/deletion choices and Details, a shared directory history, remembered speed limits, and confirmation before cancelling file operations. [Release notes](docs/releases/0.4.0.md).
+**New in 0.4.1 ALPHA:** 33 interface languages, embedded translations with older-host compatibility, and English/Czech offline help with contextual F1. The 31 new languages are machine drafts awaiting native-speaker review. [Release notes](docs/releases/0.4.1.md).
 
 <img width="917" height="796" alt="image" src="https://github.com/user-attachments/assets/a994cc19-ca1a-40bc-99d3-6edb76edfd51" />
 
@@ -53,17 +53,17 @@ Preferences also control action labels, optional columns, side labels in column 
 
 ## Tested host versions
 
-Earlier runtime testing used **0.15.1** in user testing and a then-unreleased custom **0.16** developer build in AI-automated testing. The 0.4.1 localization prototype additionally passed isolated EN/CS loading and F1 checks on the official releases of both hosts; this is focused localization acceptance, not a repeat of all file-operation tests.
+The complete 0.4.1 package passed clean installation and update from 0.4.0 on **official 0.15.1 and 0.16 x64**, plus an identified **0.17 development build**, including EN/CS F1 and retained settings/profiles. Version 0.17 has not yet been publicly released. This is installation/localization acceptance; file-operation tests retain their separate dated scope. Earlier minimums were 0.15.1 in user testing and a then-unreleased custom 0.16 build in AI testing. [Coverage and host identities](docs/directory-sync-plugin-distribution-multilingual-041.md).
 
 ## Install the alpha build
 
-1. Download the [ready-to-use x64 ZIP from release 0.4.0](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/dirsync-0.4.0-x64.zip). It includes the compiled `dirsync.spl` and English/Czech language modules; no build step is required. The package is unsigned and includes English `README.md`/`PILOT.md` and Czech `README.cs.md`/`PILOT.cs.md`. Detailed development records stay online.
-2. Close any host instance using an older copy. Put the entire `dirsync` directory inside the host's `plugins` directory, beside `salamand.exe`. Keep `dirsync.spl`, `lang/english.slg`, and `lang/czech.slg` in their original layout.
+1. Download the [ready-to-use x64 ZIP from release 0.4.1](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.1/dirsync-0.4.1-x64.zip). It includes the compiled `dirsync.spl`, all 33 language modules and EN/CS offline help; no build step is required. The package is unsigned and includes English `README.md`/`PILOT.md` and Czech `README.cs.md`/`PILOT.cs.md`. Detailed development records stay online.
+2. Close any host instance using an older copy. Put the entire `dirsync` directory inside the host's `plugins` directory, beside `salamand.exe`. Keep `dirsync.spl`, the complete `lang/` directory and both `help/` language trees in their original layout.
 3. In **Plugins → Plugins Manager → Add…**, select `plugins/dirsync/dirsync.spl` unless already registered. Launch **Plugins → Directory Synchronization → Directory synchronization…**. The host selects the interface language.
 
 Start with copies of local NTFS data. Before overwrites or deletions with Keep originals enabled, select a recovery directory outside both compared trees that is not an ancestor of either. Allow room for recovery copies and staging. Old recovery runs are not cleaned up automatically.
 
-**Updating from 0.3.0:** back up the host configuration and optionally export profiles, close all instances using the plugin, then replace the complete `plugins/dirsync` payload. Keep configuration and recovery data; do not remove/re-add the existing registration. Settings, profiles and selection are preserved. Supported errors now ask by default; enable **Settings → Stop at first error** for the previous immediate-stop policy. [Installation and update verification](docs/directory-sync-plugin-distribution-040.md).
+**Updating from 0.4.0:** back up the host configuration and optionally export profiles, close all instances using the plugin, then replace the complete `plugins/dirsync` directory, including `lang/` and `help/`. Preserve configuration and recovery data; do not remove/re-add registration. Settings, profiles and the selected profile remain saved without migration or import. [Installation/update verification](docs/directory-sync-plugin-distribution-multilingual-041.md).
 
 ## Typical workflow
 

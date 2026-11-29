@@ -6,6 +6,16 @@ Snapshot: **22 October 2026**, after publication of **0.4.0 ALPHA**. This is the
 
 **Help GUI follow-up completed, 28 November 2026:** [English and dialog-context verification](docs/directory-sync-plugin-html-help-gui.md) records English viewing/search and 18 additional successful F1 cases on the corrected x64 build, including synchronization/recovery details, profiles, active progress, speed limit and an error question. A shared table-dialog context bug is corrected locally and verified live. Earlier disabled-owner attempts remain rejected evidence. The correction and report are included in this follow-up; published 0.4.0 is unchanged. Czech full-text indexing retains its documented limitation.
 
+**Release update, 29 November 2026:** [0.4.1 ALPHA](docs/releases/0.4.1.md)
+ships the full 33-language set and EN/CS offline F1 help. The verified x64 ZIP
+and SHA-256 are release assets; install the complete directory including all
+`lang/` and both `help/` trees. Settings/profiles survive updates from 0.4.0.
+The 31 new translations remain machine drafts, and 0.17 acceptance refers to
+an identified development binary, not an official host release. The dated
+prototype/candidate statements below retain their earlier scope. No SMB tests
+or SDK changes accompanied publication. Keep the ALPHA/data-loss/no-warranty
+warnings. Native review and further roadmap work require their own scope.
+
 ## Project identity and reading order
 
 **Localization prototype completed, 28 November 2026:** development version
@@ -111,8 +121,8 @@ source-pinned package remain; no release or SDK change is implied.
 | Repository / default branch | [majklvi/salamander-directory-sync](https://github.com/majklvi/salamander-directory-sync) / `main` |
 | Active checkout on this computer | `C:\DirSyncSalam` |
 | Previous standalone checkout | `C:\Samandarin\salamander-directory-sync`; retained with local build/evidence outputs |
-| Public release | [0.4.0 ALPHA](https://github.com/majklvi/salamander-directory-sync/releases/tag/v0.4.0) |
-| Release source commit | `9b767c48cfe32347d00e751b54bc9466be8864c6` |
+| Public release | [0.4.1 ALPHA](https://github.com/majklvi/salamander-directory-sync/releases/tag/v0.4.1) |
+| Release source commit | `v0.4.1` (release tag; see release notes) |
 | Historical archive | `C:\Samandarin\directory-sync-plugin`, `majklvi/salamander:feature/directory-sync-plugin`; not the active development checkout |
 | Original Codex project | Samandarin, rooted at `C:\Samandarin` |
 | Continuity chat | “Zdokumentuj synchronizační plugin”, thread `01a13c28-188f-7a80-86b5-295334f680f1` |
@@ -237,17 +247,17 @@ Git preserves file history, the existing chat preserves discussion history, and 
 
 ## Recommended next task; not implemented by this handoff
 
-The 0.4.1 localization/help scope above takes priority over the earlier
-performance recommendation below. Runtime restart/unload/fallback and the
+The 0.4.1 localization/help scope above is complete. The earlier performance
+recommendation below remains a proposal. Runtime restart/unload/fallback and the
 translation-authoring round trip are verified. The standalone compiler/rebase
 path and production single-English-layout/Czech-SLT migration are complete.
 Use `localization/czech/`, not the frozen `localization/prototype/`, for current
-translations. Clean installation/update-from-0.4.0 acceptance is now complete
-on official 0.16 and 0.15.1, including EN/CS F1 and settings/profiles. Next is a
-focused representative acceptance of the newly requested multilingual payload,
-then a separate request to publish 0.4.1 with a source-pinned x64 package and
-checksum. Keep public download links on 0.4.0 until then. The earlier complete
-EN/CS distribution campaign belongs to its preceding, smaller payload.
+translations. Representative multilingual GUI and complete 33-language package
+acceptance are complete, including clean/update-from-0.4.0 on official 0.16 and
+0.15.1 plus an identified 0.17 development host. Version 0.4.1 ALPHA publishes
+these changes and offline help; start from its release notes and retain the
+dated scope of each earlier, smaller payload's evidence. Additional translation
+review remains open; do not mark machine drafts as reviewed automatically.
 
 First refresh the large-list baseline on released **0.4.0**, then optimize report-result indexing in `src/report.cpp` before larger native-list changes. Compare repeated timings at 1k/10k/50k/100k rows and preserve exact outcomes for completed/skipped/failed/cancelled batches. Next consider reusing sorted model order and avoiding complete native item/group reconstruction for order-only changes; preserve grouping, filters, selection, focus, scroll position and manual proposals. Never remove path checks, staging or verification for speed. No current 0.4.0 speedup has been measured or implemented.
 
