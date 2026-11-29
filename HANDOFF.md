@@ -93,6 +93,18 @@ This completes the interrupted representative check above, not all-language
 native review or fresh expanded-payload legacy installation/update acceptance.
 Those distribution checks and a final source-pinned package remain before release.
 
+**Expanded-package distribution acceptance completed, 29 November 2026:**
+[six isolated installations/updates](docs/directory-sync-plugin-distribution-multilingual-041.md)
+cover official 0.16 and 0.15.1 plus the available 0.17 development binary
+(not an official release). The current 33-language package passes clean
+registration, actual published-0.4.0 replacement, 12 EN/CS F1 observations,
+restart and exact settings/profile preservation, with expected Compare MRU
+updates only. All 710 independent checks pass; no plugin fix was needed.
+Clean profiles were synthetic fixtures added only after initial default acceptance;
+update baselines were saved by real 0.4.0. This completes the expanded distribution
+check above. Native review of 31 drafts and a separate publication decision/final
+source-pinned package remain; no release or SDK change is implied.
+
 | Item | Value |
 | --- | --- |
 | Product | Directory Synchronization for Samandarin |

@@ -6,11 +6,13 @@
 
 **Vývojová verze 0.4.1 ALFA:** dostupných je všech 33 jazyků rozhraní z katalogu Samandarinu 0.17. Angličtina a čeština zachovávají ověřené texty; dalších 31 jazyků jsou pracovní strojové překlady čekající na revizi rodilým mluvčím, označené v `LANGUAGES.md` i údajích jazykových modulů. Překlady jsou vložené do SPL pro novější hostitele a zachované jako externí SLG pro starší. České rozhraní používá českou nápovědu, ostatní jazyky anglickou. Při aktualizaci zachovejte celý adresář pluginu. Tato verze dosud nebyla vydána; veřejné odkazy zůstávají na 0.4.0.
 
+**Ověření aktuálního balíčku:** úplný 33jazyčný balíček prošel čistou instalací a aktualizací z publikované 0.4.0 na oficiálních verzích 0.16/0.15.1 a vývojovém sestavení 0.17, včetně 12 případů EN/CS F1 a zachování nastavení i profilů. Viz [rozsah ověření a identita hostitelů](directory-sync-plugin-distribution-multilingual-041.md). Hostitel 0.17 dosud není veřejně vydaný.
+
 **Místní nápověda:** stiskněte F1 v pluginu nebo otevřete [HTML nápovědu](../help/czech/index.htm). Při instalaci i aktualizaci zachovejte celý adresář `help/`. Nápovědu obsahují vývojové balíčky po 0.4.0; již publikovaný balíček se nemění.
 
 [English](directory-sync-plugin-pilot-guide.en.md)
 
-Vývojová **0.4.1 ALFA** pro **Samandarin x64**, čeština i angličtina, zachovává souborové operace vydané v 0.4.0 dne 22. října 2026. Balíček obsahuje zkompilované moduly; instalace nevyžaduje kompilaci. Balíček je nepodepsaný a obsahuje pouze plugin. Pilot je určen pro **kopie místních NTFS dat**; SMB, síťové disky a změny SDK jsou mimo tento pilot. Čistá instalace a aktualizace z 0.4.0 prošly na oficiálních verzích 0.15.1 a 0.16 včetně EN/CS F1 a zachování nastavení i profilů; viz [distribuční ověření](directory-sync-plugin-distribution-041.md).
+Vývojová **0.4.1 ALFA** pro **Samandarin x64**, čeština i angličtina, zachovává souborové operace vydané v 0.4.0 dne 22. října 2026. Balíček obsahuje zkompilované moduly; instalace nevyžaduje kompilaci. Balíček je nepodepsaný a obsahuje pouze plugin. Pilot je určen pro **kopie místních NTFS dat**; SMB, síťové disky a změny SDK jsou mimo tento pilot. Čistá instalace a aktualizace z 0.4.0 prošly na oficiálních verzích 0.15.1/0.16 a identifikovaném vývojovém sestavení 0.17 včetně EN/CS F1 a zachování nastavení i profilů; viz [distribuční ověření](directory-sync-plugin-distribution-multilingual-041.md).
 
 **Aktualizace z 0.4.0:** zavřete hostitele používající plugin a nahraďte celý adresář pluginu včetně `help/` a `lang/`. Zachovejte konfiguraci hostitele i data obnovy. Dosavadní profily, poslední výběr, vzhled, chybová pravidla, limit rychlosti a historie zůstanou zachované; převod ani import profilů není potřeba. V nové konfiguraci je Uchovat originály vypnuté, dokud obnovu nenastavíte; již uložená zapnutá volba se zachová. Při přechodu ze starších vydání: 0.4.0 zavedla výchozí dotazování při opravitelné chybě; okamžité zastavení vyberete přes **Nastavení → Zastavit při první chybě**.
 
@@ -20,7 +22,7 @@ Klikáním do záhlaví sloupce přepínáte vzestupné/sestupné řazení soubo
 
 Výsledky jsou seskupené podle relativních adresářů (`\` je kořen). Pod záhlavím jsou názvy souborů; záhlaví samo není položka operace a nevybírá své potomky. Prázdné skupiny po filtrování zmizí. Adresář určený k odstranění má vlastní řádek v nadřazené skupině.
 
-Nejnižší testované verze hostitele: 0.15.1 uživatelsky a nevydaná 0.16 automatizovaně pomocí AI z vlastního vývojářského sestavení.
+Historické minimum: 0.15.1 uživatelsky a tehdy nevydaná 0.16 z vlastního vývojářského sestavení. Aktuální instalační testy zahrnují také oficiální 0.15.1/0.16 a vývojovou 0.17 podle výše uvedeného protokolu.
 
 Od 0.3.0 uloží **Synchronizovat… → Exportovat porovnání a výsledky…** CSV/text se všemi načtenými řádky včetně skrytých/Skip a zaznamenanými výsledky poslední potvrzené dávky. Exportujte před novým porovnáním či zavřením. Cíl zvolte mimo porovnávané stromy a adresář obnovy; před sdílením zkontrolujte cesty. Podrobnosti v [návodu k exportu](directory-sync-plugin.md#export-porovnání-a-výsledků-operací-030).
 

@@ -14,9 +14,14 @@ Dates use `YYYY-MM-DD`; public release dates are the GitHub publication dates.
 Development target: **0.4.1 ALPHA**, including offline help and embedded EN/CS
 runtime resources and standalone SLT authoring. The scope now includes every
 language in the pinned Samandarin 0.17 catalog. Earlier EN/CS distribution
-acceptance is complete; representative multilingual GUI checks now pass, while
-expanded-payload legacy distribution acceptance and publication remain work;
+acceptance is complete; representative multilingual GUI and full-payload
+installation/update checks now pass. Publication remains separate;
 see [the release plan](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
+
+- Verify the 33-language package through six isolated clean/update cases on
+  official 0.16/0.15.1 and a 0.17 development build. Preserve settings/profiles
+  from actual published 0.4.0, confirm 12 EN/CS F1 cases and pass 710 independent
+  checks. [Distribution coverage](docs/directory-sync-plugin-distribution-multilingual-041.md).
 
 - Verify German, Japanese and Arabic embedded interfaces in live 0.16 GUI,
   including four English contextual F1 observations. Correct ambiguous left/right

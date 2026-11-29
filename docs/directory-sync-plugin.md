@@ -6,21 +6,23 @@
 
 **Vývojová verze 0.4.1 ALFA:** dostupných je všech 33 jazyků rozhraní z katalogu Samandarinu 0.17. Angličtina a čeština zachovávají ověřené texty; dalších 31 jazyků jsou pracovní strojové překlady čekající na revizi rodilým mluvčím, označené v `LANGUAGES.md` i údajích jazykových modulů. Překlady jsou vložené do SPL pro novější hostitele a zachované jako externí SLG pro starší. České rozhraní používá českou nápovědu, ostatní jazyky anglickou. Při aktualizaci zachovejte celý adresář pluginu. Tato verze dosud nebyla vydána; veřejné odkazy zůstávají na 0.4.0.
 
+**Ověření aktuálního balíčku:** úplný 33jazyčný balíček prošel čistou instalací a aktualizací z publikované 0.4.0 na oficiálních verzích 0.16/0.15.1 a vývojovém sestavení 0.17, včetně 12 případů EN/CS F1 a zachování nastavení i profilů. Viz [rozsah ověření a identita hostitelů](directory-sync-plugin-distribution-multilingual-041.md). Hostitel 0.17 dosud není veřejně vydaný.
+
 **Náhradní jazyk:** jazyk pluginu vybírá hostitel. Pokud překlad chybí nebo není platný, může zobrazit upozornění a použít jiný dostupný nebo zapamatovaný jazyk; F1 se řídí jazykem skutečně načteným v pluginu. Chybějící jazykové soubory opravíte obnovením úplného balíčku. Starší hostitelé vyžadují externí moduly v `lang/` a bez použitelného modulu plugin nenačtou. [Ověřené chování](directory-sync-plugin-localization-lifecycle-041.md).
 
 **Místní nápověda:** F1 otevře téma pro aktuální okno pluginu. [Českou HTML nápovědu](../help/czech/index.htm) lze číst také v prohlížeči. Instalujte celý adresář pluginu včetně `help/english` a `help/czech`; oba obsahují CHM i HTML. Jde o dosud nevydanou novinku po 0.4.0.
 
 [English](directory-sync-plugin.en.md)
 
-Tento návod popisuje vývojovou **0.4.1 ALFA** a souborové operace vydané v **0.4.0** dne 22. října 2026 pro **Samandarin** bez rozšíření SDK. Starší dokumenty zachovávají datovanou evidenci jednotlivých etap. Čistá instalace i aktualizace z publikovaného balíčku 0.4.0 prošly na oficiálních verzích Samandarinu 0.15.1 a 0.16 x64 včetně EN/CS nápovědy, registrace po restartu a zachování nastavení i profilů. Podrobnosti v [distribučním ověření](directory-sync-plugin-distribution-041.md). Dřívější zprávy s tehdy nevydaným vlastním sestavením 0.16 zůstávají historickou evidencí.
+Tento návod popisuje vývojovou **0.4.1 ALFA** a souborové operace vydané v **0.4.0** dne 22. října 2026 pro **Samandarin** bez rozšíření SDK. Starší dokumenty zachovávají datovanou evidenci jednotlivých etap. Čistá instalace i aktualizace z publikovaného balíčku 0.4.0 prošly na oficiálních verzích Samandarinu 0.15.1/0.16 x64 a identifikovaném vývojovém sestavení 0.17 včetně EN/CS nápovědy, registrace po restartu a zachování nastavení i profilů. Podrobnosti v [distribučním ověření](directory-sync-plugin-distribution-multilingual-041.md). Dřívější zprávy s tehdy nevydaným vlastním sestavením 0.16 zůstávají historickou evidencí.
 
-**Aktualizace z 0.4.0:** při zavřeném hostiteli nahraďte celý adresář pluginu a zachovejte konfiguraci i data obnovy. Ponechte nový strom `help/` a všechny externí jazykové moduly; starší hostitelé tyto SLG stále potřebují. Profily, poslední výběr, barvy, obnova, chybová pravidla, limit rychlosti i historie adresářů zachovají uložené hodnoty. Není potřeba převod nastavení ani import profilů. Nová konfigurace nadále začíná s **Uchovat originály vypnuto** a prázdným adresářem obnovy. Postup instalace a aktualizace je níže. Dřívější distribuční ověření EN/CS předchází rozšířenému vícejazyčnému balíčku; neznamená vizuální revizi dalších 31 jazyků.
+**Aktualizace z 0.4.0:** při zavřeném hostiteli nahraďte celý adresář pluginu a zachovejte konfiguraci i data obnovy. Ponechte nový strom `help/` a všechny externí jazykové moduly; starší hostitelé tyto SLG stále potřebují. Profily, poslední výběr, barvy, obnova, chybová pravidla, limit rychlosti i historie adresářů zachovají uložené hodnoty. Není potřeba převod nastavení ani import profilů. Nová konfigurace nadále začíná s **Uchovat originály vypnuto** a prázdným adresářem obnovy. Postup instalace a aktualizace je níže. Aktuální 33jazyčný balíček prošel EN/CS ověřením instalace a aktualizace; nejde o vizuální ani jazykovou revizi všech 31 nových překladů nebo ověření budoucí oficiální verze hostitele 0.17.
 
 Pro pilotní používání začněte [krátkými pokyny včetně hlášení chyb](directory-sync-plugin-pilot-guide.md), přiloženými v balíčku jako `PILOT.cs.md`.
 
 Stavový řádek od 0.1.4 používá samostatné nativní oddíly: stav operace a jednotlivé počty řádků nebo průběhu. Šířky se přizpůsobují textu a oknu; celý údaj je dostupný v tooltipu.
 
-Nejnižší testované verze hostitele: 0.15.1 uživatelsky a nevydaná 0.16 automatizovaně pomocí AI z vlastního vývojářského sestavení.
+Historické minimum: 0.15.1 uživatelsky a tehdy nevydaná 0.16 z vlastního vývojářského sestavení. Aktuální instalační testy zahrnují také oficiální 0.15.1/0.16 a vývojovou 0.17 podle výše uvedeného protokolu.
 
 <a id="interaktivní-chyby-operací-vývoj-040"></a>
 

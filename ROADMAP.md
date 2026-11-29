@@ -149,7 +149,11 @@ x64 suites in Debug/Release and the build matrix pass. Representative live GUI
 acceptance is now complete for German, Japanese and Arabic on official 0.16,
 including English Results/Preferences F1 fallback. Contextual left/right wording
 was corrected; see the [dated follow-up](docs/directory-sync-plugin-languages-gui-041.md).
-Fresh expanded-payload legacy installation/update acceptance remains separate. Do not
+Expanded-payload clean/update acceptance is now complete on official 0.16/0.15.1
+and an identified 0.17 development binary: 12 EN/CS F1 cases and 710 independent
+checks pass, retaining settings and profiles. See the
+[distribution follow-up](docs/directory-sync-plugin-distribution-multilingual-041.md).
+Official 0.17 release acceptance must wait for an actual release. Do not
 reuse the earlier smaller EN/CS package's distribution acceptance as proof of
 the expanded payload. Native-speaker review remains open; draft metadata must
 not be changed to reviewed merely because automated checks pass. A separate
