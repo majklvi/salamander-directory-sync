@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -298,10 +299,12 @@ namespace DirectorySync.Localization
                 }
             }
             Require(archive.Export.Keys.OrderBy(s => s).SequenceEqual(new[] { "PROJECTNAME", "TEXTVERSION", "VERSION" }), "Invalid export metadata keys");
-            Require(archive.Translation.Count == 4 && archive.Translation.TryGetValue("LANGID", out string language) && language == "1029" &&
+            Require(archive.Translation.Count == 4 && archive.Translation.TryGetValue("LANGID", out string language) &&
+                UInt16.TryParse(language, NumberStyles.None, CultureInfo.InvariantCulture, out ushort languageId) && languageId != 0 && languageId != 1033 &&
                 archive.Translation.TryGetValue("AUTHOR", out string author) && author == "Michal Várady" &&
                 archive.Translation.TryGetValue("WEB", out string web) && web == "github.com/majklvi/salamander-directory-sync" &&
-                archive.Translation.TryGetValue("COMMENT", out string comment) && comment == "Česká verze", "Czech metadata must match the module's version resource");
+                archive.Translation.TryGetValue("COMMENT", out string comment) && !String.IsNullOrWhiteSpace(comment) &&
+                (language != "1029" || comment == "Česká verze"), "Invalid translation language/author/web/comment metadata");
             return archive;
         }
         internal static Dictionary<int, string> ReadStrings(List<Resource> resources)
@@ -377,7 +380,7 @@ namespace DirectorySync.Localization
                         translated = stream.ToArray();
                     }
                 }
-                result.Add(new Resource { Type = source.Type, Id = source.Id, Language = 1029, Flags = source.Flags, DataVersion = source.DataVersion, Version = source.Version, Characteristics = source.Characteristics, Data = translated });
+                result.Add(new Resource { Type = source.Type, Id = source.Id, Language = UInt16.Parse(archive.Translation["LANGID"], CultureInfo.InvariantCulture), Flags = source.Flags, DataVersion = source.DataVersion, Version = source.Version, Characteristics = source.Characteristics, Data = translated });
             }
             return result;
         }
@@ -409,11 +412,122 @@ namespace DirectorySync.Localization
                 // The RC task owns this intermediate. It may contain the last
                 // combined UI when RC is up to date; retain only VERSIONINFO.
                 var metadata = ReadResources(File.ReadAllBytes(metadataResource));
-                Require(metadata.All(r => r.Type == 5 || r.Type == 6 || r.Type == 16) && metadata.Count(r => r.Type == 16) == 1 && Version(metadata) == Version(english), "Czech metadata version differs from English");
+                Require(metadata.All(r => r.Type == 5 || r.Type == 6 || r.Type == 16) && metadata.Count(r => r.Type == 16) == 1 && Version(metadata) == Version(english), "Translation metadata version differs from English");
                 translated.Add(metadata.Single(r => r.Type == 16));
             }
             byte[] result = WriteResources(translated);
             WriteIfChanged(output, result);
+        }
+        sealed class VersionNode
+        {
+            internal string Key;
+            internal ushort Type;
+            internal byte[] Value;
+            internal List<VersionNode> Children = new List<VersionNode>();
+        }
+        static VersionNode ReadVersionNode(BinaryReader reader)
+        {
+            int start = checked((int)reader.BaseStream.Position);
+            int length = reader.ReadUInt16(), valueLength = reader.ReadUInt16();
+            ushort type = reader.ReadUInt16();
+            Require(length >= 6 && start + length <= reader.BaseStream.Length, "Invalid VERSIONINFO node");
+            string key = ReadField(reader).Text;
+            reader.BaseStream.Position = Align((int)reader.BaseStream.Position);
+            byte[] value = reader.ReadBytes(valueLength * (type == 1 ? 2 : 1));
+            Require(value.Length == valueLength * (type == 1 ? 2 : 1), "Truncated VERSIONINFO value");
+            var node = new VersionNode { Key = key, Type = type, Value = value };
+            while (Align((int)reader.BaseStream.Position) + 6 <= start + length)
+            {
+                reader.BaseStream.Position = Align((int)reader.BaseStream.Position);
+                node.Children.Add(ReadVersionNode(reader));
+            }
+            reader.BaseStream.Position = start + length;
+            return node;
+        }
+        static byte[] WriteVersionNode(VersionNode node)
+        {
+            using (var memory = new MemoryStream())
+            using (var writer = new BinaryWriter(memory, Utf16, true))
+            {
+                writer.Write((ushort)0); writer.Write(checked((ushort)(node.Value.Length / (node.Type == 1 ? 2 : 1)))); writer.Write(node.Type);
+                WriteField(writer, new Field { Text = node.Key }); Pad(writer); writer.Write(node.Value);
+                foreach (VersionNode child in node.Children) { Pad(writer); writer.Write(WriteVersionNode(child)); }
+                int length = checked((int)memory.Length); memory.Position = 0; writer.Write(checked((ushort)length));
+                return memory.ToArray();
+            }
+        }
+        static Resource TranslatedVersion(Resource english, Archive archive, string name)
+        {
+            VersionNode root;
+            using (var reader = Reader(english.Data)) root = ReadVersionNode(reader);
+            // The unchanged SDK/host queries this fixed English block even for
+            // translated modules. VarFileInfo carries the actual UI LANGID.
+            var strings = root.Children.Single(n => n.Key == "StringFileInfo").Children.Single(n => n.Key == "040904b0");
+            var changes = new Dictionary<string, string> {
+                { "InternalName", name.ToUpperInvariant() }, { "OriginalFilename", name.ToUpperInvariant() + ".SLG" },
+                { "SLGAuthor", archive.Translation["AUTHOR"] }, { "SLGWeb", archive.Translation["WEB"] },
+                { "SLGComment", archive.Translation["COMMENT"] }
+            };
+            foreach (var pair in changes)
+            {
+                VersionNode node = strings.Children.Single(n => n.Key == pair.Key);
+                node.Value = Utf16.GetBytes(pair.Value + "\0");
+            }
+            var translation = root.Children.Single(n => n.Key == "VarFileInfo").Children.Single(n => n.Key == "Translation");
+            ushort language = UInt16.Parse(archive.Translation["LANGID"], CultureInfo.InvariantCulture);
+            translation.Value = BitConverter.GetBytes(language).Concat(BitConverter.GetBytes((ushort)1200)).ToArray();
+            return new Resource { Type = 16, Id = english.Id, Language = english.Language, Flags = english.Flags,
+                DataVersion = english.DataVersion, Version = english.Version, Characteristics = english.Characteristics, Data = WriteVersionNode(root) };
+        }
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern IntPtr BeginUpdateResourceW(string path, bool deleteExisting);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern bool UpdateResourceW(IntPtr update, IntPtr type, IntPtr name, ushort language, byte[] data, uint size);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern bool EndUpdateResourceW(IntPtr update, bool discard);
+        public static void BuildLanguageModule(string englishRes, string englishModule, string archivePath, string contextPath,
+            string output, string name, ushort languageId, string comment)
+        {
+            Require(Regex.IsMatch(name, "^[a-z]+$") && name != "english" && name != "czech", "New language module name is invalid");
+            Require(new[] { englishRes, englishModule, archivePath, contextPath }.All(p => !String.Equals(Path.GetFullPath(p), Path.GetFullPath(output), StringComparison.OrdinalIgnoreCase)), "Module output must not replace an input");
+            var english = English(File.ReadAllBytes(englishRes)); CheckContext(english, File.ReadAllText(contextPath, Utf8));
+            Archive archive = ReadArchive(File.ReadAllBytes(archivePath));
+            Require(archive.Translation["LANGID"] == languageId.ToString(CultureInfo.InvariantCulture) && archive.Translation["COMMENT"] == comment,
+                "Archive metadata differs from language catalog");
+            var translated = Translate(english, archive);
+            // Preserve physical left/right panes, arrows, paths and column order.
+            // RTL affects text reading, never the synchronization coordinate system.
+            foreach (Resource resource in translated.Where(r => r.Type == 5))
+            {
+                Dialog dialog = ReadDialog(resource.Data); dialog.Charset = 1; // DEFAULT_CHARSET/font linking
+                if (languageId == 1025 || languageId == 1037)
+                {
+                    dialog.ExStyle |= 0x2000; // WS_EX_RTLREADING; deliberately no WS_EX_LAYOUTRTL
+                    foreach (Control control in dialog.Controls.Where(c => c.Class.Ordinal == 0x80 || c.Class.Ordinal == 0x82))
+                        control.ExStyle |= 0x2000;
+                }
+                resource.Data = WriteDialog(dialog);
+            }
+            translated.Add(TranslatedVersion(english.Single(r => r.Type == 16), archive, name));
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)));
+            string temporary = output + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.Copy(englishModule, temporary);
+                IntPtr update = BeginUpdateResourceW(temporary, true);
+                Require(update != IntPtr.Zero, "Cannot prepare resource-only language module: " + Marshal.GetLastWin32Error());
+                bool success = false;
+                try
+                {
+                    foreach (Resource resource in translated)
+                        Require(UpdateResourceW(update, (IntPtr)resource.Type, (IntPtr)resource.Id, resource.Language, resource.Data, checked((uint)resource.Data.Length)),
+                            "Cannot write language resource: " + Marshal.GetLastWin32Error());
+                    success = true;
+                }
+                finally { Require(EndUpdateResourceW(update, !success), "Cannot finish language module: " + Marshal.GetLastWin32Error()); }
+                WriteIfChanged(output, File.ReadAllBytes(temporary));
+            }
+            finally { if (File.Exists(temporary)) File.Delete(temporary); }
         }
         static Row CopyRow(Row row)
         {
@@ -431,7 +545,7 @@ namespace DirectorySync.Localization
         {
             var text = new StringBuilder("[EXPORTINFO]\r\n");
             foreach (string key in new[] { "PROJECTNAME", "TEXTVERSION", "VERSION" }) text.Append(key).Append(",\"").Append(archive.Export[key]).Append("\"\r\n");
-            text.Append("\r\n[TRANSLATION]\r\nLANGID,1029\r\n");
+            text.Append("\r\n[TRANSLATION]\r\nLANGID,").Append(archive.Translation["LANGID"]).Append("\r\n");
             foreach (string key in new[] { "AUTHOR", "WEB", "COMMENT" }) text.Append(key).Append(",\"").Append(archive.Translation[key]).Append("\"\r\n");
             text.Append("\r\n");
             Action<Row> write = row => text.Append(String.Join(",", row.Numbers.Select(n => n.ToString(CultureInfo.InvariantCulture)))).Append(',').Append(row.State).Append(",\"").Append(Encode(row.Text)).Append("\"\r\n");
@@ -462,7 +576,7 @@ namespace DirectorySync.Localization
             rebased.Export["PROJECTNAME"] = "dirsync.atp";
             if (rebased.Export["VERSION"] != Version(current)) rebased.Export["TEXTVERSION"] = String.Join(".", Version(current).Split(',').Take(3));
             rebased.Export["VERSION"] = Version(current);
-            var notes = new List<string> { "SLT rebase review (Czech)", "Review the archive diff and all entries below before adopting these outputs.", "Added/changed/ambiguous text is reset to English with state 0; no operation is started.", "New context: " + Digest(current), "" };
+            var notes = new List<string> { "SLT rebase review (LANGID " + oldArchive.Translation["LANGID"] + ")", "Review the archive diff and all entries below before adopting these outputs.", "Added/changed/ambiguous text is reset to English with state 0; no operation is started.", "New context: " + Digest(current), "" };
             var oldDialogs = previous.Where(r => r.Type == 5).ToDictionary(r => r.Id, r => ReadDialog(r.Data));
             foreach (Resource source in current.Where(r => r.Type == 5))
             {

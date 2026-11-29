@@ -1,8 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Michal Várady
 // SPDX-License-Identifier: GPL-2.0-or-later
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace DirectorySync.Localization
@@ -42,6 +44,59 @@ namespace DirectorySync.Localization
                 }
                 resource.Data = output.ToArray();
             }
+        }
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern IntPtr LoadLibraryExW(string path, IntPtr file, uint flags);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern IntPtr FindResourceExW(IntPtr module, IntPtr type, IntPtr name, ushort language);
+        [DllImport("kernel32.dll")] static extern IntPtr LoadResource(IntPtr module, IntPtr resource);
+        [DllImport("kernel32.dll")] static extern IntPtr LockResource(IntPtr resource);
+        [DllImport("kernel32.dll")] static extern uint SizeofResource(IntPtr module, IntPtr resource);
+        [DllImport("kernel32.dll")] static extern bool FreeLibrary(IntPtr module);
+        static byte[] ModuleResource(string path, int type, int id, ushort language)
+        {
+            IntPtr module = LoadLibraryExW(path, IntPtr.Zero, 0x22);
+            Check(module != IntPtr.Zero, "Cannot map generated module as data");
+            try
+            {
+                IntPtr resource = FindResourceExW(module, (IntPtr)type, (IntPtr)id, language);
+                Check(resource != IntPtr.Zero, "Wrong generated resource LANGID");
+                var result = new byte[checked((int)SizeofResource(module, resource))];
+                Marshal.Copy(LockResource(LoadResource(module, resource)), result, 0, result.Length);
+                return result;
+            }
+            finally { FreeLibrary(module); }
+        }
+        public static string RunModules(string englishPath, string englishModule, string archivePath, string contextPath, string folder)
+        {
+            checks = 0; Directory.CreateDirectory(folder);
+            string source = SltCompiler.Utf8.GetString(File.ReadAllBytes(archivePath)).TrimStart('\ufeff');
+            string archive = Path.Combine(folder, "language.slt"), output = Path.Combine(folder, "german.slg");
+            string comment = "Deutsch — machine translation; not native-reviewed";
+            Text(archive, source.Replace("LANGID,1029", "LANGID,1031").Replace("Česká verze", comment));
+            SltCompiler.BuildLanguageModule(englishPath, englishModule, archive, contextPath, output, "german", 1031, comment);
+            var info = FileVersionInfo.GetVersionInfo(output);
+            Check(info.InternalName == "GERMAN" && info.OriginalFilename == "GERMAN.SLG" && info.FileBuildPart == 1, "Generated version metadata/identity wrong");
+            var ui = SltCompiler.ReadDialog(ModuleResource(output, 5, 100, 1031));
+            Check(ui.Title.Text == "Synchronizace adresářů", "Synthetic module text lost");
+            Check(ui.Charset == 1 && (ui.ExStyle & 0x402000) == 0, "Latin module has unexpected RTL/font settings");
+            byte[] before = File.ReadAllBytes(output); DateTime modified = File.GetLastWriteTimeUtc(output);
+            SltCompiler.BuildLanguageModule(englishPath, englishModule, archive, contextPath, output, "german", 1031, comment);
+            Check(before.SequenceEqual(File.ReadAllBytes(output)) && modified == File.GetLastWriteTimeUtc(output), "Unchanged language module rebuilt/nondeterministic");
+            Reject(() => SltCompiler.BuildLanguageModule(englishPath, englishModule, archive, contextPath, output, "german", 1032, comment), "Catalog/SLT LANGID mismatch accepted");
+            Reject(() => SltCompiler.BuildLanguageModule(englishPath, englishModule, archive, contextPath, output, "german", 1031, "Different"), "Catalog/SLT comment mismatch accepted");
+            Reject(() => SltCompiler.BuildLanguageModule(englishPath, englishModule, archive, contextPath, output, "../outside", 1031, comment), "Invalid module name accepted");
+            Reject(() => SltCompiler.BuildLanguageModule(englishPath, englishModule, archive, contextPath, archive, "german", 1031, comment), "Input overwritten by module generation");
+            Check(before.SequenceEqual(File.ReadAllBytes(output)), "Rejected module build changed last good output");
+            string rtl = Path.Combine(folder, "arabic.slg");
+            Text(archive, source.Replace("LANGID,1029", "LANGID,1025").Replace("Česká verze", comment));
+            SltCompiler.BuildLanguageModule(englishPath, englishModule, archive, contextPath, rtl, "arabic", 1025, comment);
+            var arabic = SltCompiler.ReadDialog(ModuleResource(rtl, 5, 100, 1025));
+            Check((arabic.ExStyle & 0x2000) != 0 && (arabic.ExStyle & 0x400000) == 0, "RTL reading mirrored physical panes");
+            Check(arabic.Rect.SequenceEqual(ui.Rect) && arabic.Controls.Select(c => c.Id).SequenceEqual(ui.Controls.Select(c => c.Id)), "RTL generation changed layout/control identity");
+            Check(arabic.Controls.Where(c => c.Class.Ordinal == 0x80 || c.Class.Ordinal == 0x82).All(c => (c.ExStyle & 0x2000) != 0), "RTL captions lack reading direction");
+            Check(arabic.Controls.Where(c => c.Class.Ordinal == 0x81 || c.Class.Text == "ComboBox").All(c => (c.ExStyle & 0x402000) == 0), "RTL reordered path editors");
+            return checks + " multilingual module checks passed";
         }
         public static string Run(string englishPath, string archivePath, string contextPath, string folder)
         {

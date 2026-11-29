@@ -4,7 +4,7 @@
 > **ALPHA SOFTWARE — RISK OF DATA LOSS. NOT FOR PRODUCTION USE.**
 > Use entirely at your own risk. The authors and contributors provide **NO WARRANTY** and accept **NO RESPONSIBILITY OR LIABILITY FOR ANY LOSS OR CORRUPTION OF DATA**. Test only on disposable copies with a separate, verified backup. Keep originals does not provide automatic rollback or eliminate the risk of data loss.
 
-**Development 0.4.1 ALPHA:** English and Czech resources are embedded in the SPL for the new host language loader. The full package retains external SLGs for older hosts and includes both CHM/HTML help languages. Keep the complete plugin directory when updating. This build is not yet published; public downloads remain on 0.4.0.
+**Development 0.4.1 ALPHA:** all 33 interface languages from the Samandarin 0.17 catalog are available. English/Czech are reviewed; the other 31 are working machine translations awaiting native-speaker review, identified in `LANGUAGES.md` and module metadata. All translations are embedded for modern hosts and retained as external SLGs for older hosts. Czech UI uses Czech help; other languages use English help. Keep the complete plugin directory when updating. This build is not yet published; public downloads remain on 0.4.0.
 
 **Offline help:** press F1 in the plugin, or open [HTML Help](../help/english/index.htm). Keep the complete `help/` directory when installing or updating. Help is included in development packages after 0.4.0; the existing published package is unchanged.
 

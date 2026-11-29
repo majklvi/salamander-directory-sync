@@ -3,13 +3,57 @@
 The production Czech translation is **`localization/czech/dirsync.slt`**.
 `src/lang/lang.rc` is the single source of English UI templates and native
 styles. `src/lang/czech.rc` now contains only Czech VERSIONINFO; it no longer
-duplicates dialogs or string tables. No additional release language is approved.
+duplicates dialogs or string tables. The user approved matching **all 33
+languages in Samandarin 0.17** on 29 November 2026, with the additional 31
+explicitly accepted as working machine translations awaiting native review.
 
 Normal builds use the existing PowerShell 7.3+/.NET runtime. **Translator,
 Python, the host source tree and network translation are not build dependencies.**
 The C# converter is a build-time tool; none of it is linked into the SPL.
-The existing SDK, host language loader, embedded EN/CS payloads, external SLGs
-and help-language selection are unchanged.
+The existing SDK and host language loader are unchanged. All 32 non-English
+payloads are embedded; all 33 external SLGs remain for older hosts. Czech help
+stays Czech; the other languages deliberately use the existing English help.
+
+## Language catalog and draft quality
+
+`languages.json` pins names and Windows LANGIDs to the upstream 0.17 snapshot
+[`0e9401c`](https://github.com/KRtkovo-eu-AI/salamander/tree/0e9401c18bc17b7d24db069e93160b82d1fa36d2/translations).
+It includes English, Arabic, Bulgarian, Catalan, simplified/traditional Chinese,
+Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hebrew,
+Hungarian, Indonesian, Italian, Japanese, Korean, Lithuanian, Norwegian Bokmål,
+Polish, Brazilian Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish,
+Swedish, Turkish, Ukrainian and Vietnamese. This is the upstream language set,
+not a claim that the upstream or plugin translations were all native-reviewed.
+
+The 31 new `localization/<name>/dirsync.slt` files are complete **machine
+drafts**. Initial public-text drafts were prepared with Google Translate,
+then checked/corrected by AI for context-sensitive UI terms (for example
+Resume is a transfer action, State is an item status, and Save current refers
+to a profile). `draft-overrides.json` retains those terminology corrections.
+No paid API key, private text or existing Czech translation was sent.
+Formatting placeholders, printf order and mnemonic counts are checked against
+English. Technical identifiers/units can intentionally retain their spelling.
+Machine translation and metric checks do not replace native-speaker review.
+Report terminology, accelerator collisions, clipping and bidi problems with
+the language, dialog and exact text. Runtime metadata and package
+`LANGUAGES.md` identify the draft status.
+
+Arabic/Hebrew use RTL **reading**, without mirroring physical left/right
+panes, arrows or paths. New modules retain `MS Shell Dlg` 8 with default font
+linking. Draft layouts expand only required horizontal grid intervals; vertical
+spacing and square icon buttons remain compact. Captions and selected dynamic
+states are measured at 96/144/192 DPI. This is resource/font-metric verification,
+not live visual acceptance of every dialog in every language.
+
+`build-support/translations.targets` runs the standalone converter after the
+reviewed English/Czech projects. It creates other resource-only SLGs from the
+architecture-matched English PE seed and translated resources, rebuilding native
+VERSIONINFO identity and preserving the host's fixed `040904b0` lookup block.
+The manifest/SLT LANGID and draft comment must match. Outputs are replaced only
+when bytes change. The new code is build-time only, never linked into the SPL.
+All payloads use the existing `LP_<LANGUAGE>_DIRSYNC` convention. Do not modify
+the host langpack or SDK. Embedding all languages necessarily increases SPL
+size; keep the measured cost separate from executable-code growth.
 
 See the [compiler acceptance report](../docs/directory-sync-plugin-slt-compiler-041.md)
 and the earlier [Translator prototype](../docs/directory-sync-plugin-slt-prototype-041.md).
@@ -24,6 +68,8 @@ and GPL-2.0-or-later license. The new tools have their own SPDX headers.
 ./tools/build.ps1 -Configuration Release -Mode Tests
 ./tools/test.ps1 -Configuration Release
 ./tools/test-slt.ps1 -Configuration Release
+python tools/localization/test_languages.py
+python tools/localization/audit_layout.py
 ```
 
 The English project supplies the architecture-neutral compiled `lang.res`.
@@ -95,6 +141,12 @@ unchanged captions such as OK also have state 0 in the reviewed baseline.
 
 ## Optional Translator authoring
 
+This optional bridge remains Czech-specific; its earlier round-trip evidence
+does not cover all 31 new languages. Other archives can be edited as SLT and
+rebased with explicit `-Archive` and `-Context` parameters. When English changes,
+rebase every language against the same retained previous English resource;
+never update one shared checksum and silently accept stale translated text.
+
 `tools/localization/prototype.ps1` remains an optional editor bridge. It needs
 an explicitly supplied trusted local `translator.exe`, and a new short ASCII
 workspace under ignored `out/` because the tested old tool has path limitations.
@@ -126,5 +178,6 @@ Optional fresh-English Import/Build actions remain available as described in
 the dated report. The old symbol header can warn about literal string IDs
 440–446; the archive and resource checks verify those strings independently.
 
-Additional languages and complete 0.4.1 clean/update-from-0.4.0 acceptance remain
-separate work. No release is published merely by changing translation sources.
+The earlier EN/CS clean/update acceptance predates the full-language payload;
+retain its dated scope. See the current handoff for multilingual acceptance.
+No release is published merely by changing translation sources.

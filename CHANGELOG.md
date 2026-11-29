@@ -12,9 +12,18 @@ Dates use `YYYY-MM-DD`; public release dates are the GitHub publication dates.
 ## [Unreleased]
 
 Development target: **0.4.1 ALPHA**, including offline help and embedded EN/CS
-runtime resources and Czech SLT authoring with a standalone converter.
-Distribution acceptance is complete; publication and additional languages remain separate work;
+runtime resources and standalone SLT authoring. The scope now includes every
+language in the pinned Samandarin 0.17 catalog. Earlier EN/CS distribution
+acceptance is complete; expanded-payload GUI acceptance/publication remain work;
 see [the release plan](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
+
+- Add the full 33-language interface set from Samandarin 0.17, preserving
+  reviewed EN/CS and identifying 31 additional languages as machine drafts
+  awaiting native review. Build resource-only modules through the existing SDK,
+  embed all translations, retain legacy SLGs and use English help outside Czech.
+  Add per-language identity/token/mnemonic checks, RTL-reading boundaries,
+  measured compact layouts and package language-status notes.
+  [Implementation and verification](docs/directory-sync-plugin-languages-041.md).
 
 - Verify clean installation and in-place update from the published 0.4.0
   package on official Samandarin 0.16/0.15.1 x64, English/Czech UI and 16

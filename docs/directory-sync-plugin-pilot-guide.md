@@ -4,7 +4,7 @@
 > **ALFA VERZE — NEBEZPEČÍ ZTRÁTY DAT. NENÍ URČENO PRO PRODUKČNÍ POUŽITÍ.**
 > Použití výhradně na vlastní nebezpečí. Autoři a přispěvatelé neposkytují **ŽÁDNOU ZÁRUKU A NENESOU ODPOVĚDNOST ZA JAKOUKOLI ZTRÁTU NEBO POŠKOZENÍ DAT**. Testujte pouze na postradatelných kopiích a mějte nezávislou ověřenou zálohu. Uchování originálů nezajišťuje automatické vrácení změn ani neodstraňuje riziko ztráty dat.
 
-**Vývojová verze 0.4.1 ALFA:** Anglické a české prostředky jsou vložené do SPL pro nový způsob načítání jazyků. Úplný balíček zachovává externí SLG pro starší hostitele a obsahuje oba jazyky nápovědy CHM/HTML. Při aktualizaci zachovejte celý adresář pluginu. Tato verze dosud nebyla vydána; veřejné odkazy zůstávají na 0.4.0.
+**Vývojová verze 0.4.1 ALFA:** dostupných je všech 33 jazyků rozhraní z katalogu Samandarinu 0.17. Angličtina a čeština zachovávají ověřené texty; dalších 31 jazyků jsou pracovní strojové překlady čekající na revizi rodilým mluvčím, označené v `LANGUAGES.md` i údajích jazykových modulů. Překlady jsou vložené do SPL pro novější hostitele a zachované jako externí SLG pro starší. České rozhraní používá českou nápovědu, ostatní jazyky anglickou. Při aktualizaci zachovejte celý adresář pluginu. Tato verze dosud nebyla vydána; veřejné odkazy zůstávají na 0.4.0.
 
 **Místní nápověda:** stiskněte F1 v pluginu nebo otevřete [HTML nápovědu](../help/czech/index.htm). Při instalaci i aktualizaci zachovejte celý adresář `help/`. Nápovědu obsahují vývojové balíčky po 0.4.0; již publikovaný balíček se nemění.
 

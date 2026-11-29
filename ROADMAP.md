@@ -129,7 +129,28 @@ across restart. All 382 independent checks pass; no production fix was needed.
 Step 6's installation/update acceptance is complete. Remaining release work is
 a publication decision, source-pinned final package/checksum and public
 README/changelog/release notes updates when publication is requested. Keep
-public 0.4.0 downloads unchanged until then; no extra language is approved.
+public 0.4.0 downloads unchanged until then. The subsequent request below expands
+the language scope beyond that accepted EN/CS-only candidate.
+
+### Full 0.17 language set — requested 29 November
+
+The user requested all 33 upstream interface languages and approved working
+machine translations for the additional 31, explicitly without native review.
+The pinned catalog, complete SLT archives, generic standalone module generation,
+all embedded/legacy payloads, metadata/format checks and package integration are
+implemented. EN/CS remain reviewed; no new SDK interface is required. New native
+dialog grids expand horizontally only where measured captions require it.
+Arabic/Hebrew reading direction does not reverse physical sides or paths.
+English help is used for every new language. [Maintenance and quality limits](localization/README.md)
+· [Implementation/verification report](docs/directory-sync-plugin-languages-041.md).
+
+All-language resource/metadata checks, caption metrics at 100/150/200%, all five
+x64 suites in Debug/Release and the build matrix pass. Representative live GUI
+acceptance is still pending after Computer Use helper/cache contention. Do not
+reuse the earlier smaller EN/CS package's distribution acceptance as proof of
+the expanded payload. Native-speaker review remains open; draft metadata must
+not be changed to reviewed merely because automated checks pass. A separate
+release/publication request is still required. No SMB tests or SDK changes.
 
 ## Implemented after 0.4.0: offline HTML Help
 

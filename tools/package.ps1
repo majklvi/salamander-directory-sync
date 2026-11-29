@@ -9,7 +9,8 @@ if(Test-Path -LiteralPath $output){throw 'Output directory must be new.'}
 & (Join-Path $PSScriptRoot 'test-help.ps1')
 $binary=Join-Path $repo 'out\bin\Release_x64\dirsync'
 & (Join-Path $PSScriptRoot 'test-localization.ps1') -Directory $binary
-$inputs=@('dirsync.spl','lang\english.slg','lang\czech.slg')
+$catalog=Get-Content -LiteralPath (Join-Path $repo 'localization/languages.json') -Raw | ConvertFrom-Json
+$inputs=@('dirsync.spl')+@($catalog.languages | ForEach-Object {"lang\$($_.name).slg"})
 foreach($relative in $inputs){
  $path=Join-Path $binary $relative
  $stream=[IO.File]::OpenRead($path);$reader=[IO.BinaryReader]::new($stream)
@@ -27,6 +28,22 @@ $payload=Join-Path $output 'payload\dirsync'
 [void][IO.Directory]::CreateDirectory((Join-Path $payload 'lang'))
 [void][IO.Directory]::CreateDirectory((Join-Path $payload 'licenses'))
 foreach($relative in $inputs){Copy-Item -LiteralPath (Join-Path $binary $relative) -Destination (Join-Path $payload $relative)}
+$languageNotice=@(
+ '# Interface languages',
+ '',
+ 'The host chooses the interface language. English and Czech are reviewed;',
+ 'the other 31 languages are working machine translations, not native-reviewed.',
+ 'Terminology and layout still need user review. Report the language, window',
+ 'and exact text when reporting a translation problem.',
+ '',
+ 'Czech opens Czech help; all other languages open English help.',
+ 'Keep the complete lang/ and help/ directories for older-host compatibility.',
+ '',
+ '| Language | Windows LANGID | Status | Help |',
+ '| --- | ---: | --- | --- |'
+)
+foreach($language in $catalog.languages){$languageNotice+="| $($language.nativeName) ($($language.name)) | $($language.langId) | $($language.status) | $($language.help) |"}
+[IO.File]::WriteAllText((Join-Path $payload 'LANGUAGES.md'),($languageNotice -join "`n")+"`n",[Text.UTF8Encoding]::new($false))
 foreach($locale in @('english','czech')){
  $helpSource=Join-Path $repo "help\$locale"
  $helpTarget=Join-Path $payload "help\$locale"
@@ -97,8 +114,9 @@ Source state: $sourceState
 Source: https://github.com/majklvi/salamander-directory-sync/tree/$revision
 Includes darkmodelib by ozone10; licenses are in licenses/.
 Extract dirsync/ into the host plugins/ directory, then register dirsync.spl
-using Plugins Manager > Add. English/Czech resources are embedded for modern hosts;
-legacy compatibility modules remain in lang/. Keep the complete plugin directory.
+using Plugins Manager > Add. All 33 host languages are supported; translated resources
+are embedded for modern hosts; legacy modules remain in lang/. New translations
+are machine drafts, not reviewed by native speakers. Keep the complete directory.
 No compilation is needed to install this package.
 English: read PILOT.md before testing and README.md for the full guide.
 Cesky: PILOT.cs.md a README.cs.md. Development records remain on GitHub.

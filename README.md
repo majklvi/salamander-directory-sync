@@ -6,7 +6,7 @@
 
 **Offline HTML Help (development checkout):** [English](help/english/index.htm) · [Czech](help/czech/index.htm). The next package includes both languages as CHM and HTML; F1 opens the relevant topic. The published 0.4.0 package predates this addition.
 
-**Development 0.4.1 ALPHA:** EN/CS resources are embedded for the modern host loader; external SLGs remain in the universal package for older hosts. Official Samandarin 0.16 and 0.15.1 passed isolated EN/CS loading and contextual F1 checks. This build is not yet published. [Verification and limits](docs/directory-sync-plugin-embedded-localization-041.md).
+**Development 0.4.1 ALPHA:** supports all **33 interface languages** in the Samandarin 0.17 language catalog. English and Czech retain their reviewed text; the other 31 are **working machine translations, not reviewed by native speakers**. Modern hosts use embedded resources; older hosts retain external SLGs. Help is Czech for the Czech interface and English for other languages. This build is not yet published. [Languages, maintenance and limitations](localization/README.md).
 
 **[Download the ready-to-use 0.4.0 ALPHA x64 plugin](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/dirsync-0.4.0-x64.zip)** · [SHA-256 checksums](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/package-sha256.txt)
 

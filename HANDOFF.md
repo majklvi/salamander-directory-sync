@@ -62,7 +62,25 @@ saved choices, with only the expected history recency update after Compare.
 All 382 independent checks pass; no plugin fix was needed. The candidate has
 47 files including both CHM/HTML languages and legacy SLGs. Next is a separate
 publication decision and final source-pinned package/checksum; public 0.4.0
-remains unchanged. Additional languages are not approved or implemented.
+remains unchanged. The multilingual follow-up below supersedes that language scope.
+
+**Full-language scope, 29 November 2026:** the user requested every language
+currently present in Samandarin 0.17 and explicitly accepted 31 new working
+machine translations without native-speaker review. `localization/languages.json`
+pins the 33-language set and LANGIDs to upstream `0e9401c`. All 32 translated
+archives compile with the standalone converter; all 33 legacy modules are shipped
+and all non-English payloads embedded. Reviewed EN/CS UI is preserved. Czech
+uses Czech help; all other languages use English help. Arabic/Hebrew add RTL
+reading without mirroring physical sides/paths. See [maintenance](localization/README.md).
+All five x64 suites pass in Debug/Release; all four build-matrix configurations,
+1,954 resource checks per configuration, 38,016 independent language checks,
+14,508 caption-metric checks and packaging pass. The SPL is 2,485,760 bytes;
+the increase is embedded language data. Initial live representative acceptance
+was interrupted by concurrent Computer Use helper/cache errors; it is not
+complete or a claim of GUI acceptance of every language. Finish that focused
+check before publishing the expanded payload. See the dated
+[implementation/verification report](docs/directory-sync-plugin-languages-041.md).
+Public 0.4.0 remains unchanged.
 
 | Item | Value |
 | --- | --- |
@@ -203,8 +221,10 @@ path and production single-English-layout/Czech-SLT migration are complete.
 Use `localization/czech/`, not the frozen `localization/prototype/`, for current
 translations. Clean installation/update-from-0.4.0 acceptance is now complete
 on official 0.16 and 0.15.1, including EN/CS F1 and settings/profiles. Next is a
-separate request to publish 0.4.1 with a source-pinned x64 package and checksum;
-keep public download links on 0.4.0 until then.
+focused representative acceptance of the newly requested multilingual payload,
+then a separate request to publish 0.4.1 with a source-pinned x64 package and
+checksum. Keep public download links on 0.4.0 until then. The earlier complete
+EN/CS distribution campaign belongs to its preceding, smaller payload.
 
 First refresh the large-list baseline on released **0.4.0**, then optimize report-result indexing in `src/report.cpp` before larger native-list changes. Compare repeated timings at 1k/10k/50k/100k rows and preserve exact outcomes for completed/skipped/failed/cancelled batches. Next consider reusing sorted model order and avoiding complete native item/group reconstruction for order-only changes; preserve grouping, filters, selection, focus, scroll position and manual proposals. Never remove path checks, staging or verification for speed. No current 0.4.0 speedup has been measured or implemented.
 

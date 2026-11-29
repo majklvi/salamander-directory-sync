@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "upstream": {
+    "repository": "KRtkovo-eu-AI/salamander",
+    "ref": "release/5.0-samandarin-0.17",
+    "commit": "0e9401c18bc17b7d24db069e93160b82d1fa36d2",
+    "verified": "2026-11-29"
+  },
+  "languages": [
+    {
+      "name": "english",
+      "langId": 1033,
+      "nativeName": "English",
+      "status": "reviewed",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "arabic",
+      "langId": 1025,
+      "nativeName": "العربية",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": true
+    },
+    {
+      "name": "bulgarian",
+      "langId": 1026,
+      "nativeName": "Български",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "catalan",
+      "langId": 1027,
+      "nativeName": "Català",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "chinesesimplified",
+      "langId": 2052,
+      "nativeName": "简体中文",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "chinesetraditional",
+      "langId": 1028,
+      "nativeName": "繁體中文",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "croatian",
+      "langId": 1050,
+      "nativeName": "Hrvatski",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "czech",
+      "langId": 1029,
+      "nativeName": "Čeština",
+      "status": "reviewed",
+      "help": "czech",
+      "rtl": false
+    },
+    {
+      "name": "danish",
+      "langId": 1030,
+      "nativeName": "Dansk",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "dutch",
+      "langId": 1043,
+      "nativeName": "Nederlands",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "finnish",
+      "langId": 1035,
+      "nativeName": "Suomi",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "french",
+      "langId": 1036,
+      "nativeName": "Français",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "german",
+      "langId": 1031,
+      "nativeName": "Deutsch",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "greek",
+      "langId": 1032,
+      "nativeName": "Ελληνικά",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "hebrew",
+      "langId": 1037,
+      "nativeName": "עברית",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": true
+    },
+    {
+      "name": "hungarian",
+      "langId": 1038,
+      "nativeName": "Magyar",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "indonesian",
+      "langId": 1057,
+      "nativeName": "Bahasa Indonesia",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "italian",
+      "langId": 1040,
+      "nativeName": "Italiano",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "japanese",
+      "langId": 1041,
+      "nativeName": "日本語",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "korean",
+      "langId": 1042,
+      "nativeName": "한국어",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "lithuanian",
+      "langId": 1063,
+      "nativeName": "Lietuvių",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "norwegian",
+      "langId": 1044,
+      "nativeName": "Norsk bokmål",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "polish",
+      "langId": 1045,
+      "nativeName": "Polski",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "portuguese",
+      "langId": 1046,
+      "nativeName": "Português (Brasil)",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "romanian",
+      "langId": 1048,
+      "nativeName": "Română",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "russian",
+      "langId": 1049,
+      "nativeName": "Русский",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "slovak",
+      "langId": 1051,
+      "nativeName": "Slovenčina",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "slovenian",
+      "langId": 1060,
+      "nativeName": "Slovenščina",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "spanish",
+      "langId": 3082,
+      "nativeName": "Español",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "swedish",
+      "langId": 1053,
+      "nativeName": "Svenska",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "turkish",
+      "langId": 1055,
+      "nativeName": "Türkçe",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "ukrainian",
+      "langId": 1058,
+      "nativeName": "Українська",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    },
+    {
+      "name": "vietnamese",
+      "langId": 1066,
+      "nativeName": "Tiếng Việt",
+      "status": "machine-draft",
+      "help": "english",
+      "rtl": false
+    }
+  ]
+}

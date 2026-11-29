@@ -6,7 +6,7 @@
 
 **Místní HTML nápověda (vývojová verze):** [Česky](help/czech/index.htm) · [English](help/english/index.htm). Příští balíček obsahuje oba jazyky jako CHM i HTML; F1 otevře příslušné téma. Již vydaný balíček 0.4.0 tuto novinku ještě neobsahuje.
 
-**Vývojová verze 0.4.1 ALFA:** EN/CS prostředky jsou vložené pro nový jazykový loader hostitele; univerzální balíček zachovává externí SLG pro starší hostitele. Na oficiálních verzích Samandarinu 0.16 a 0.15.1 prošlo izolované ověření načítání EN/CS a kontextové F1. Tato verze dosud nebyla vydána. [Výsledky a omezení](docs/directory-sync-plugin-embedded-localization-041.md).
+**Vývojová verze 0.4.1 ALFA:** podporuje všech **33 jazyků rozhraní** z jazykového katalogu Samandarinu 0.17. Angličtina a čeština zachovávají dosavadní ověřené texty; dalších 31 jazyků jsou **pracovní strojové překlady bez revize rodilým mluvčím**. Novější hostitelé načítají vložené prostředky, starší mají externí SLG. České rozhraní otevírá českou nápovědu, ostatní jazyky anglickou. Tato verze dosud nebyla vydána. [Jazyky, údržba a omezení](localization/README.md).
 
 **[Stáhnout hotový plugin 0.4.0 ALFA pro x64](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/dirsync-0.4.0-x64.zip)** · [Kontrolní součty SHA-256](https://github.com/majklvi/salamander-directory-sync/releases/download/v0.4.0/package-sha256.txt)
 

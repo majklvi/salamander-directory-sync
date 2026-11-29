@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Build plugin and both language modules
+      - name: Build plugin and all 33 language modules
         shell: pwsh
         run: ./tools/build.ps1 -Configuration '${{ matrix.configuration }}' -Platform '${{ matrix.platform }}' -BuildTimeoutSeconds 300
       - name: Verify embedded and legacy language resources
@@ -31,6 +31,14 @@ jobs:
         if: matrix.configuration == 'Release' && matrix.platform == 'x64'
         shell: pwsh
         run: python tools/localization/test_archive.py
+      - name: Verify every translated archive, metadata and formatting token
+        if: matrix.configuration == 'Release' && matrix.platform == 'x64'
+        shell: pwsh
+        run: python tools/localization/test_languages.py
+      - name: Check translated caption metrics at 100, 150 and 200 percent
+        if: matrix.configuration == 'Release' && matrix.platform == 'x64'
+        shell: pwsh
+        run: python tools/localization/audit_layout.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

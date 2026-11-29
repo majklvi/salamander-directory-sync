@@ -1,7 +1,37 @@
 // SPDX-FileCopyrightText: 2026 Open Salamander Authors
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Samandarin 0.16 language resource convention (LP_<LANGUAGE>_<MODULE>).
-// The standalone Czech project builds this payload before ResourceCompile.
+// Existing host convention; catalog/inventory checked by test-localization.ps1.
 #include <winres.h>
 LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+LP_ARABIC_DIRSYNC RCDATA "arabic.slg"
+LP_BULGARIAN_DIRSYNC RCDATA "bulgarian.slg"
+LP_CATALAN_DIRSYNC RCDATA "catalan.slg"
+LP_CHINESESIMPLIFIED_DIRSYNC RCDATA "chinesesimplified.slg"
+LP_CHINESETRADITIONAL_DIRSYNC RCDATA "chinesetraditional.slg"
+LP_CROATIAN_DIRSYNC RCDATA "croatian.slg"
 LP_CZECH_DIRSYNC RCDATA "czech.slg"
+LP_DANISH_DIRSYNC RCDATA "danish.slg"
+LP_DUTCH_DIRSYNC RCDATA "dutch.slg"
+LP_FINNISH_DIRSYNC RCDATA "finnish.slg"
+LP_FRENCH_DIRSYNC RCDATA "french.slg"
+LP_GERMAN_DIRSYNC RCDATA "german.slg"
+LP_GREEK_DIRSYNC RCDATA "greek.slg"
+LP_HEBREW_DIRSYNC RCDATA "hebrew.slg"
+LP_HUNGARIAN_DIRSYNC RCDATA "hungarian.slg"
+LP_INDONESIAN_DIRSYNC RCDATA "indonesian.slg"
+LP_ITALIAN_DIRSYNC RCDATA "italian.slg"
+LP_JAPANESE_DIRSYNC RCDATA "japanese.slg"
+LP_KOREAN_DIRSYNC RCDATA "korean.slg"
+LP_LITHUANIAN_DIRSYNC RCDATA "lithuanian.slg"
+LP_NORWEGIAN_DIRSYNC RCDATA "norwegian.slg"
+LP_POLISH_DIRSYNC RCDATA "polish.slg"
+LP_PORTUGUESE_DIRSYNC RCDATA "portuguese.slg"
+LP_ROMANIAN_DIRSYNC RCDATA "romanian.slg"
+LP_RUSSIAN_DIRSYNC RCDATA "russian.slg"
+LP_SLOVAK_DIRSYNC RCDATA "slovak.slg"
+LP_SLOVENIAN_DIRSYNC RCDATA "slovenian.slg"
+LP_SPANISH_DIRSYNC RCDATA "spanish.slg"
+LP_SWEDISH_DIRSYNC RCDATA "swedish.slg"
+LP_TURKISH_DIRSYNC RCDATA "turkish.slg"
+LP_UKRAINIAN_DIRSYNC RCDATA "ukrainian.slg"
+LP_VIETNAMESE_DIRSYNC RCDATA "vietnamese.slg"

@@ -10,6 +10,10 @@ $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 if(!$Directory){$Directory=Join-Path $repo "out/bin/${Configuration}_${Platform}/dirsync"}
 $Directory=[IO.Path]::GetFullPath($Directory)
+$catalog=Get-Content -LiteralPath (Join-Path $repo 'localization/languages.json') -Raw | ConvertFrom-Json
+if($catalog.schema -ne 1 -or $catalog.languages.Count -ne 33 -or
+   @($catalog.languages.name | Sort-Object -Unique).Count -ne 33 -or
+   @($catalog.languages.langId | Sort-Object -Unique).Count -ne 33){throw 'Invalid pinned 33-language catalog.'}
 # Resource-only mapping never executes plugin/SLG code and also inspects ARM64.
 if(-not ('DirSyncLocalization.Resources' -as [type])){
  Add-Type -TypeDefinition @'
@@ -63,7 +67,7 @@ function Same-Bytes([byte[]]$Left,[byte[]]$Right){
 $modules=@{}
 try{
  $machine=@{Win32=0x14c;x64=0x8664;ARM64=0xaa64}[$Platform]
- foreach($relative in @('dirsync.spl','lang/english.slg','lang/czech.slg')){
+ foreach($relative in @('dirsync.spl')+@($catalog.languages | ForEach-Object {"lang/$($_.name).slg"})){
   $path=Join-Path $Directory $relative
   $reader=[IO.BinaryReader]::new([IO.File]::OpenRead($path))
   try{
@@ -73,6 +77,10 @@ try{
   }finally{$reader.Dispose()}
   $version=[Diagnostics.FileVersionInfo]::GetVersionInfo($path)
   Assert-Localization ($version.FileMajorPart -eq 0 -and $version.FileMinorPart -eq 4 -and $version.FileBuildPart -eq 1) "Wrong 0.4.1 version: $relative"
+  if($relative -ne 'dirsync.spl'){
+   $name=[IO.Path]::GetFileNameWithoutExtension($relative).ToUpperInvariant()
+   Assert-Localization ($version.InternalName -ceq $name -and $version.OriginalFilename -ceq "$name.SLG") "Wrong language module identity: $relative"
+  }
   $handle=[DirSyncLocalization.Resources]::LoadLibraryExW($path,[IntPtr]::Zero,0x22)
   Assert-Localization ($handle -ne [IntPtr]::Zero) "Cannot map resource-only PE: $relative"
   $modules[$relative]=$handle
@@ -80,8 +88,26 @@ try{
  $plugin=$modules['dirsync.spl'];$english=$modules['lang/english.slg']
  $marker=[DirSyncLocalization.Resources]::Read($plugin,10,'OPEN_SAMANDARIN_EMBEDDED_ENGLISH',0x409)
  Assert-Localization (Same-Bytes $marker ([byte[]](0x4f,0,0x53,0,0x45,0,0x31,0))) 'Wrong embedded-English marker'
- $embedded=[DirSyncLocalization.Resources]::Read($plugin,10,'LP_CZECH_DIRSYNC',0)
- Assert-Localization (Same-Bytes $embedded ([IO.File]::ReadAllBytes((Join-Path $Directory 'lang/czech.slg')))) 'Embedded Czech differs from this build''s legacy SLG'
+ $expectedPayloads=@($catalog.languages | Where-Object name -ne 'english' | ForEach-Object {"LP_$($_.name.ToUpperInvariant())_DIRSYNC"})
+ $actualPayloads=@([DirSyncLocalization.Resources]::Names($plugin,10) | Where-Object {$_ -like 'LP_*_DIRSYNC'})
+ Assert-Localization ($actualPayloads.Count -eq $expectedPayloads.Count -and !(Compare-Object $expectedPayloads $actualPayloads)) 'Embedded language inventory differs from the pinned catalog'
+ $rc=[IO.File]::ReadAllText((Join-Path $repo 'src/embedded_languages.rc'))
+ foreach($language in $catalog.languages | Where-Object name -ne 'english'){
+  $name=$language.name;$payload="LP_$($name.ToUpperInvariant())_DIRSYNC"
+  $embedded=[DirSyncLocalization.Resources]::Read($plugin,10,$payload,0)
+  Assert-Localization (Same-Bytes $embedded ([IO.File]::ReadAllBytes((Join-Path $Directory "lang/$name.slg")))) "Embedded $name differs from its legacy SLG"
+  Assert-Localization ($rc.Contains("$payload RCDATA `"$name.slg`"")) "Embedded declaration missing: $name"
+  $handle=$modules["lang/$name.slg"]
+  foreach($type in @(5,6)){
+   $expected=[DirSyncLocalization.Resources]::Names($english,$type)
+   $actual=[DirSyncLocalization.Resources]::Names($handle,$type)
+   Assert-Localization ($actual.Count -eq $expected.Count -and !(Compare-Object $expected $actual)) "Incomplete language resource inventory: $name/$type"
+   foreach($key in $expected){
+    $data=[DirSyncLocalization.Resources]::Read($handle,$type,$key,[uint16]$language.langId)
+    Assert-Localization ($data.Length -gt 0) "Missing translated payload: $name/$type/$key"
+   }
+  }
+ }
  # Every English dialog/string/menu/accelerator must be identical to the legacy
  # module. This includes F1 language resources and all compact native layouts.
  foreach($type in @(4,5,6,9)){
@@ -98,4 +124,4 @@ try{
 }finally{
  foreach($handle in $modules.Values){[void][DirSyncLocalization.Resources]::FreeLibrary($handle)}
 }
-Write-Output "Embedded localization PASS: $checks checks ($Configuration|$Platform); English resource identity, Czech payload, versions and legacy modules."
+Write-Output "Embedded localization PASS: $checks checks ($Configuration|$Platform); 33 languages, all embedded/legacy payloads, identities and English UI."

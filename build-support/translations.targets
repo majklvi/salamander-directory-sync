@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <!-- Validate inputs each time. The converter only replaces changed outputs,
+      so native ResourceCompile remains incremental; deleted SLGs are repaired. -->
+ <Target Name="BuildAdditionalLanguageModules" BeforeTargets="ResourceCompile" DependsOnTargets="ResolveProjectReferences">
+  <Exec Command="pwsh -NoProfile -NonInteractive -File &quot;$(RepoRoot)tools\localization\build-languages.ps1&quot; -EnglishResource &quot;$(OutputRoot)obj\$(Configuration)_$(Platform)\lang_dirsync\lang.res&quot; -EnglishModule &quot;$(OutDir)lang\english.slg&quot; -OutputDirectory &quot;$(OutDir)lang&quot;" />
+ </Target>
+</Project>
