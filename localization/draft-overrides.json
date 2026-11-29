@@ -162,5 +162,42 @@
     "turkish": "Dizin eşitleme",
     "ukrainian": "Синхронізація каталогів",
     "vietnamese": "Đồng bộ thư mục"
+  },
+  "Only left": {
+    "german": "Nur links",
+    "japanese": "左側のみ",
+    "arabic": "على اليسار فقط"
+  },
+  "Only right": {
+    "german": "Nur rechts",
+    "japanese": "右側のみ",
+    "arabic": "على اليمين فقط"
+  },
+  "&Right folder:": {
+    "japanese": "右のフォルダー: (&R)"
+  },
+  "Right size": {
+    "german": "Rechte Größe",
+    "japanese": "右のサイズ",
+    "arabic": "الحجم الأيمن"
+  },
+  "Right name": {
+    "german": "Rechter Name",
+    "japanese": "右の名前",
+    "arabic": "الاسم الأيمن"
+  },
+  "Right directory": {
+    "german": "Rechtes Verzeichnis",
+    "japanese": "右のディレクトリ",
+    "arabic": "الدليل الأيمن"
+  },
+  "Right is newer": {
+    "arabic": "اليمين هو الأحدث"
+  },
+  "Left modified": {
+    "japanese": "左の更新日時"
+  },
+  "Right modified": {
+    "japanese": "右の更新日時"
   }
 }

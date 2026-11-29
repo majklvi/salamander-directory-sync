@@ -146,7 +146,10 @@ English help is used for every new language. [Maintenance and quality limits](lo
 
 All-language resource/metadata checks, caption metrics at 100/150/200%, all five
 x64 suites in Debug/Release and the build matrix pass. Representative live GUI
-acceptance is still pending after Computer Use helper/cache contention. Do not
+acceptance is now complete for German, Japanese and Arabic on official 0.16,
+including English Results/Preferences F1 fallback. Contextual left/right wording
+was corrected; see the [dated follow-up](docs/directory-sync-plugin-languages-gui-041.md).
+Fresh expanded-payload legacy installation/update acceptance remains separate. Do not
 reuse the earlier smaller EN/CS package's distribution acceptance as proof of
 the expanded payload. Native-speaker review remains open; draft metadata must
 not be changed to reviewed merely because automated checks pass. A separate

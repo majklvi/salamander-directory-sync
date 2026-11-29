@@ -82,6 +82,17 @@ check before publishing the expanded payload. See the dated
 [implementation/verification report](docs/directory-sync-plugin-languages-041.md).
 Public 0.4.0 remains unchanged.
 
+**Representative GUI follow-up completed, 29 November 2026:** German, Japanese
+(CJK) and Arabic (RTL) embedded interfaces were loaded and compared on isolated
+official 0.16. Four F1 observations opened installed English Results/Preferences
+topics. Context-free left/right translations were corrected in these languages;
+the rebuilt Arabic preview and Preferences were rechecked. Related header wording
+passes resource/font checks but was not individually reopened. See the
+[live acceptance report](docs/directory-sync-plugin-languages-gui-041.md).
+This completes the interrupted representative check above, not all-language
+native review or fresh expanded-payload legacy installation/update acceptance.
+Those distribution checks and a final source-pinned package remain before release.
+
 | Item | Value |
 | --- | --- |
 | Product | Directory Synchronization for Samandarin |

@@ -94,6 +94,12 @@ needed, especially for bidi presentation and specialized recovery/error terms.
 
 ### Live GUI boundary
 
+The interrupted campaign below was followed by successful representative
+German/Japanese/Arabic acceptance on 29 November 2026. See the separate
+[GUI follow-up](directory-sync-plugin-languages-gui-041.md) for corrections,
+English contextual F1 and the remaining distribution/native-review limits.
+The original observations below remain historical evidence.
+
 Two private official-host configurations were prepared under ignored
 `out/multilang-041-20261129/gui-{016,0151}`. The 0.16 test copy has no external
 plugin SLGs, to test the embedded path; the 0.15.1 copy retains them. The new
