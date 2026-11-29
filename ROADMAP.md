@@ -9,7 +9,8 @@ The current scope remains local NTFS with the existing SDK. SMB testing and SDK 
 Selected by the user on **28 November 2026**. Ship the existing EN/CS offline
 help and contextual F1 corrections, and adapt the host localization approach
 where suitable. The embedded EN/CS runtime prototype is implemented as 0.4.1;
-translation-authoring migration below remains proposed. No 0.4.1 release has
+production translation-authoring migration below remains proposed. Its optional
+SLT/Translator prototype is now verified. No 0.4.1 release has
 been published. See the [prototype acceptance report](docs/directory-sync-plugin-embedded-localization-041.md).
 
 ### Upstream findings
@@ -92,8 +93,19 @@ also passed normal restart, actual unloading/reloading, missing/invalid Czech
 resources, remembered English fallback, safe legacy load failure and six more
 F1 checks on official 0.16/0.15.1. Active-transfer forced unloading was not
 repeated in this focused loader campaign. All five x64 suites pass in Debug and Release;
-the build matrix also verifies embedded/legacy resource identity. Steps 3–5
-(translation-authoring tooling and possible extra languages) are not implemented.
+the build matrix also verifies embedded/legacy resource identity.
+
+**Authoring prototype, 29 November:** step 3 now has a verified
+[SLT/Translator round trip](docs/directory-sync-plugin-slt-prototype-041.md),
+including real editor changes, fresh-English imports and standalone x64 builds.
+The [optional tools/archive](localization/README.md) preserve all baseline text,
+layout, styles and original IDs; 45 anonymous controls use reversible tool-only
+proxies. Edited export retains the previous archive for CRC verification. CI
+checks all 565 archived UI rows against compiled EN/CS without Translator.
+Production still uses the two RC sources. Next implement a standalone
+deterministic compiler/rebase path before switching to one English layout and
+reviewed Czech SLT. Normal builds must not require Translator or the host tree.
+Possible extra languages in step 5 are not implemented or approved.
 Clean installation/update from 0.4.0 with settings/profiles retained remains
 release acceptance. No release, SMB tests or SDK changes were made. Large-list
 optimization follows this newly requested release scope.

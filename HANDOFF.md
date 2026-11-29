@@ -27,6 +27,19 @@ return to Czech after repair. Embedded English unload also succeeds. No code
 fix was needed; the test copies/configurations were restored. This is focused
 idle-loader acceptance, not another forced-unload-during-transfer campaign.
 
+**SLT authoring prototype completed, 29 November 2026:** the
+[round-trip report](docs/directory-sync-plugin-slt-prototype-041.md) and
+[maintenance instructions](localization/README.md) cover actual Translator GUI
+edits, fresh-English imports, re-export and standalone x64 builds. All baseline
+UI text/geometry/styles/IDs survive exactly; the edited experiment preserves
+only its two intended text changes. Forty-five anonymous controls require
+reversible IDs in disposable tool copies, and edited exports need the previous
+archive for Translator's CRC check. Git retains the original Czech prototype
+archive, not the test wording. CI validates all 565 archived UI rows without
+Translator. Production EN/CS RC files, SDK and normal build inputs are unchanged.
+Next agree/implement a standalone archive compiler/rebase path before adopting
+SLT as the production source; full clean/update acceptance remains release work.
+
 | Item | Value |
 | --- | --- |
 | Product | Directory Synchronization for Samandarin |
@@ -159,10 +172,12 @@ Git preserves file history, the existing chat preserves discussion history, and 
 ## Recommended next task; not implemented by this handoff
 
 The 0.4.1 localization/help scope above takes priority over the earlier
-performance recommendation below. The runtime prototype and focused normal
-restart/unload/fallback acceptance are verified; next separately prove the
-translation-authoring workflow before broadening its scope. Full
-installation/update acceptance remains necessary before publishing 0.4.1.
+performance recommendation below. Runtime restart/unload/fallback and the
+optional translation-authoring round trip are verified. Next provide the
+standalone compiler/rebase path before migrating production to a single English
+layout plus Czech SLT. Do not treat the prototype archive as the production
+source yet. Full installation/update acceptance remains necessary before
+publishing 0.4.1.
 
 First refresh the large-list baseline on released **0.4.0**, then optimize report-result indexing in `src/report.cpp` before larger native-list changes. Compare repeated timings at 1k/10k/50k/100k rows and preserve exact outcomes for completed/skipped/failed/cancelled batches. Next consider reusing sorted model order and avoiding complete native item/group reconstruction for order-only changes; preserve grouping, filters, selection, focus, scroll position and manual proposals. Never remove path checks, staging or verification for speed. No current 0.4.0 speedup has been measured or implemented.
 

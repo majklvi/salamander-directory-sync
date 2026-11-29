@@ -15,6 +15,13 @@ Development target: **0.4.1 ALPHA**, including offline help and embedded EN/CS
 runtime resources. Translation-authoring migration and additional languages
 remain planned; see [the release plan](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
 
+- Prove an optional Czech SLT/Translator authoring round trip, including actual
+  editor changes, fresh-English imports and standalone x64 builds. Retain the
+  reviewed baseline archive, reversible anonymous-control mapping and offline
+  CI validation of every archived UI row. Production RC sources and published
+  packages remain unchanged; single-layout migration is separate work.
+  [Prototype and verification](docs/directory-sync-plugin-slt-prototype-041.md).
+
 - Complete focused localization restart, actual module unload/reload and missing/invalid-language acceptance on official 0.16 and 0.15.1. Verify remembered English fallback, six additional F1 cases and safe load failure when a legacy installation has no SLGs; restore Czech after repair. No production fix was needed. [Follow-up report](docs/directory-sync-plugin-localization-lifecycle-041.md).
 
 - Embed English UI and the Czech SLG payload using the existing host language loader, retaining external SLGs for older hosts. Verify English/Czech UI and contextual F1 on official 0.16 and 0.15.1, add resource-identity validation to CI/package creation, and measure the Release x64 SPL increase of 95 KiB (891,904 bytes total). [Prototype and verification](docs/directory-sync-plugin-embedded-localization-041.md). Published 0.4.0 assets remain unchanged.

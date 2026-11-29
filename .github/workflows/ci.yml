@@ -27,6 +27,10 @@ jobs:
       - name: Verify embedded and legacy language resources
         shell: pwsh
         run: ./tools/test-localization.ps1 -Configuration '${{ matrix.configuration }}' -Platform '${{ matrix.platform }}'
+      - name: Verify optional Czech SLT prototype against compiled resources
+        if: matrix.configuration == 'Release' && matrix.platform == 'x64'
+        shell: pwsh
+        run: python tools/localization/test_archive.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

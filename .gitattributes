@@ -7,3 +7,5 @@
 /help/english/hh/*.css -whitespace
 /help/czech/hh/*.css -whitespace
 /help/compiled/**/*.chm binary
+# Translator records CRCs over exact UTF-8 SLT bytes (BOM and CRLF included).
+/localization/prototype/**/*.slt -text whitespace=cr-at-eol,-blank-at-eof

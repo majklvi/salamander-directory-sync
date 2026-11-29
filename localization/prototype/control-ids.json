@@ -1,0 +1,248 @@
+{
+  "100": [
+    {
+      "index": 0,
+      "original": 4294967295,
+      "proxy": 60000
+    },
+    {
+      "index": 7,
+      "original": 4294967295,
+      "proxy": 60007
+    }
+  ],
+  "101": [],
+  "102": [
+    {
+      "index": 0,
+      "original": 4294967295,
+      "proxy": 60000
+    },
+    {
+      "index": 1,
+      "original": 4294967295,
+      "proxy": 60001
+    },
+    {
+      "index": 4,
+      "original": 4294967295,
+      "proxy": 60004
+    },
+    {
+      "index": 7,
+      "original": 4294967295,
+      "proxy": 60007
+    },
+    {
+      "index": 10,
+      "original": 4294967295,
+      "proxy": 60010
+    },
+    {
+      "index": 13,
+      "original": 4294967295,
+      "proxy": 60013
+    },
+    {
+      "index": 16,
+      "original": 4294967295,
+      "proxy": 60016
+    },
+    {
+      "index": 19,
+      "original": 4294967295,
+      "proxy": 60019
+    },
+    {
+      "index": 22,
+      "original": 4294967295,
+      "proxy": 60022
+    },
+    {
+      "index": 26,
+      "original": 4294967295,
+      "proxy": 60026
+    },
+    {
+      "index": 27,
+      "original": 4294967295,
+      "proxy": 60027
+    },
+    {
+      "index": 38,
+      "original": 4294967295,
+      "proxy": 60038
+    },
+    {
+      "index": 39,
+      "original": 4294967295,
+      "proxy": 60039
+    }
+  ],
+  "595": [
+    {
+      "index": 0,
+      "original": 4294967295,
+      "proxy": 60000
+    }
+  ],
+  "611": [
+    {
+      "index": 0,
+      "original": 4294967295,
+      "proxy": 60000
+    },
+    {
+      "index": 6,
+      "original": 4294967295,
+      "proxy": 60006
+    },
+    {
+      "index": 8,
+      "original": 4294967295,
+      "proxy": 60008
+    },
+    {
+      "index": 10,
+      "original": 4294967295,
+      "proxy": 60010
+    },
+    {
+      "index": 12,
+      "original": 4294967295,
+      "proxy": 60012
+    },
+    {
+      "index": 13,
+      "original": 4294967295,
+      "proxy": 60013
+    },
+    {
+      "index": 15,
+      "original": 4294967295,
+      "proxy": 60015
+    },
+    {
+      "index": 17,
+      "original": 4294967295,
+      "proxy": 60017
+    },
+    {
+      "index": 19,
+      "original": 4294967295,
+      "proxy": 60019
+    },
+    {
+      "index": 21,
+      "original": 4294967295,
+      "proxy": 60021
+    },
+    {
+      "index": 23,
+      "original": 4294967295,
+      "proxy": 60023
+    },
+    {
+      "index": 24,
+      "original": 4294967295,
+      "proxy": 60024
+    },
+    {
+      "index": 26,
+      "original": 4294967295,
+      "proxy": 60026
+    },
+    {
+      "index": 28,
+      "original": 4294967295,
+      "proxy": 60028
+    },
+    {
+      "index": 30,
+      "original": 4294967295,
+      "proxy": 60030
+    },
+    {
+      "index": 32,
+      "original": 4294967295,
+      "proxy": 60032
+    }
+  ],
+  "630": [
+    {
+      "index": 0,
+      "original": 4294967295,
+      "proxy": 60000
+    }
+  ],
+  "649": [
+    {
+      "index": 0,
+      "original": 4294967295,
+      "proxy": 60000
+    },
+    {
+      "index": 2,
+      "original": 4294967295,
+      "proxy": 60002
+    }
+  ],
+  "700": [
+    {
+      "index": 0,
+      "original": 4294967295,
+      "proxy": 60000
+    },
+    {
+      "index": 2,
+      "original": 4294967295,
+      "proxy": 60002
+    },
+    {
+      "index": 4,
+      "original": 4294967295,
+      "proxy": 60004
+    },
+    {
+      "index": 6,
+      "original": 4294967295,
+      "proxy": 60006
+    }
+  ],
+  "740": [
+    {
+      "index": 0,
+      "original": 4294967295,
+      "proxy": 60000
+    },
+    {
+      "index": 1,
+      "original": 4294967295,
+      "proxy": 60001
+    },
+    {
+      "index": 6,
+      "original": 4294967295,
+      "proxy": 60006
+    }
+  ],
+  "760": [
+    {
+      "index": 1,
+      "original": 4294967295,
+      "proxy": 60001
+    },
+    {
+      "index": 3,
+      "original": 4294967295,
+      "proxy": 60003
+    },
+    {
+      "index": 5,
+      "original": 4294967295,
+      "proxy": 60005
+    }
+  ],
+  "790": [],
+  "817": []
+}
