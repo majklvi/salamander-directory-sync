@@ -51,7 +51,18 @@ resource payloads are byte-identical to the pre-migration module, and module
 sizes are unchanged. All five x64 suites pass in Debug/Release; 64 compiler/rebase
 checks, the matrix, a clean isolated build and packaging pass. The optional
 Translator bridge remains verified. See [maintenance](localization/README.md).
-Full clean/update-from-0.4.0 distribution acceptance remains release work.
+Full distribution acceptance was completed by the subsequent follow-up below.
+
+**Clean/update acceptance completed, 29 November 2026:** the
+[0.4.1 distribution report](docs/directory-sync-plugin-distribution-041.md)
+records four isolated official-host cases (0.16/0.15.1, clean/update from the
+published 0.4.0), both UI languages and 16 contextual F1 checks. Clean profiles
+and all 17 preferences survive restart; updates retain both profiles and all
+saved choices, with only the expected history recency update after Compare.
+All 382 independent checks pass; no plugin fix was needed. The candidate has
+47 files including both CHM/HTML languages and legacy SLGs. Next is a separate
+publication decision and final source-pinned package/checksum; public 0.4.0
+remains unchanged. Additional languages are not approved or implemented.
 
 | Item | Value |
 | --- | --- |
@@ -190,8 +201,10 @@ performance recommendation below. Runtime restart/unload/fallback and the
 translation-authoring round trip are verified. The standalone compiler/rebase
 path and production single-English-layout/Czech-SLT migration are complete.
 Use `localization/czech/`, not the frozen `localization/prototype/`, for current
-translations. Next complete clean installation/update-from-0.4.0 acceptance
-before publishing 0.4.1.
+translations. Clean installation/update-from-0.4.0 acceptance is now complete
+on official 0.16 and 0.15.1, including EN/CS F1 and settings/profiles. Next is a
+separate request to publish 0.4.1 with a source-pinned x64 package and checksum;
+keep public download links on 0.4.0 until then.
 
 First refresh the large-list baseline on released **0.4.0**, then optimize report-result indexing in `src/report.cpp` before larger native-list changes. Compare repeated timings at 1k/10k/50k/100k rows and preserve exact outcomes for completed/skipped/failed/cancelled batches. Next consider reusing sorted model order and avoiding complete native item/group reconstruction for order-only changes; preserve grouping, filters, selection, focus, scroll position and manual proposals. Never remove path checks, staging or verification for speed. No current 0.4.0 speedup has been measured or implemented.
 

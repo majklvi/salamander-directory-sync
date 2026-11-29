@@ -114,11 +114,22 @@ ambiguous anonymous identities are never silently treated as reviewed Czech.
 All 51 previous Czech resource payloads are byte-identical, with unchanged
 module sizes. Compiler/rebase tests, all five x64 suites, the matrix, an isolated
 clean build, packaging and the optional Translator bridge pass. Steps 3–4 are
-now implemented for EN/CS. Next complete full clean/update acceptance below.
+now implemented for EN/CS. The distribution follow-up below completes acceptance.
 Possible extra languages in step 5 are not implemented or approved.
-Clean installation/update from 0.4.0 with settings/profiles retained remains
-release acceptance. No release, SMB tests or SDK changes were made. Large-list
+No release, SMB tests or SDK changes were made. Large-list
 optimization follows this newly requested release scope.
+
+**Distribution acceptance, 29 November:** [clean installation and update from
+published 0.4.0](docs/directory-sync-plugin-distribution-041.md) pass on official
+0.16 and 0.15.1 x64, including English/Czech UI, 16 contextual F1 cases, single
+registration, both existing profiles and all saved preferences. A completed
+Compare legitimately changes history recency; no entries are lost. Clean
+configurations retain their GUI-created Unicode profile and all 17 values
+across restart. All 382 independent checks pass; no production fix was needed.
+Step 6's installation/update acceptance is complete. Remaining release work is
+a publication decision, source-pinned final package/checksum and public
+README/changelog/release notes updates when publication is requested. Keep
+public 0.4.0 downloads unchanged until then; no extra language is approved.
 
 ## Implemented after 0.4.0: offline HTML Help
 

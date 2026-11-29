@@ -13,8 +13,15 @@ Dates use `YYYY-MM-DD`; public release dates are the GitHub publication dates.
 
 Development target: **0.4.1 ALPHA**, including offline help and embedded EN/CS
 runtime resources and Czech SLT authoring with a standalone converter.
-Additional languages and final distribution acceptance remain separate work;
+Distribution acceptance is complete; publication and additional languages remain separate work;
 see [the release plan](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
+
+- Verify clean installation and in-place update from the published 0.4.0
+  package on official Samandarin 0.16/0.15.1 x64, English/Czech UI and 16
+  contextual F1 cases. Preserve profiles, selected profile and all saved
+  preferences, allowing the expected MRU update after a new Compare. Pass
+  382 independent checks and refresh complete-package update instructions.
+  [Distribution acceptance](docs/directory-sync-plugin-distribution-041.md).
 
 - Build Czech UI from one English native layout plus reviewed SLT using the
   existing PowerShell/.NET runtime; remove duplicated Czech dialog/string-table
