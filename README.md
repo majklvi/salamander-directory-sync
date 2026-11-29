@@ -101,12 +101,17 @@ Report bugs in [Issues](https://github.com/majklvi/salamander-directory-sync/iss
 
 Requires Windows, Visual Studio 2026 C++ desktop tools (v145 and target architecture components), Windows SDK 10, and PowerShell 7.3+. No host checkout/import library, Python, vcpkg, signing certificate, or dependency download is required. MSBuild is found using the system's vswhere.
 
+Czech resources are generated from the English native layout and a reviewed SLT
+archive using PowerShell/.NET. Translator is optional for editing, and is not
+needed to build. See [localization maintenance](localization/README.md).
+
 ```powershell
 pwsh -NoProfile -File tools/build.ps1 -Configuration Release -Platform x64
 pwsh -NoProfile -File tools/build.ps1 -Configuration Debug -Mode Tests
 pwsh -NoProfile -File tools/test.ps1 -Configuration Debug
 pwsh -NoProfile -File tools/build.ps1 -Configuration Release -Mode Tests
 pwsh -NoProfile -File tools/test.ps1 -Configuration Release
+pwsh -NoProfile -File tools/test-slt.ps1 -Configuration Release
 pwsh -NoProfile -File tools/package.ps1 -OutputDirectory out/package-01
 ```
 

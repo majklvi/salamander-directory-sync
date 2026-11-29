@@ -9,8 +9,8 @@ The current scope remains local NTFS with the existing SDK. SMB testing and SDK 
 Selected by the user on **28 November 2026**. Ship the existing EN/CS offline
 help and contextual F1 corrections, and adapt the host localization approach
 where suitable. The embedded EN/CS runtime prototype is implemented as 0.4.1;
-production translation-authoring migration below remains proposed. Its optional
-SLT/Translator prototype is now verified. No 0.4.1 release has
+the SLT/Translator prototype and standalone production compiler are verified.
+English templates plus Czech SLT now drive normal builds. No 0.4.1 release has
 been published. See the [prototype acceptance report](docs/directory-sync-plugin-embedded-localization-041.md).
 
 ### Upstream findings
@@ -102,9 +102,19 @@ The [optional tools/archive](localization/README.md) preserve all baseline text,
 layout, styles and original IDs; 45 anonymous controls use reversible tool-only
 proxies. Edited export retains the previous archive for CRC verification. CI
 checks all 565 archived UI rows against compiled EN/CS without Translator.
-Production still uses the two RC sources. Next implement a standalone
-deterministic compiler/rebase path before switching to one English layout and
-reviewed Czech SLT. Normal builds must not require Translator or the host tree.
+At that prototype stage production still used two RC sources.
+
+**Production follow-up, 29 November:** the
+[standalone compiler/rebase migration](docs/directory-sync-plugin-slt-compiler-041.md)
+is implemented. Normal builds use one English template source plus
+`localization/czech/dirsync.slt`, without Translator, Python or the host tree.
+The Czech RC file retains only VERSIONINFO. Explicit rebase requires matching
+previous English context and emits reviewable new files; new/changed text and
+ambiguous anonymous identities are never silently treated as reviewed Czech.
+All 51 previous Czech resource payloads are byte-identical, with unchanged
+module sizes. Compiler/rebase tests, all five x64 suites, the matrix, an isolated
+clean build, packaging and the optional Translator bridge pass. Steps 3–4 are
+now implemented for EN/CS. Next complete full clean/update acceptance below.
 Possible extra languages in step 5 are not implemented or approved.
 Clean installation/update from 0.4.0 with settings/profiles retained remains
 release acceptance. No release, SMB tests or SDK changes were made. Large-list

@@ -27,7 +27,7 @@ jobs:
       - name: Verify embedded and legacy language resources
         shell: pwsh
         run: ./tools/test-localization.ps1 -Configuration '${{ matrix.configuration }}' -Platform '${{ matrix.platform }}'
-      - name: Verify optional Czech SLT prototype against compiled resources
+      - name: Verify Czech SLT against compiled resources independently
         if: matrix.configuration == 'Release' && matrix.platform == 'x64'
         shell: pwsh
         run: python tools/localization/test_archive.py
@@ -53,6 +53,9 @@ jobs:
       - name: Run isolated local tests
         shell: pwsh
         run: ./tools/test.ps1 -Configuration '${{ matrix.configuration }}'
+      - name: Verify SLT compiler, corruption handling and explicit rebase
+        shell: pwsh
+        run: ./tools/test-slt.ps1 -Configuration '${{ matrix.configuration }}'
       - name: Verify local help and bundled CHM sources
         shell: pwsh
         run: ./tools/test-help.ps1

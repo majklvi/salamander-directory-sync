@@ -1,100 +1,130 @@
-# Translation archive prototype (0.4.1 ALPHA)
+# Localization maintenance (0.4.1 ALPHA)
 
-This is an **optional authoring experiment**, not the production localization
-source. Normal builds still compile `src/lang/lang.rc` and `src/lang/czech.rc`.
-Do not change this archive instead of those files and expect a normal package
-to change. No additional release language is approved by this prototype.
+The production Czech translation is **`localization/czech/dirsync.slt`**.
+`src/lang/lang.rc` is the single source of English UI templates and native
+styles. `src/lang/czech.rc` now contains only Czech VERSIONINFO; it no longer
+duplicates dialogs or string tables. No additional release language is approved.
 
-The [acceptance report](../docs/directory-sync-plugin-slt-prototype-041.md)
-records a real Translator edit, fresh-English imports and standalone builds.
-The checked-in Czech archive contains the original reviewed text, **not** the
-two experimental editor changes. Its `PROJECTNAME` is portable; its UTF-8 BOM
-and CRLF bytes are preserved by `.gitattributes` because Translator tracks CRCs.
-It derives from this project's GPL-2.0-or-later resource sources; their existing
-Open Salamander Authors attribution applies to the exported translations.
+Normal builds use the existing PowerShell 7.3+/.NET runtime. **Translator,
+Python, the host source tree and network translation are not build dependencies.**
+The C# converter is a build-time tool; none of it is linked into the SPL.
+The existing SDK, host language loader, embedded EN/CS payloads, external SLGs
+and help-language selection are unchanged.
 
-## Requirements and isolation
+See the [compiler acceptance report](../docs/directory-sync-plugin-slt-compiler-041.md)
+and the earlier [Translator prototype](../docs/directory-sync-plugin-slt-prototype-041.md).
+Resource translations retain their existing Open Salamander Authors attribution
+and GPL-2.0-or-later license. The new tools have their own SPDX headers.
 
-- Windows, Python 3.10+, PowerShell 7.3+ and the repository's normal C++ build
-  prerequisites. Build Release x64 first through `tools/build.ps1`.
-- An explicitly supplied, trusted local `translator.exe`. The tested executable
-  and upstream workflow are identified in the report. The executable is neither
-  downloaded nor bundled by these scripts. It is not a normal build/CI dependency.
-- Use a new, short ASCII path below this checkout's ignored `out/`. This is a
-  limitation of the old Translator, not of the plugin's Unicode/long-path support.
-- Scripts operate on copies, never on production SLGs or host configuration.
-  `Prepare`, `Import` and `Build` refuse existing output directories. For a new
-  build attempt supply a new `-BuildDirectoryName build-r2` or a new workspace.
-  A quiet Translator operation has a 30-second timeout and requires its
-  historical success exit code **1**, not zero.
-
-## Import the prototype and build it
-
-Run from the checkout root, replacing the explicit Translator path:
+## Normal build and checks
 
 ```powershell
 ./tools/build.ps1 -Configuration Release -Platform x64
-./tools/localization/prototype.ps1 -Action Prepare -Workspace out/slt-import -TranslatorExe C:/Tools/Translator/translator.exe
-./tools/localization/prototype.ps1 -Action Import -Workspace out/slt-import -Archive localization/prototype/czech/dirsync.slt
-./tools/localization/prototype.ps1 -Action Build -Workspace out/slt-import -ImportedModule out/slt-import/import/restored-czech.slg
+./tools/test-localization.ps1 -Configuration Release
+./tools/build.ps1 -Configuration Release -Mode Tests
+./tools/test.ps1 -Configuration Release
+./tools/test-slt.ps1 -Configuration Release
 ```
 
-Import starts from a **fresh English target**, imports Czech, exports it again,
-then restores anonymous control IDs. Build links the imported UI and VERSIONINFO
-as a generated Win32 `.res` into a new Czech SLG and compiles the unchanged SPL
-with that payload. It also builds the Czech UI test executable from those same
-imported resources. The generated projects and all outputs stay in the workspace.
-The wrapper checks embedded/legacy identity, imported-versus-built UI identity
-and the Czech resource/layout suite. It does not install anything or start
-synchronization. Translation CRC/version metadata may differ from the original
-SLG; UI-model equality deliberately excludes VERSIONINFO.
+The English project supplies the architecture-neutral compiled `lang.res`.
+`build-support/czech-slt.targets` generates Czech native resources from that
+English skeleton plus the SLT. It preserves fonts, classes, styles, help IDs,
+control order and original IDs, and applies reviewed Czech text/coordinates.
+After the native RC task creates Czech version metadata, conversion merges the
+UI into its intermediate before linking. A completion stamp tracks changes to
+both the RC output and converter/archive inputs. There is one resource input to
+LINK, keeping the previous module sizes and avoiding an extra PE-header block.
+The Czech UI test executable uses exactly the same conversion path.
 
-## Export, edit in Translator, export again
+`english-ui.sha256` records the reviewed English UI resources, excluding
+VERSIONINFO so Debug/Release and all supported architectures share one context.
+The archive's numeric version must separately match the current English module.
+A changed English UI or missing/duplicate/stale translation identity fails the
+build. No automatic fallback silently hides an outdated archive.
+
+`tools/test-slt.ps1` exercises the converter and explicit rebase without an IDE.
+The independent Python check `tools/localization/test_archive.py` compares the
+archive with the built SLG in CI; Python is needed for that optional maintenance
+check, not normal build/test/package scripts. CI also runs the converter tests
+in Debug and Release. Resource/font-metric checks are not live GUI acceptance.
+
+## Editing existing Czech text
+
+Edit the UTF-8 SLT, then rebuild and run the checks above. Keep its BOM/CRLF
+bytes for Translator CRC compatibility; `.gitattributes` preserves them.
+The format is **not CSV**: quotation marks inside text are literal, and
+backslashes use Translator escapes such as `\\`, `\n`, `\t` and `\xNNNN`.
+Preserve named placeholders and printf argument order. Empty translated text is
+preserved as empty, rather than replaced by English. Keep reviewed terminology:
+**adresář**, **Zrušit**, **relace**. Review clipped text/mnemonics in the host.
+
+Czech LANGID is 1029. Archive author/web/comment metadata must match this
+project's existing Czech module metadata; language/version mismatch is an error.
+The compiler currently supports this project's DIALOGEX/string-table resources.
+New resource types require explicit implementation and tests, not silent omission.
+
+## Changing the English source: explicit rebase
+
+Keep the old compiled English resource **before** editing English UI:
+
+```powershell
+Copy-Item out/obj/Release_x64/lang_dirsync/lang.res out/english-before.res
+# Edit src/lang/lang.rc and, if needed, src/resource.h.
+./tools/build.ps1 -Configuration Release -Project lang_dirsync
+./tools/localization/compile.ps1 -Action Rebase -PreviousEnglishResource out/english-before.res -EnglishResource out/obj/Release_x64/lang_dirsync/lang.res -Output out/rebased/dirsync.slt -OutputContext out/rebased/english-ui.sha256 -Report out/rebased/review.txt
+```
+
+All three rebase outputs must be new files. The previous English resource must
+match the old context and archive; otherwise the converter refuses to guess.
+The command never modifies input sources, installs a plugin or starts operations.
+If the old resource was not retained, rebuild it from the corresponding Git
+revision in a separate checkout rather than manually blessing a new checksum.
+
+Rebase retains unchanged translations by resource/control ID, updates changed
+English geometry, drops removed items and lists changes in the review report.
+New/changed text is reset to English with state 0. Anonymous controls are
+conservatively reset when a changed control sequence makes their identity
+ambiguous. Stable named IDs are preferable when extending a dialog. A pure
+version change preserves translations while updating the archive version.
+
+Review the diff/report, translate reset entries and inspect the resulting layout.
+Only then replace the canonical archive and context together with the reviewed
+outputs and rebuild all configurations. **Do not update the checksum by hand.**
+State 0 is a translation-workflow flag, not proof of incompleteness by itself;
+unchanged captions such as OK also have state 0 in the reviewed baseline.
+
+## Optional Translator authoring
+
+`tools/localization/prototype.ps1` remains an optional editor bridge. It needs
+an explicitly supplied trusted local `translator.exe`, and a new short ASCII
+workspace under ignored `out/` because the tested old tool has path limitations.
+The plugin and standalone converter retain long/Unicode path support.
 
 ```powershell
 ./tools/localization/prototype.ps1 -Action Prepare -Workspace out/slt-edit -TranslatorExe C:/Tools/Translator/translator.exe
 ./tools/localization/prototype.ps1 -Action Export -Workspace out/slt-edit -Archive out/slt-before-edit
 ```
 
-Open `out/slt-edit/normalized/dirsync.atp` in Translator, edit translated text
-and save with Ctrl+S. Retain the previous archive. Then:
+Open `out/slt-edit/normalized/dirsync.atp`, edit and save with Ctrl+S. Then:
 
 ```powershell
 ./tools/localization/prototype.ps1 -Action Export -Workspace out/slt-edit -Archive out/slt-after-edit -PreviousArchive out/slt-before-edit/dirsync.slt
 ```
 
-The previous archive is copied to the new output directory so Translator can
-verify its remembered CRC before replacing the disposable copy. Without it,
-even quiet mode can wait for an interactive safety question. A mismatched
-archive is also a reason to stop and inspect, not to bypass the CRC check.
-Import the edited archive into **another prepared workspace** and use the
-Import/Build commands above. Do not replace the checked-in baseline with test
-wording. Before adopting a real translation, compare every resource, review
-terminology, placeholders/accelerators and layout, and test it in the host.
+The prior archive lets Translator verify its remembered CRC; without it even
+quiet export can wait for an interactive safety question. The wrapper times out
+a quiet operation after 30 seconds and requires Translator's success exit **1**.
+It never bypasses CRC checks. Review the export, normalize the PROJECTNAME header
+to `dirsync.atp` if needed, and keep it paired with the matching English context.
 
-## Anonymous labels and validation
+The archive identifies 45 current anonymous labels with tool-only proxies
+`60000 + control ordinal`. Neither the production converter nor the bridge's
+restored modules retain those proxies: runtime IDs stay `0xffffffff`.
+`localization/prototype/` is a frozen historical baseline from the first
+experiment; it is no longer the production source or a map to edit by hand.
+Optional fresh-English Import/Build actions remain available as described in
+the dated report. The old symbol header can warn about literal string IDs
+440–446; the archive and resource checks verify those strings independently.
 
-Twelve DIALOGEX templates include 45 anonymous controls with ID `0xffffffff`.
-The tested Translator rejects their 32-bit IDs. Prepare substitutes unique
-16-bit proxies `60000 + control ordinal` in both copied SLGs. The generated map
-must match English and Czech. Import restores `0xffffffff` at the checked
-positions before linking. The checked-in map records this prototype's inventory;
-it is not an SDK/resource-ID change. Template/order changes require fresh
-preparation and review. The old symbol header also produces harmless unknown-ID
-warnings for literal string IDs 440–446; these are not missing translations.
-
-```powershell
-python tools/localization/test_archive.py
-```
-
-This offline check compares all 565 archived UI rows against current compiled
-EN/CS resources and rejects wrong LANGID, a missing anonymous label, a changed
-placeholder and changed geometry. CI runs it after Release x64 compilation.
-It is **not** a claim that CI runs the GUI Translator round trip. A stale
-prototype archive must be regenerated/reviewed when production resources change.
-
-Before production migration, provide a standalone reproducible compiler/rebase
-path from one English layout plus SLT translations, retaining native styles,
-all control identities and legacy SLGs. Normal builds must remain independent
-of Translator and the surrounding host source tree. Full migration and extra
-languages remain separate work.
+Additional languages and complete 0.4.1 clean/update-from-0.4.0 acceptance remain
+separate work. No release is published merely by changing translation sources.

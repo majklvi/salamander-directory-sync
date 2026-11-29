@@ -1,16 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Michal Várady
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Check the prototype SLT against compiled EN/CS resources, without Translator."""
+"""Independently check the production SLT against compiled EN/CS resources."""
 import argparse
 from copy import deepcopy
-import json
 from pathlib import Path
 import re
 
 from pe_resources import model
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTOTYPE = ROOT / "localization/prototype"
+TRANSLATION = ROOT / "localization/czech"
 
 
 def quoted(text):
@@ -115,11 +114,14 @@ def validate(text, english, czech, mapping):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=ROOT / "out/bin/Release_x64/dirsync")
+    parser.add_argument("--archive", type=Path, default=TRANSLATION / "dirsync.slt")
     args = parser.parse_args()
     english = model(args.directory / "lang/english.slg")
     czech = model(args.directory / "lang/czech.slg")
-    text = (PROTOTYPE / "czech/dirsync.slt").read_text(encoding="utf-8-sig")
-    mapping = json.loads((PROTOTYPE / "control-ids.json").read_text(encoding="utf-8"))
+    text = args.archive.read_text(encoding="utf-8-sig")
+    mapping = {str(r["name"]): [dict(index=i, original=c["id"], proxy=60000+i)
+                               for i, c in enumerate(r["data"]["controls"]) if c["id"] == 0xffffffff]
+               for r in english if r["type"] == 5}
     count = validate(text, english, czech, mapping)
     # Ensure the acceptance check rejects the losses this prototype guards
     # against, rather than just accepting a syntactically readable archive.
@@ -136,7 +138,7 @@ def main():
             pass
         else:
             raise ValueError("Corrupted archive was accepted")
-    print(f"SLT prototype PASS: {count} UI rows; 4 corruption cases rejected; no Translator dependency.")
+    print(f"SLT resource identity PASS: {count} UI rows; 4 corruption cases rejected; no Translator dependency.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <PropertyGroup>
+  <CzechSltEnglish>$(OutputRoot)obj\$(Configuration)_$(Platform)\lang_dirsync\lang.res</CzechSltEnglish>
+  <CzechSltOutput>$(IntDir)czech.res</CzechSltOutput>
+  <CzechSltStamp>$(IntDir)czech-slt.stamp</CzechSltStamp>
+ </PropertyGroup>
+ <ItemGroup>
+  <ProjectReference Include="$(RepoRoot)build-support\lang_dirsync.vcxproj"><LinkLibraryDependencies>false</LinkLibraryDependencies></ProjectReference>
+ </ItemGroup>
+ <!-- Merge into the RC task's own intermediate so LINK receives one .res.
+      Track its stamp after the merge: an RC rebuild must trigger conversion,
+      while an unchanged combined intermediate must not force another build. -->
+ <Target Name="CompileCzechSlt" AfterTargets="ResourceCompile" BeforeTargets="Link" DependsOnTargets="ResolveProjectReferences"
+         Inputs="$(CzechSltOutput);$(CzechSltEnglish);$(RepoRoot)localization\czech\dirsync.slt;$(RepoRoot)localization\czech\english-ui.sha256;$(RepoRoot)tools\localization\compile.ps1;$(RepoRoot)tools\localization\SltCompiler.cs;$(MSBuildThisFileFullPath)"
+         Outputs="$(CzechSltStamp)">
+  <Exec Command="pwsh -NoProfile -NonInteractive -File &quot;$(RepoRoot)tools\localization\compile.ps1&quot; -EnglishResource &quot;$(CzechSltEnglish)&quot; -MetadataResource &quot;$(CzechSltOutput)&quot; -Output &quot;$(CzechSltOutput)&quot;" />
+  <Touch Files="$(CzechSltStamp)" AlwaysCreate="true" />
+ </Target>
+</Project>

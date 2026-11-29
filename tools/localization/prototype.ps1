@@ -106,6 +106,7 @@ switch($Action){
    [xml]$projectXml=[IO.File]::ReadAllText((Join-Path $repo "build-support/$name.vcxproj"))
    $namespace=[Xml.XmlNamespaceManager]::new($projectXml.NameTable);$namespace.AddNamespace('m','http://schemas.microsoft.com/developer/msbuild/2003')
    foreach($node in $projectXml.SelectNodes('//m:Import[@Project="common.props"]',$namespace)){$node.Project=Join-Path $repo 'build-support/common.props'}
+   foreach($node in $projectXml.SelectNodes('//m:Import[@Project="czech-slt.targets"]',$namespace)){[void]$node.ParentNode.RemoveChild($node)}
    foreach($node in $projectXml.SelectNodes('//m:ProjectReference',$namespace)){
     $node.Include=if($node.Include -eq 'lang_dirsync_czech.vcxproj'){Join-Path $build 'lang_dirsync_czech.vcxproj'}else{Join-Path $repo ('build-support/'+$node.Include)}
    }

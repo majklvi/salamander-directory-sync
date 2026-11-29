@@ -10,4 +10,5 @@
  <PropertyGroup><OutDir>$(OutputRoot)bin\$(Configuration)_$(Platform)\dirsync\lang\</OutDir><TargetName>czech</TargetName><TargetExt>.slg</TargetExt><GenerateManifest>false</GenerateManifest><EmbedManifest>false</EmbedManifest></PropertyGroup><ItemDefinitionGroup><Link><NoEntryPoint>true</NoEntryPoint><IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries><GenerateDebugInformation>false</GenerateDebugInformation><SubSystem>Windows</SubSystem></Link><ResourceCompile><PreprocessorDefinitions>_LANG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ResourceCompile></ItemDefinitionGroup>
  <ItemGroup><ResourceCompile Include="$(RepoRoot)src\lang\czech.rc" /></ItemGroup>
  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+ <Import Project="czech-slt.targets" />
 </Project>

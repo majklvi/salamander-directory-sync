@@ -16,8 +16,9 @@ Official 0.16 without plugin SLGs and official 0.15.1 with SLGs passed live
 EN/CS loading and eight contextual F1 checks. Release x64 SPL is 891,904 bytes,
 up 95 KiB. See the [implementation and acceptance report](docs/directory-sync-plugin-embedded-localization-041.md)
 and [remaining release work](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
-Translation-authoring migration, additional languages and full 0.4.1 release
-acceptance remain separate work. Published 0.4.0 assets are unchanged.
+At that initial prototype stage, translation-authoring migration, additional
+languages and full release acceptance were separate work; the follow-ups below
+record the current state. Published 0.4.0 assets are unchanged.
 
 **Localization lifecycle follow-up completed:** [restart/unload/fallback acceptance](docs/directory-sync-plugin-localization-lifecycle-041.md)
 verifies normal restart and actual module unloading/reloading on official 0.16
@@ -36,9 +37,21 @@ only its two intended text changes. Forty-five anonymous controls require
 reversible IDs in disposable tool copies, and edited exports need the previous
 archive for Translator's CRC check. Git retains the original Czech prototype
 archive, not the test wording. CI validates all 565 archived UI rows without
-Translator. Production EN/CS RC files, SDK and normal build inputs are unchanged.
-Next agree/implement a standalone archive compiler/rebase path before adopting
-SLT as the production source; full clean/update acceptance remains release work.
+Translator. At that revision production EN/CS RC files and build inputs were
+unchanged; the production compiler follow-up below supersedes that authoring state.
+
+**Production SLT compiler completed, 29 November 2026:**
+[implementation and acceptance](docs/directory-sync-plugin-slt-compiler-041.md).
+`localization/czech/dirsync.slt` is now authoritative; English `lang.rc` supplies
+all native templates/styles, and `czech.rc` is VERSIONINFO only. The shared
+MSBuild target uses PowerShell/.NET, without Translator/Python/host-tree build
+dependencies. Explicit rebase checks the previous English context and emits
+reviewable new files; never update the context checksum manually. All 51 Czech
+resource payloads are byte-identical to the pre-migration module, and module
+sizes are unchanged. All five x64 suites pass in Debug/Release; 64 compiler/rebase
+checks, the matrix, a clean isolated build and packaging pass. The optional
+Translator bridge remains verified. See [maintenance](localization/README.md).
+Full clean/update-from-0.4.0 distribution acceptance remains release work.
 
 | Item | Value |
 | --- | --- |
@@ -116,6 +129,7 @@ pwsh -NoProfile -File tools/build.ps1 -Configuration Debug -Mode Tests
 pwsh -NoProfile -File tools/test.ps1 -Configuration Debug
 pwsh -NoProfile -File tools/build.ps1 -Configuration Release -Mode Tests
 pwsh -NoProfile -File tools/test.ps1 -Configuration Release
+pwsh -NoProfile -File tools/test-slt.ps1 -Configuration Release
 pwsh -NoProfile -File tools/package.ps1 -OutputDirectory out/package-handoff-01
 ```
 
@@ -173,11 +187,11 @@ Git preserves file history, the existing chat preserves discussion history, and 
 
 The 0.4.1 localization/help scope above takes priority over the earlier
 performance recommendation below. Runtime restart/unload/fallback and the
-optional translation-authoring round trip are verified. Next provide the
-standalone compiler/rebase path before migrating production to a single English
-layout plus Czech SLT. Do not treat the prototype archive as the production
-source yet. Full installation/update acceptance remains necessary before
-publishing 0.4.1.
+translation-authoring round trip are verified. The standalone compiler/rebase
+path and production single-English-layout/Czech-SLT migration are complete.
+Use `localization/czech/`, not the frozen `localization/prototype/`, for current
+translations. Next complete clean installation/update-from-0.4.0 acceptance
+before publishing 0.4.1.
 
 First refresh the large-list baseline on released **0.4.0**, then optimize report-result indexing in `src/report.cpp` before larger native-list changes. Compare repeated timings at 1k/10k/50k/100k rows and preserve exact outcomes for completed/skipped/failed/cancelled batches. Next consider reusing sorted model order and avoiding complete native item/group reconstruction for order-only changes; preserve grouping, filters, selection, focus, scroll position and manual proposals. Never remove path checks, staging or verification for speed. No current 0.4.0 speedup has been measured or implemented.
 

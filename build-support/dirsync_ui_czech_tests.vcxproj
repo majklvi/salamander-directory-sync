@@ -10,4 +10,5 @@
  
  <ItemGroup><ClCompile Include="$(RepoRoot)tests\ui_tests.cpp"></ClCompile><ResourceCompile Include="$(RepoRoot)src\lang\czech.rc" /></ItemGroup>
  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+ <Import Project="czech-slt.targets" />
 </Project>

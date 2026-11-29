@@ -34,6 +34,11 @@ Podporované chyby nabídnou **Opakovat / Přeskočit / Přeskočit vše / Zruš
 
 Windows, Visual Studio 2026 s C++ desktop tools (v145, potřebné x86/x64/ARM64 komponenty), Windows SDK 10 a PowerShell 7.3 nebo novější. Není potřeba checkout ani knihovna Salamanderu, Python, vcpkg, certifikát nebo síťové stahování závislostí. MSBuild se vyhledává pomocí systémového vswhere.
 
+České prostředky se generují z anglického nativního rozložení a ověřeného
+archivu SLT pomocí PowerShellu/.NET. Translator je volitelný editor, pro sestavení
+není potřeba. [Údržba lokalizace](localization/README.md) popisuje převod a testy
+`tools/test-slt.ps1`.
+
 ```powershell
 pwsh -NoProfile -File tools/build.ps1 -Configuration Release -Platform x64
 pwsh -NoProfile -File tools/build.ps1 -Configuration Debug -Mode Tests

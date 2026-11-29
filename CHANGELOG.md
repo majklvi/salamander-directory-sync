@@ -12,14 +12,22 @@ Dates use `YYYY-MM-DD`; public release dates are the GitHub publication dates.
 ## [Unreleased]
 
 Development target: **0.4.1 ALPHA**, including offline help and embedded EN/CS
-runtime resources. Translation-authoring migration and additional languages
-remain planned; see [the release plan](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
+runtime resources and Czech SLT authoring with a standalone converter.
+Additional languages and final distribution acceptance remain separate work;
+see [the release plan](ROADMAP.md#planned-next-release-041-alpha--localization-and-offline-help).
+
+- Build Czech UI from one English native layout plus reviewed SLT using the
+  existing PowerShell/.NET runtime; remove duplicated Czech dialog/string-table
+  sources. Add explicit context-checked rebase, strict placeholder/identity
+  validation and compiler regression tests. Preserve all 51 previous Czech
+  resource payloads byte-for-byte and keep binary sizes/build prerequisites
+  unchanged. [Implementation and acceptance](docs/directory-sync-plugin-slt-compiler-041.md).
 
 - Prove an optional Czech SLT/Translator authoring round trip, including actual
   editor changes, fresh-English imports and standalone x64 builds. Retain the
   reviewed baseline archive, reversible anonymous-control mapping and offline
-  CI validation of every archived UI row. Production RC sources and published
-  packages remain unchanged; single-layout migration is separate work.
+  CI validation of every archived UI row. At that prototype stage production RC
+  sources and published packages were unchanged; the later migration is above.
   [Prototype and verification](docs/directory-sync-plugin-slt-prototype-041.md).
 
 - Complete focused localization restart, actual module unload/reload and missing/invalid-language acceptance on official 0.16 and 0.15.1. Verify remembered English fallback, six additional F1 cases and safe load failure when a legacy installation has no SLGs; restore Czech after repair. No production fix was needed. [Follow-up report](docs/directory-sync-plugin-localization-lifecycle-041.md).
